@@ -32,7 +32,7 @@ class SettingStep(
     }
 
     override suspend fun apply(shell: Shell): Outcome {
-        val old = values.joinToString("\n") { (space, key, _) -> read(shell, space, key) }
+        val old = values.map { (space, key, _) -> read(shell, space, key) }.joinToString("\n")
         values.forEach { (space, key, value) -> shell.run("settings put $space $key ${ShellText.quote(value)}") }
         val ok = values.all { (space, key, value) -> same(read(shell, space, key), value) }
         return Outcome(ok, old, if (ok) "" else "Systém hodnotu nepřijal")
