@@ -20,6 +20,7 @@ import android.animation.AnimatorSet
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -86,6 +87,7 @@ import com.android.systemui.plugins.shared.LauncherOverlayManager
 import com.android.systemui.shared.system.QuickStepContract
 import com.kieronquinn.app.smartspacer.sdk.client.SmartspacerClient
 import com.patrykmichalik.opto.core.onEach
+import cz.foxel.fold.FoldAwake
 import cz.foxel.news.FoxelOverlay
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
@@ -95,6 +97,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 class LawnchairLauncher : QuickstepLauncher() {
+    private val foldAwake by unsafeLazy { FoldAwake(this) }
     private val defaultOverlay by unsafeLazy { FoxelOverlay(this) }
     private val prefs by unsafeLazy { PreferenceManager.getInstance(this) }
     private val preferenceManager2 by unsafeLazy { PreferenceManager2.getInstance(this) }
@@ -459,8 +462,24 @@ class LawnchairLauncher : QuickstepLauncher() {
         return ActivityOptionsWrapper(options, callback)
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        foldAwake.onTouch()
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        foldAwake.onConfiguration(newConfig)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        foldAwake.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        foldAwake.onResume()
         restartIfPending()
         refreshPredictionContainersFromModel()
 
@@ -491,6 +510,7 @@ class LawnchairLauncher : QuickstepLauncher() {
 
     override fun onDestroy() {
         super.onDestroy()
+        foldAwake.onDestroy()
         // Only actually closes if required, safe to call if not enabled
         SmartspacerClient.close()
     }
