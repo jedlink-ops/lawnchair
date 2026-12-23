@@ -45,7 +45,14 @@ jobs:
             echo "::warning::Chybí tajný údaj FOXEL_KEYSTORE, APK bude podepsané jen dočasným klíčem."
           fi
       - name: Sestavení
-        run: ./gradlew assembleLawnWithQuickstepFoxelRelease --stacktrace
+        run: |
+          set -o pipefail
+          if ! ./gradlew assembleLawnWithQuickstepFoxelRelease 2>&1 | tee build.log; then
+            # první chyby ukázat přímo v přehledu běhu
+            grep -E '^e: |error:|ERROR:' build.log | sort -u | head -8 | cut -c1-500 | sed 's/^/::error::/'
+            sed -n '/What went wrong/,/^\* Try/p' build.log | head -25 | cut -c1-600 | awk '{printf "%s%%0A", $0} END {print ""}' | sed 's/^/::error::/'
+            exit 1
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: Foxel

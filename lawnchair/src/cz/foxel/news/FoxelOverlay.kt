@@ -77,7 +77,10 @@ class FoxelOverlay(private val launcher: LawnchairLauncher) :
         if (enabled) animateTo(1f)
     }
 
-    override fun hideOverlay(animate: Boolean) = hideOverlay(if (animate) 350 else 0)
+    override fun hideOverlay(animate: Boolean) {
+        val duration: Int = if (animate) 350 else 0
+        hideOverlay(duration)
+    }
 
     override fun hideOverlay(duration: Int) {
         if (progress == 0f && animator?.isRunning != true) return

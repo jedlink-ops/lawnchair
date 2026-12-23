@@ -83,7 +83,7 @@ object FoxelNews {
                 pool.submit(
                     Callable {
                         try {
-                            open(source.url) { parse(it, source.name) }
+                            fetch(source.url) { parse(it, source.name) }
                         } catch (e: Exception) {
                             Log.w(TAG, "${source.name}: $e")
                             null
@@ -106,7 +106,7 @@ object FoxelNews {
         }
     }
 
-    private fun <T> open(address: String, block: (InputStream) -> T): T {
+    private fun <T> fetch(address: String, block: (InputStream) -> T): T {
         val connection = URL(address).openConnection() as HttpURLConnection
         connection.connectTimeout = 8000
         connection.readTimeout = 10000
@@ -206,7 +206,7 @@ object FoxelNews {
         pool.execute {
             if (view.tag != address) return@execute
             val bitmap = runCatching {
-                val raw = open(address) { it.readBytes() }
+                val raw = fetch(address) { it.readBytes() }
                 val options = BitmapFactory.Options()
                 options.inJustDecodeBounds = true
                 BitmapFactory.decodeByteArray(raw, 0, raw.size, options)
