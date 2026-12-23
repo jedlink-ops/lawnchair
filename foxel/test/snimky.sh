@@ -1,0 +1,43 @@
+#!/bin/bash
+# Nainstaluje launcher do emulátoru skládacího telefonu a vyfotí ho v různých polohách.
+APK=$(find apk -name '*.apk' | head -1); O=snimky; mkdir -p $O
+P=cz.foxel.pixel; HOME_ACT=$P/app.lawnchair.LawnchairLauncher
+adb wait-for-device; adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+adb install -r -g "$APK" 2>&1 | tee $O/instalace.txt
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put system screen_off_timeout 1800000
+adb shell cmd package set-home-activity $HOME_ACT
+adb shell cmd role add-role-holder android.app.role.HOME $P 0
+adb logcat -c
+snap() { sleep 4; adb exec-out screencap -p > $O/$1.png; echo "== $1" >> $O/rozmery.txt; adb shell wm size >> $O/rozmery.txt; adb shell wm density >> $O/rozmery.txt; adb shell dumpsys activity activities | grep -m1 'topResumedActivity' >> $O/rozmery.txt; }
+adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; adb shell input keyevent HOME; sleep 12
+adb shell settings put system accelerometer_rotation 0
+# rozložený, rozměry vnitřního displeje Foldu 7
+adb emu unfold >/dev/null 2>&1; sleep 3
+adb shell wm size 1968x2184; adb shell wm density 420; sleep 6; adb shell input keyevent HOME
+snap 1-vnitrni-vyska
+adb shell wm size 2184x1968; sleep 6; adb shell input keyevent HOME
+snap 2-vnitrni-sirka
+adb shell input swipe 1000 1300 1000 300 250; snap 3-vnitrni-aplikace
+adb shell input keyevent HOME; sleep 2
+adb shell dumpsys activity $HOME_ACT > $O/launcher-vnitrni.txt 2>&1
+# vnější displej
+adb shell wm size 1080x2520; adb shell wm density 420; sleep 8; adb shell input keyevent HOME
+snap 4-vnejsi
+adb shell input swipe 540 1700 540 400 250; snap 5-vnejsi-aplikace
+adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6-hledani
+adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME
+adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni
+adb shell input swipe 540 1900 540 500 300; snap 8-nastaveni-dole
+adb shell input keyevent HOME; sleep 2
+adb shell dumpsys activity $HOME_ACT > $O/launcher-vnejsi.txt 2>&1
+# skutečné zavření a otevření
+adb shell wm size reset; adb shell wm density reset; sleep 4; adb shell input keyevent HOME; sleep 3
+snap 9-otevreny; adb emu fold; sleep 4; snap 10-zavreny
+adb shell dumpsys activity activities | grep -i 'foxel' | head -20 > $O/po-zavreni.txt
+adb emu unfold; sleep 4; snap 11-znovu-otevreny
+adb shell run-as $P cat shared_prefs/foxel_fold_log.xml > $O/zaznam-pantu.txt 2>&1 || adb shell cat /data/data/$P/shared_prefs/foxel_fold_log.xml > $O/zaznam-pantu.txt 2>&1
+adb logcat -d -b crash > $O/pady.txt
+adb logcat -d | grep -iE "foxel|lawnchair|AndroidRuntime" | tail -400 > $O/log.txt
+exit 0
