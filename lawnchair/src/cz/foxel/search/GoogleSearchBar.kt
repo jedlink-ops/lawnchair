@@ -115,14 +115,15 @@ object GoogleSearchBar {
             .map { view -> IntArray(2).also(view::getLocationOnScreen)[0] + view.width / 2 to view }
             .filter { (x, _) -> x > IntArray(2).also(widget::getLocationOnScreen)[0] + widget.width / 2 }
             .sortedBy { it.first }
-            .map { it.second }
+            .mapNotNull { it.second.pendingIntent }
+            .distinct()
             .toList()
-        // Lens je úplně vpravo a mikrofon vlevo od něj.
+        // Lens je úplně vpravo a mikrofon vlevo od něj. Akci nese tlačítko i obrázek v něm, proto se opakování vynechá.
         if (icons.size != 2) {
             Log.i("GoogleSearchBar", "ikon ve widgetu: ${icons.size}")
             return false
         }
-        val action = icons[if (tool == Tool.LENS) 1 else 0].pendingIntent ?: return false
+        val action = icons[if (tool == Tool.LENS) 1 else 0]
         val options = ActivityOptions.makeBasic()
             .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
         return runCatching { context.startIntentSender(action.intentSender, null, 0, 0, 0, options.toBundle()) }
