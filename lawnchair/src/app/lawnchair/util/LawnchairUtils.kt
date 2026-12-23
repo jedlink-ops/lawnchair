@@ -155,13 +155,9 @@ fun supportsRoundedCornersOnWindows(context: Context): Boolean {
     }
 }
 
+/** Popisky v seznamu aplikací jsou tmavé na světlém a světlé na tmavém pozadí. */
 fun overrideAllAppsTextColor(textView: TextView) {
-    val context = textView.context
-    val luminance = getAllAppsBaseColor(context).luminance
-    val opacity = PreferenceManager.getInstance(context).drawerOpacity.get()
-    if (luminance > 0.5f || opacity <= 0.3f) {
-        textView.setTextColor(Themes.getAttrColor(context, R.attr.allAppsAlternateTextColor))
-    }
+    textView.setTextColor(textView.context.getColor(R.color.materialColorOnSurface))
 }
 
 @Suppress("UNCHECKED_CAST")

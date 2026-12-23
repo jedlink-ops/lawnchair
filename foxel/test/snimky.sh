@@ -48,6 +48,7 @@ adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6b-hledan
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 1
 tah 540 1900 90; snap 5c-aplikace-pomalu; adb shell input keyevent HOME; sleep 2
 adb shell wm size 2184x1968; sleep 8; tah 1092 1490 60; snap 3b-vnitrni-aplikace; adb shell input keyevent HOME; adb shell wm size 1968x2184; sleep 8; tah 984 1700 60; snap 3c-vnitrni-vyska-aplikace; adb shell input keyevent HOME; adb shell wm size 1080x2520; sleep 8
+adb shell cmd uimode night yes; sleep 8; snap 12-tmavy; tah 540 1900 90; snap 13-tmavy-aplikace; adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 14-tmavy-hledani; adb shell input keyevent HOME; adb shell cmd uimode night no; sleep 6
 adb logcat -d -s FoxelTah:D > $O/tah.txt
 adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni
 adb shell input swipe 540 1900 540 500 300; snap 8-nastaveni-dole
