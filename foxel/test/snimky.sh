@@ -10,7 +10,7 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell cmd package set-home-activity $HOME_ACT
 adb shell cmd role add-role-holder android.app.role.HOME $P 0
 adb logcat -c
-snap() { sleep 4; adb exec-out screencap -p > $O/$1.png; echo "== $1" >> $O/rozmery.txt; adb shell wm size >> $O/rozmery.txt; adb shell wm density >> $O/rozmery.txt; adb shell dumpsys activity activities | grep -m1 'topResumedActivity' >> $O/rozmery.txt; }
+snap() { sleep 4; adb exec-out screencap -p 2>/dev/null | python3 -c "import sys;d=sys.stdin.buffer.read();sys.stdout.buffer.write(d[max(d.find(b'\\x89PNG'),0):])" > $O/$1.png; echo "== $1" >> $O/rozmery.txt; adb shell wm size >> $O/rozmery.txt; adb shell wm density >> $O/rozmery.txt; adb shell dumpsys activity activities | grep -m1 'topResumedActivity' >> $O/rozmery.txt; }
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; adb shell input keyevent HOME; sleep 12
 adb shell settings put system accelerometer_rotation 0
 # rozložený, rozměry vnitřního displeje Foldu 7
@@ -25,7 +25,7 @@ adb shell dumpsys activity $HOME_ACT > $O/launcher-vnitrni.txt 2>&1
 # vnější displej
 adb shell wm size 1080x2520; adb shell wm density 420; sleep 8; adb shell input keyevent HOME
 snap 4-vnejsi
-adb shell input swipe 540 1700 540 400 250; snap 5-vnejsi-aplikace
+adb shell input swipe 540 1500 540 300 200; snap 5-vnejsi-aplikace
 adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6-hledani
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME
 adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni

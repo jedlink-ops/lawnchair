@@ -175,7 +175,7 @@
         launcher:isScalable="true"
         launcher:dbFile="launcher_foxel_fold.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
-        launcher:defaultLayoutId="@xml/default_workspace_4x4"
+        launcher:defaultLayoutId="@xml/default_workspace_splitdisplay_4x6"
         launcher:deviceCategory="phone|multi_display" >
 
         <display-option
