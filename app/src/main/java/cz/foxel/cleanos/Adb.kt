@@ -56,6 +56,12 @@ class Adb private constructor(private val context: Context) : Shell {
 
     val isConnected get() = runCatching { manager.isConnected }.getOrDefault(false)
 
+    /** Dokud se telefon nespároval, nemá smysl spojení hledat a rovnou se ukáže návod. */
+    var wasPaired: Boolean
+        get() = state.getBoolean("paired", false)
+        private set(value) = state.edit().putBoolean("paired", value).apply()
+    private val state = context.getSharedPreferences("adb", Context.MODE_PRIVATE)
+
     private val canUseSecureSettings
         get() = context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
@@ -77,7 +83,10 @@ class Adb private constructor(private val context: Context) : Shell {
                 Log.i(TAG, "Připojení: ${e.message}")
             }
             isConnected
-        }.also { if (it && grant) afterConnect() }
+        }.also {
+            if (it) wasPaired = true
+            if (it && grant) afterConnect()
+        }
     }
 
     /** Připojení na známý port, používá se v testech. */
@@ -91,6 +100,7 @@ class Adb private constructor(private val context: Context) : Shell {
 
     suspend fun pair(port: Int, code: String): Boolean = withContext(Dispatchers.IO) {
         lock.withLock { blocking(CONNECT_LIMIT) { manager.pair("127.0.0.1", port, code) } }
+            .also { if (it) wasPaired = true }
     }
 
     /** Po restartu telefonu se ladění přes Wi-Fi vypne. S tímto právem ho CleanOS zapne sám. */
@@ -164,7 +174,8 @@ class Adb private constructor(private val context: Context) : Shell {
                 try {
                     block()
                 } catch (e: InterruptedException) {
-                    throw e
+                    // Knihovna takhle hlásí i to, že ladění nenašla. Jako přerušení by to tiše zastavilo celou úlohu.
+                    throw IOException("ladění se v telefonu nenašlo", e)
                 } catch (e: IOException) {
                     throw e
                 } catch (e: Exception) {

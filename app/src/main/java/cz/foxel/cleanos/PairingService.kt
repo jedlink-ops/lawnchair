@@ -62,7 +62,9 @@ class PairingService : Service() {
                 show(input("Kód nesouhlasí nebo se okno zavřelo, zkus to znovu"))
                 return@launch
             }
-            val ok = Adb.get(this@PairingService).connect()
+            // Telefon ohlásí port až chvíli po spárování.
+            var ok = false
+            repeat(3) { if (!ok) ok = Adb.get(this@PairingService).connect() }
             paired.value += 1
             stopForeground(STOP_FOREGROUND_REMOVE)
             notifications().notify(

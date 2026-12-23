@@ -21,7 +21,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        model.refreshGoogle()
-        if (model.link == Link.OFF) model.connect()
+        model.resume()
     }
 }

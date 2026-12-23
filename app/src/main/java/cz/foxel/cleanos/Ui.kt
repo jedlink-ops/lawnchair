@@ -96,7 +96,7 @@ enum class Tab(val title: String, val icon: ImageVector) {
 }
 
 @Composable
-fun CleanApp(model: Model, start: Tab) {
+fun CleanApp(model: Model, start: Tab) = Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
     var tab by rememberSaveable { mutableStateOf(start) }
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         val wide = maxWidth >= 600.dp
@@ -156,77 +156,139 @@ fun CleanApp(model: Model, start: Tab) {
 @Composable
 private fun ConnectScreen(model: Model) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var manual by rememberSaveable { mutableStateOf(false) }
-    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        PairingService.start(context)
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        // Bez oznámení není kam kód napsat, zbývá ruční zadání.
+        if (allowed) PairingService.start(context) else manual = true
         openWirelessDebugging(context)
+    }
+    val step = when {
+        !model.developer -> 1
+        !model.wifi -> 2
+        else -> 3
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding(), Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 36.dp)) {
             Text("CleanOS", style = MaterialTheme.typography.displayMedium)
             Spacer(Modifier.height(8.dp))
-            Text("Propojíme aplikaci s laděním v telefonu. Stačí to jednou.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                "Aby aplikace mohla mazat věci od Samsungu, musíš jí to v telefonu jednou povolit. Zabere to asi dvě minuty.",
+                style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Spacer(Modifier.height(28.dp))
             if (model.link == Link.CHECKING) {
                 Panel {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp)
                         Spacer(Modifier.width(18.dp))
-                        Text("Hledám spojení…", style = MaterialTheme.typography.titleMedium)
+                        Column {
+                            Text("Připojuji se", style = MaterialTheme.typography.titleMedium)
+                            Text("Nic nedělej, za chvilku to bude.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
                 return@Column
             }
-            Numbered(1, "Zapni možnosti pro vývojáře", "Nastavení, Informace o telefonu, Informace o softwaru. Sedmkrát klepni na Číslo sestavení.") {
-                FilledTonalButton({ context.open(Settings.ACTION_DEVICE_INFO_SETTINGS) }) { Text("Informace o telefonu") }
-            }
-            Numbered(2, "Zapni Bezdrátové ladění", "Musíš být na Wi-Fi. V Bezdrátovém ladění potom klepni na „Spárovat zařízení pomocí párovacího kódu“.") {
-                Button({ askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }) { Text("Otevřít a začít párovat") }
-            }
-            Numbered(3, "Kód napiš do oznámení", "Okno s kódem nezavírej. Stáhni lištu shora a u oznámení CleanOS klepni na Zadat kód.") {}
-            Spacer(Modifier.height(8.dp))
-            FilledTonalButton({ model.connect() }, Modifier.fillMaxWidth()) { Text("Už mám spárováno, připojit") }
-            TextButton({ manual = !manual }, Modifier.fillMaxWidth()) { Text("Zadat port a kód ručně") }
-            AnimatedVisibility(manual) {
-                var port by rememberSaveable { mutableStateOf("") }
-                var code by rememberSaveable { mutableStateOf("") }
-                var error by remember { mutableStateOf("") }
+            if (model.notFound) {
                 Panel {
-                    Text("Hodí se na rozdělené obrazovce, kde vidíš obě okna.", style = MaterialTheme.typography.bodyMedium)
-                    Spacer(Modifier.height(12.dp))
-                    OutlinedTextField(port, { port = it.filter(Char::isDigit).take(5) }, Modifier.fillMaxWidth(), label = { Text("Port za dvojtečkou") }, singleLine = true)
-                    OutlinedTextField(code, { code = it.filter(Char::isDigit).take(6) }, Modifier.fillMaxWidth(), label = { Text("Šestimístný kód") }, singleLine = true)
-                    if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
-                    Spacer(Modifier.height(12.dp))
-                    Button(
-                        {
-                            scope.launch {
-                                error = ""
-                                runCatching { Adb.get(context).pair(port.toInt(), code) }
-                                    .onSuccess { model.connect() }
-                                    .onFailure { error = "Nespárovalo se. Zkontroluj port i kód, okno musí zůstat otevřené." }
-                            }
-                        },
-                        enabled = port.length >= 4 && code.length == 6,
-                    ) { Text("Spárovat") }
+                    Text("Nepodařilo se připojit", style = MaterialTheme.typography.titleMedium)
+                    Text("Zkontroluj, že je zapnuté Bezdrátové ladění, nebo telefon spáruj znovu podle návodu.", style = MaterialTheme.typography.bodyMedium)
                 }
+            }
+            Numbered(1, step, "Zapni možnosti pro vývojáře") {
+                Lines(
+                    "Klepni na tlačítko dole.",
+                    "Otevři Informace o softwaru.",
+                    "Sedmkrát rychle klepni na Číslo sestavení a potvrď svým PINem.",
+                    "Vrať se sem.",
+                )
+                Button({ context.open(Settings.ACTION_DEVICE_INFO_SETTINGS) }, Modifier.height(52.dp)) { Text("Otevřít informace o telefonu") }
+            }
+            Numbered(2, step, "Připoj se k Wi-Fi") {
+                Lines("Stačí jakákoli Wi-Fi. Data nikam neodcházejí, telefon se připojuje sám k sobě.")
+                Button({ context.open(Settings.ACTION_WIFI_SETTINGS) }, Modifier.height(52.dp)) { Text("Otevřít Wi-Fi") }
+            }
+            Numbered(3, step, "Spáruj CleanOS s telefonem") {
+                Lines(
+                    "Klepni na tlačítko dole a povol oznámení.",
+                    "V nastavení najdi Bezdrátové ladění, zapni ho a klepni na jeho název.",
+                    "Klepni na párování pomocí kódu. Ukáže se šest číslic, to okno nech otevřené.",
+                    "Stáhni lištu shora, u oznámení CleanOS klepni na Zadat kód a číslice opiš.",
+                )
+                Button({ askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }, Modifier.height(52.dp)) { Text("Začít párovat") }
+                Text(
+                    "Když je Bezdrátové ladění šedé, vypni v nastavení Zabezpečení a soukromí položku Auto Blocker.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (step == 3) {
+                TextButton({ model.connect() }, Modifier.fillMaxWidth()) { Text("Už mám spárováno, připojit") }
+                TextButton({ manual = !manual }, Modifier.fillMaxWidth()) { Text("Oznámení nepřišlo, zadat kód ručně") }
+                AnimatedVisibility(manual) { ManualPairing(model) }
             }
         }
     }
 }
 
 @Composable
-private fun Numbered(number: Int, title: String, text: String, action: @Composable () -> Unit) {
+private fun ManualPairing(model: Model) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var port by rememberSaveable { mutableStateOf("") }
+    var code by rememberSaveable { mutableStateOf("") }
+    var error by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    Panel {
+        Text("Otevři CleanOS a nastavení vedle sebe na rozdělené obrazovce, ať okno s kódem zůstane otevřené.", style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(code, { code = it.filter(Char::isDigit).take(6) }, Modifier.fillMaxWidth(), label = { Text("Šestimístný kód") }, singleLine = true)
+        OutlinedTextField(port, { port = it.filter(Char::isDigit).take(5) }, Modifier.fillMaxWidth(), label = { Text("Číslo za dvojtečkou v okně s kódem") }, singleLine = true)
+        if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.height(12.dp))
+        Button(
+            {
+                scope.launch {
+                    error = ""
+                    busy = true
+                    val done = runCatching { Adb.get(context).pair(port.toInt(), code) }.getOrDefault(false)
+                    busy = false
+                    if (done) model.connect() else error = "Nespárovalo se. Zkontroluj kód i číslo portu, okno musí zůstat otevřené."
+                }
+            },
+            enabled = !busy && port.length >= 4 && code.length == 6,
+        ) { Text(if (busy) "Páruji" else "Spárovat") }
+    }
+}
+
+/** Hotový krok má fajfku, aktuální je rozbalený a na další teprve dojde. */
+@Composable
+private fun Numbered(number: Int, current: Int, title: String, content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val active = number == current
     Row(Modifier.padding(bottom = 26.dp)) {
-        Box(Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), Alignment.Center) {
-            Text("$number", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+        Box(Modifier.size(40.dp).clip(CircleShape).background(if (active) colors.primary else colors.surfaceContainerHigh), Alignment.Center) {
+            if (number < current) {
+                Icon(Icons.Rounded.Check, "Hotovo", tint = colors.primary)
+            } else {
+                Text("$number", style = MaterialTheme.typography.titleMedium, color = if (active) colors.onPrimary else colors.onSurfaceVariant)
+            }
         }
         Spacer(Modifier.width(18.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            action()
+        Column(Modifier.padding(top = 5.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, color = if (active) colors.onSurface else colors.onSurfaceVariant)
+            if (active) content()
+        }
+    }
+}
+
+@Composable
+private fun Lines(vararg lines: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        lines.forEachIndexed { index, line ->
+            Row {
+                if (lines.size > 1) Text("${'a' + index})", Modifier.width(26.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+                Text(line, style = MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }

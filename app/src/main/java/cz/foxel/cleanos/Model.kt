@@ -2,6 +2,9 @@ package cz.foxel.cleanos
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -34,15 +37,47 @@ class Model(app: Application) : AndroidViewModel(app) {
     val steps = mutableStateMapOf<String, Boolean?>()
     var googleMissing by mutableStateOf<List<Pair<String, String>>>(emptyList()); private set
 
+    /** Co už je v telefonu připravené, podle toho návod ukáže další krok. */
+    var developer by mutableStateOf(false); private set
+    var wifi by mutableStateOf(false); private set
+    var notFound by mutableStateOf(false); private set
+
     init {
-        connect()
+        look()
+        if (adb.wasPaired) connect() else link = Link.OFF
         viewModelScope.launch { PairingService.paired.drop(1).collect { connect() } }
     }
 
-    fun connect() = viewModelScope.launch {
-        link = Link.CHECKING
-        link = load(adb.connect())
+    fun look() {
+        val app = getApplication<Application>()
+        developer = Settings.Global.getInt(app.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+        val network = app.getSystemService(ConnectivityManager::class.java)
+        wifi = network.getNetworkCapabilities(network.activeNetwork)?.let {
+            it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+        } ?: false
     }
+
+    /** Po návratu do aplikace, u nespárovaného telefonu se jen přepočítá návod. */
+    fun resume() {
+        look()
+        refreshGoogle()
+        if (link == Link.OFF && adb.wasPaired) connect()
+    }
+
+    fun connect() = viewModelScope.launch {
+        if (link == Link.CHECKING && searching) return@launch
+        searching = true
+        notFound = false
+        link = Link.CHECKING
+        try {
+            link = load(runCatching { adb.connect() }.getOrDefault(false))
+            notFound = link == Link.OFF
+        } finally {
+            searching = false
+            if (link == Link.CHECKING) link = Link.OFF
+        }
+    }
+    private var searching = false
 
     /** Pro testy v emulátoru: spojení na daný port. */
     fun connectPort(port: Int) = viewModelScope.launch {

@@ -25,7 +25,13 @@ adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard
 adb shell wm size 1080x2520; adb shell wm density 420; sleep 5
 say "Systém: $(adb shell getprop ro.build.version.release) sdk $(adb shell getprop ro.build.version.sdk), port $(adb shell getprop service.adb.tcp.port), secure $(adb shell getprop ro.adb.secure)"
 # bez spojení
-adb shell am start -W -n $P/.MainActivity >/dev/null; snap 01-pripojeni 9
+# první spuštění: hned musí být vidět návod, nikdy ne věčné hledání
+adb shell settings put global development_settings_enabled 0; adb shell svc wifi disable; sleep 3
+adb shell am start -W -n $P/.MainActivity >/dev/null; snap 01-krok1 5; texts | grep -q "Zapni možnosti" && say "krok 1 v pořádku" || say "CHYBA krok 1"
+adb shell settings put global development_settings_enabled 1; adb shell input keyevent HOME; sleep 2; adb shell am start -W -n $P/.MainActivity >/dev/null; snap 01-krok2 4
+adb shell svc wifi enable; sleep 12; adb shell input keyevent HOME; sleep 2; adb shell am start -W -n $P/.MainActivity >/dev/null; snap 01-krok3 4
+tap "Už mám spárováno, připojit"; sleep 30; snap 01-nenalezeno 1; texts | grep -q "Nepodařilo se připojit" && say "nenalezené spojení v pořádku" || say "CHYBA nenalezené spojení"
+adb shell cmd uimode night yes; adb shell wm size 2184x1968; sleep 6; snap 01-tmavy; adb shell cmd uimode night no; adb shell wm size 1080x2520; sleep 5
 adb logcat -c
 # spojení a povolení klíče
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity --ei port 5555 >/dev/null; sleep 5
