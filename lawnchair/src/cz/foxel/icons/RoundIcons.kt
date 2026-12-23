@@ -7,6 +7,7 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.InsetDrawable
+import android.util.Log
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -19,7 +20,9 @@ object RoundIcons {
 
     fun fill(icon: Drawable): Drawable {
         if (icon is AdaptiveIconDrawable) return icon
-        val share = circleShare(icon) ?: return icon
+        val share = circleShare(icon)
+        Log.d("RoundIcons", "${icon.javaClass.simpleName} ${icon.intrinsicWidth} kolo $share")
+        share ?: return icon
         // Z vrstvy adaptivní ikony je vidět prostřední dvě třetiny, kolo je má celé vyplnit.
         val inset = (1f - 2f / 3f / share * 1.01f) / 2f
         return AdaptiveIconDrawable(ColorDrawable(Color.WHITE), InsetDrawable(icon, inset))

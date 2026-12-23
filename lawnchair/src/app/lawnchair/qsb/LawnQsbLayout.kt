@@ -186,39 +186,14 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val dp = activity.deviceProfile
-        // Unlike Phone, for Foldable/Tablet we let the original onMeasure do that instead since it
-        // matched what we need. It perfectly fit the QSB with the grid.
-        if (!dp.deviceProperties.isPhone) {
-            if (!composeView.isAttachedToWindow) {
-                setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.getSize(heightMeasureSpec))
-                return
-            }
-
-            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-            return
-        }
-
-        val requestedWidth = MeasureSpec.getSize(widthMeasureSpec)
-        val height = MeasureSpec.getSize(heightMeasureSpec)
-        val cellWidth = DeviceProfile.calculateCellWidth(
-            requestedWidth,
-            dp.cellLayoutBorderSpacePx.x,
-            dp.numShownHotseatIcons,
-        )
-        val iconSize = (dp.iconSizePx * 0.92f).toInt()
-        val widthReduction = cellWidth - iconSize
-        val width = requestedWidth - widthReduction
-        setMeasuredDimension(width, height)
-
+        // Pruh končí přesně tam, kde krajní ikony doku.
+        val width = activity.deviceProfile.hotseatQsbWidth.coerceIn(0, MeasureSpec.getSize(widthMeasureSpec).coerceAtLeast(0))
         if (!composeView.isAttachedToWindow) {
-            // Ignore to prevent crash on preview contexts
+            // V náhledech mimo okno se obsah měřit nedá.
+            setMeasuredDimension(width, MeasureSpec.getSize(heightMeasureSpec))
             return
         }
-
-        children.forEach { child ->
-            measureChildWithMargins(child, widthMeasureSpec, widthReduction, heightMeasureSpec, 0)
-        }
+        super.onMeasure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY), heightMeasureSpec)
     }
 
     companion object {
