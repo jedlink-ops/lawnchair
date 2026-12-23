@@ -1,6 +1,7 @@
 package cz.foxel.search
 
 import android.app.Activity
+import android.app.ActivityOptions
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
@@ -11,8 +12,11 @@ import android.util.Log
 import android.util.SizeF
 import android.view.View
 import androidx.core.os.bundleOf
+import androidx.core.view.descendants
 import app.lawnchair.BlankActivity
+import app.lawnchair.util.pendingIntent
 import com.android.launcher3.qsb.QsbWidgetHostView
+import java.lang.ref.WeakReference
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -26,6 +30,7 @@ object GoogleSearchBar {
     /** Zvýší se po propojení, aby se pruh překreslil. */
     val linked = MutableStateFlow(0)
     private var host: AppWidgetHost? = null
+    private var shown = WeakReference<AppWidgetHostView>(null)
 
     private fun prefs(context: Context) = context.getSharedPreferences("foxel_search", Context.MODE_PRIVATE)
 
@@ -93,10 +98,36 @@ object GoogleSearchBar {
             .onFailure { Log.w("GoogleSearchBar", "widget", it) }
             .getOrNull()
             ?.also { view ->
+                shown = WeakReference(view)
                 view.addOnLayoutChangeListener { v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
                     if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) resize(v, id)
                 }
             }
+    }
+
+    enum class Tool { MIC, LENS }
+
+    /** Spustí přesně to, co mikrofon nebo Lens ve widgetu Googlu. Vrátí false, když widget není. */
+    fun open(context: Context, tool: Tool): Boolean {
+        val widget = shown.get()?.takeIf { it.isAttachedToWindow && it.width > 0 } ?: return false
+        val icons = widget.descendants
+            .filter { it.isShown && it.pendingIntent != null && it.width in 1 until widget.width / 3 }
+            .map { view -> IntArray(2).also(view::getLocationOnScreen)[0] + view.width / 2 to view }
+            .filter { (x, _) -> x > IntArray(2).also(widget::getLocationOnScreen)[0] + widget.width / 2 }
+            .sortedBy { it.first }
+            .map { it.second }
+            .toList()
+        // Lens je úplně vpravo a mikrofon vlevo od něj.
+        if (icons.size != 2) {
+            Log.i("GoogleSearchBar", "ikon ve widgetu: ${icons.size}")
+            return false
+        }
+        val action = icons[if (tool == Tool.LENS) 1 else 0].pendingIntent ?: return false
+        val options = ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+        return runCatching { context.startIntentSender(action.intentSender, null, 0, 0, 0, options.toBundle()) }
+            .onFailure { Log.w("GoogleSearchBar", "akce", it) }
+            .isSuccess
     }
 
     private fun resize(view: View, id: Int) {

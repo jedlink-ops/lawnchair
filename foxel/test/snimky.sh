@@ -64,11 +64,15 @@ adb logcat -d -s RoundIcons:D > $O/ikony.txt
 adb logcat -d -s FoxelPocasi:I > $O/pocasi.txt; adb shell run-as $P cat shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1 || adb shell cat /data/data/$P/shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1
 adb shell input keyevent HOME; sleep 2; snap 15-pocasi
 # mikrofon a Lens v doku i v seznamu aplikací
-kam() { sleep 5; echo "$1: $(adb shell dumpsys activity activities | grep -m1 topResumedActivity)" >> $O/ikonky.txt; adb exec-out screencap -p > $O/17-$1.png; adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 2; }
+kam() { sleep 5; echo "$1: $(adb shell dumpsys activity activities | grep -m1 topResumedActivity)" >> $O/ikonky.txt; adb exec-out screencap -p 2>/dev/null | python3 -c "import sys;d=sys.stdin.buffer.read();sys.stdout.buffer.write(d[max(d.find(b'\\x89PNG'),0):])" > $O/17-$1.png; adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 2; }
 adb shell input tap 775 2327; kam dok-mikrofon
 adb shell input tap 907 2327; kam dok-lens
-tah 540 1900 90; sleep 3; adb shell input tap 820 288; kam seznam-mikrofon
-tah 540 1900 90; sleep 3; adb shell input tap 950 288; kam seznam-lens
+tah 540 1900 90; sleep 3; adb shell input tap 785 320; kam seznam-mikrofon
+tah 540 1900 90; sleep 3; adb shell input tap 912 320; kam seznam-lens
+adb logcat -d -s GoogleSearchBar FoxelLens >> $O/ikonky.txt
+# totéž s vypnutým widgetem, nakreslený pruh a křížek na smazání textu
+tah 540 1900 90; sleep 3; adb shell input tap 400 320; sleep 3; adb shell input text "nas"; sleep 10; snap 18-text
+adb shell input tap 912 320; sleep 4; snap 18-smazano; adb shell input keyevent HOME; sleep 1; adb shell input keyevent HOME
 adb shell appwidget revokebind --package $P --user 0; adb shell pm clear $P; adb shell cmd role add-role-holder android.app.role.HOME $P 0; sleep 2; adb shell input keyevent HOME; sleep 12; snap 16-zadost
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -oE 'text="[^"]+"' | head -20 >> $O/widget.txt
 adb shell input keyevent BACK; sleep 2

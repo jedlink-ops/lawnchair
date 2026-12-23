@@ -12,6 +12,7 @@ import android.text.Spanned.SPAN_POINT_MARK
 import android.text.method.TextKeyListener
 import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
+import android.util.Log
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -70,6 +71,7 @@ import com.android.launcher3.allapps.search.AllAppsSearchBarController
 import com.android.launcher3.search.SearchCallback
 import com.android.launcher3.util.Themes
 import com.android.systemui.shared.system.BlurUtils
+import cz.foxel.search.GoogleSearchBar
 import java.util.Locale
 import kotlin.math.max
 import kotlinx.coroutines.launch
@@ -203,9 +205,15 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     },
                     onEndIconClick = { id ->
                         when (id) {
-                            QsbIconId.MIC -> voiceIntent?.let { runCatching { context.startActivity(it) } }
+                            QsbIconId.MIC -> if (!GoogleSearchBar.open(context, GoogleSearchBar.Tool.MIC)) {
+                                voiceIntent?.let { runCatching { context.startActivity(it) } }
+                            }
 
-                            QsbIconId.LENS -> lensIntent?.let { runCatching { context.startActivity(it) } }
+                            QsbIconId.LENS -> if (!GoogleSearchBar.open(context, GoogleSearchBar.Tool.LENS)) {
+                                lensIntent?.let { intent ->
+                                    runCatching { context.startActivity(intent) }.onFailure { Log.w("FoxelLens", "$intent", it) }
+                                }
+                            }
 
                             QsbIconId.CLEAR -> {
                                 input.reset()
