@@ -43,7 +43,7 @@ adb shell cmd uimode night no; adb shell wm size reset; adb shell wm density res
 adb shell am force-stop $P
 T=400 adb shell am instrument -w -e port 5555 -e notClass "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/testy.txt | tail -60
 # bezdrátové párování kódem
-adb shell am force-stop $P; adb shell svc wifi enable; sleep 4
+adb shell am force-stop $P; adb shell settings put global development_settings_enabled 1; adb shell svc wifi enable; sleep 4
 adb shell settings put global adb_wifi_enabled 1; sleep 4; tap "Always allow.*"; tap "Allow" ; sleep 3
 adb shell am start -a android.settings.ADB_WIFI_SETTINGS >/dev/null 2>&1 || true
 adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es ":settings:fragment_args_key" toggle_adb_wireless >/dev/null; sleep 5
@@ -53,5 +53,5 @@ say "Párovací kód ${#CODE} číslic, port $PP, připojovací port $TLS"
 if [ -n "$CODE" ] && [ -n "$PP" ]; then
   T=400 adb shell am instrument -w -e code "$CODE" -e pairPort "$PP" -e tlsPort "${TLS:-0}" -e class "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/parovani.txt | tail -20
 fi
-adb logcat -d -s CleanTest:I > $O/zapis.txt; adb logcat -d -b crash > $O/pady.txt; adb logcat -d | grep -iE 'cleanos|AndroidRuntime' | tail -200 > $O/log.txt
+adb logcat -d -s CleanTest:I > $O/zapis.txt; adb logcat -d -b crash > $O/pady.txt; adb logcat -d | grep -E 'CleanOS|CleanTest|AdbConnection|adbd|TestRunner|FATAL' | tail -400 > $O/log.txt
 

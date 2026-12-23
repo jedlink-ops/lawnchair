@@ -104,6 +104,7 @@ class Adb private constructor(private val context: Context) : Shell {
             try {
                 execute(command)
             } catch (e: IOException) {
+                Log.i(TAG, "Příkaz: ${e.message}")
                 // Spojení mohlo usnout, jednou se zkusí znovu.
                 closeShell()
                 runCatching { manager.disconnect() }
@@ -126,20 +127,34 @@ class Adb private constructor(private val context: Context) : Shell {
      * Všechny příkazy jdou jedním otevřeným shellem. Samostatné spojení na každý příkaz nejde použít,
      * knihovna u krátkých příkazů nestihne zaznamenat začátek dřív než konec a ohlásí chybu.
      */
-    private suspend fun execute(command: String): ShellResult = blocking(COMMAND_LIMIT) {
-        val stream = shell?.takeUnless { it.isClosed } ?: manager.openStream("shell:sh").also { shell = it }
+    private suspend fun execute(command: String): ShellResult {
+        val open = shell?.takeUnless { it.isClosed } ?: openShell()
+        return blocking(COMMAND_LIMIT) { exchange(open, command) }
+    }
+
+    /**
+     * Samotné „sh“ by dostalo terminál a opisovalo by vstup i výzvu. Přes rouru je výstup čistý.
+     * Hned se vyzkouší, jestli odpovídá.
+     */
+    private suspend fun openShell(): AdbStream = blocking(OPEN_LIMIT) {
+        manager.openStream("shell:cat | sh 2>&1 | cat").also {
+            if (exchange(it, "echo ahoj").output != "ahoj") throw IOException("shell neodpovídá")
+            shell = it
+        }
+    }
+
+    private fun exchange(stream: AdbStream, command: String): ShellResult {
         val line = (ShellText.wrap(command) + "\n").toByteArray()
         stream.write(line, 0, line.size)
         stream.flush()
         val out = Output()
         val buffer = ByteArray(64 * 1024)
-        while (true) {
+        while (!ShellText.isComplete(out)) {
             val count = stream.read(buffer, 0, buffer.size)
             if (count < 0) throw IOException("shell skončil")
             out.write(buffer, 0, count)
-            if (ShellText.isComplete(out)) break
         }
-        ShellText.parse(out.toString("UTF-8"))
+        return ShellText.parse(out.toString("UTF-8"))
     }
 
     /** Čekání knihovny nemá časový limit, proto se po něm vlákno přeruší. */
@@ -189,6 +204,7 @@ class Adb private constructor(private val context: Context) : Shell {
     companion object {
         private const val TAG = "CleanOS"
         private const val COMMAND_LIMIT = 90_000L
+        private const val OPEN_LIMIT = 10_000L
         private const val CONNECT_LIMIT = 20_000L
 
         @Volatile private var instance: Adb? = null
