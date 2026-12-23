@@ -891,6 +891,10 @@ public class DeviceProfile {
 
             workspaceTopPadding = Math.round(paddingWorkspaceTop * cellScaleToFit);
             workspaceBottomPadding = Math.round(paddingWorkspaceBottom * cellScaleToFit);
+        } else if (mIsScalableGrid && extraSpace > 0) {
+            // Volné místo se dělí nad a pod ikony ve stejném poměru jako na Pixelu.
+            workspaceTopPadding = Math.round(extraSpace * 0.35f);
+            workspaceBottomPadding = extraSpace - workspaceTopPadding;
         }
     }
 
@@ -902,7 +906,7 @@ public class DeviceProfile {
         boolean isQsbEnable = hotseatMode.getLayoutResourceId() != R.layout.empty_view;
         // Ensure there is enough space for folder icons and vertical centering in dock cells.
         hotseatCellHeightPx = app.lawnchair.util.DockCellSize.calculate(
-                hotseatIconSizePx, iconTextHeight, isLabelInDock, pxFromDp(48, mMetrics));
+                hotseatIconSizePx, iconTextHeight, isLabelInDock);
         hotseatQsbSpace = mHotseatQsbSpaceBase;
         hotseatQsbSpace += isQsbEnable && isLabelInDock ? (iconTextHeight / 2) : 0;
         
@@ -933,7 +937,6 @@ public class DeviceProfile {
                     + hotseatQsbSpace
                     + getHotseatProfile().getQsbVisualHeight()
                     + hotseatBarBottomSpacePx
-                    + space
                     + extraRowsHeight;
         }
         var isHotseatEnabled = PreferenceCacheExtensionsKt.firstCached(preferenceManager2.isHotseatEnabled());

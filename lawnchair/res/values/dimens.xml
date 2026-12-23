@@ -41,7 +41,7 @@
     <dimen name="qsb_margin_top_adjusting">20dp</dimen>
     <dimen name="qsb_min_width_with_mic">124dp</dimen>
     <dimen name="qsb_shadow_margin">6dp</dimen>
-    <dimen name="qsb_widget_height">60dp</dimen>
+    <dimen name="qsb_widget_height">63dp</dimen>
     <dimen name="qsb_shadow_height">6dp</dimen>
     <dimen name="qsb_icon_width">56dp</dimen>
     <dimen name="search_widget_top_shift">16dp</dimen>
@@ -102,7 +102,7 @@
     <dimen name="enhanced_smartspace_secondary_card_start_margin">8dp</dimen>
     <dimen name="enhanced_smartspace_subtitle_margin_top">5dp</dimen>
     <dimen name="enhanced_smartspace_subtitle_size">14sp</dimen>
-    <dimen name="enhanced_smartspace_title_size">18sp</dimen>
+    <dimen name="enhanced_smartspace_title_size">22sp</dimen>
     <dimen name="key_text_shadow_dx">0.5dp</dimen>
     <dimen name="key_text_shadow_dy">0.5dp</dimen>
     <dimen name="key_text_shadow_radius">0.5dp</dimen>

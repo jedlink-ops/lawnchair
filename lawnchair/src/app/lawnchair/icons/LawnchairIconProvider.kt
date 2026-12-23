@@ -45,6 +45,7 @@ import com.android.launcher3.icons.LauncherIconProvider
 import com.android.launcher3.util.ComponentKey
 import com.android.launcher3.util.SafeCloseable
 import cz.foxel.icons.PixelStyleIcons
+import cz.foxel.icons.RoundIcons
 import javax.inject.Inject
 import org.xmlpull.v1.XmlPullParser
 
@@ -159,7 +160,7 @@ class LawnchairIconProvider @Inject constructor(
         val iconPackIcon = iconPackEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
         val systemIcon = PixelStyleIcons.googleApp(context, packageName)?.let { super.getIcon(it, it.applicationInfo, iconDpi) }
             ?: PixelStyleIcons.get(context, packageName)
-            ?: super.getIcon(info, appInfo, iconDpi)
+            ?: RoundIcons.fill(super.getIcon(info, appInfo, iconDpi))
         val baseIcon = iconPackIcon ?: systemIcon
 
         if (prefs.forceIconMonochrome.get() && baseIcon !is ClockDrawableWrapper) {

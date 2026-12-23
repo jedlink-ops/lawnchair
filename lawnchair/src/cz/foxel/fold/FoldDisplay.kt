@@ -6,12 +6,13 @@ import app.lawnchair.util.LawnchairWindowManagerProxy
 
 /**
  * Rozměry pro Galaxy Z Fold 7. Vnitřní displej 1968 × 2184 a vnější 1080 × 2520 px mají při
- * hustotě 450 dpi 700 × 776 a 384 × 896 dp a na to je spočítaná mřížka „foxel_fold“. Samsung
+ * hustotě 420 dpi 750 × 832 a 411 × 960 dp. Se stejnou hustotou počítá Pixel Launcher
+ * a podle něj je mřížka „foxel_fold“. Samsung
  * hlásí pro plochu a pro jednotlivá okna různou hustotu podle přiblížení obrazovky, takže by se
  * bez pevné hodnoty mřížka a její obsah rozešly.
  */
 object FoldDisplay {
-    const val DPI = 450
+    const val DPI = 420
     const val GRID = "foxel_fold"
 
     @JvmStatic

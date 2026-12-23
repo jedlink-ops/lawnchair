@@ -11,7 +11,7 @@ import com.android.launcher3.R
  * Material Icons (Apache 2.0).
  */
 object PixelStyleIcons {
-    private const val VERSION = 2
+    private const val VERSION = 3
 
     private val icons = mapOf(
         "com.android.settings" to R.mipmap.fx_settings,

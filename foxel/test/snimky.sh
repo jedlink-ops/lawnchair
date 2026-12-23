@@ -10,7 +10,7 @@ adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; adb emu unfold >
 for s in 1968x2184:vyska 2184x1968:sirka 1080x2520:vnejsi; do
   adb shell wm size ${s%%:*}; adb shell wm density 420; sleep 7; adb shell input keyevent HOME; snap pixel-${s##*:}
   adb shell dumpsys activity com.google.android.apps.nexuslauncher > $O/pixel-${s##*:}.txt 2>&1
-  adb shell input swipe 540 1500 540 300 200; snap pixel-${s##*:}-aplikace; adb shell input keyevent HOME; sleep 2
+  adb shell input swipe 540 1500 540 200 600; snap pixel-${s##*:}-aplikace; adb shell input keyevent HOME; sleep 2
 done
 adb shell wm size reset; adb shell wm density reset; sleep 4
 adb install -r -g "$APK" 2>&1 | tee $O/instalace.txt
@@ -29,13 +29,13 @@ adb shell wm size 1968x2184; adb shell wm density 420; sleep 6; adb shell input 
 snap 1-vnitrni-vyska
 adb shell wm size 2184x1968; sleep 6; adb shell input keyevent HOME
 snap 2-vnitrni-sirka
-adb shell input swipe 1000 1300 1000 300 250; snap 3-vnitrni-aplikace
+adb shell input swipe 1000 1200 1000 150 600; snap 3-vnitrni-aplikace
 adb shell input keyevent HOME; sleep 2
 adb shell dumpsys activity $HOME_ACT > $O/launcher-vnitrni.txt 2>&1
 # vnější displej
 adb shell wm size 1080x2520; adb shell wm density 420; sleep 8; adb shell input keyevent HOME
 snap 4-vnejsi
-adb shell input swipe 540 1500 540 300 200; snap 5-vnejsi-aplikace
+adb shell input swipe 540 1500 540 200 600; snap 5-vnejsi-aplikace
 adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6-hledani
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME
 adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni
