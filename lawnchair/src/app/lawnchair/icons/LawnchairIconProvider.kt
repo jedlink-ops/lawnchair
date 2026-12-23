@@ -157,7 +157,8 @@ class LawnchairIconProvider @Inject constructor(
         }
 
         val iconPackIcon = iconPackEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
-        val systemIcon = PixelStyleIcons.get(context, packageName)
+        val systemIcon = PixelStyleIcons.googleApp(context, packageName)?.let { super.getIcon(it, it.applicationInfo, iconDpi) }
+            ?: PixelStyleIcons.get(context, packageName)
             ?: super.getIcon(info, appInfo, iconDpi)
         val baseIcon = iconPackIcon ?: systemIcon
 
@@ -238,7 +239,7 @@ class LawnchairIconProvider @Inject constructor(
             ""
         }
         return "$base|lc:" +
-            "fx=${PixelStyleIcons.VERSION}," +
+            "fx=${PixelStyleIcons.state(context, info?.packageName)}," +
             "ip=${iconPackPref.get()}," +
             "tip=${themedIconSourcePref.get()}," +
             "ti=${prefs.themedIcons.get()}," +

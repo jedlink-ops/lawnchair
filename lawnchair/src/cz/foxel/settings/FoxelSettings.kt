@@ -2,6 +2,7 @@ package cz.foxel.settings
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
@@ -18,6 +19,8 @@ import app.lawnchair.smartspace.provider.SmartspaceProvider
 import app.lawnchair.ui.preferences.components.NavigationActionPreference
 import app.lawnchair.ui.preferences.components.NotificationDotsPreference
 import app.lawnchair.ui.preferences.components.controls.ClickablePreference
+import app.lawnchair.ui.preferences.components.controls.ListPreference
+import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
@@ -26,6 +29,7 @@ import app.lawnchair.ui.preferences.components.notificationServiceEnabled
 import app.lawnchair.ui.preferences.navigation.AboutLicenses
 import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
+import cz.foxel.icons.IconPacks
 import kotlinx.coroutines.launch
 
 /** Jediná obrazovka nastavení, krátká jako v Pixel Launcheru. */
@@ -40,6 +44,12 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
     val homeThemed = prefs.themedIcons.getAdapter()
     val drawerThemed = prefs.drawerThemedIcons.getAdapter()
     val forceThemed = prefs.forceIconMonochrome.getAdapter()
+
+    val iconPacks = remember {
+        listOf(ListPreferenceEntry("") { "Výchozí" }) + IconPacks.installed(context).map { (name, label) ->
+            ListPreferenceEntry(name) { label }
+        }
+    }
 
     PreferenceLayout(
         label = "Nastavení plochy",
@@ -88,6 +98,19 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 },
                 label = "Tematické ikony",
                 description = "Ikony v barvách tapety",
+            )
+            ListPreference(
+                adapter = prefs.iconPackPackage.getAdapter(),
+                entries = iconPacks,
+                label = "Balíček ikon",
+            )
+            ClickablePreference(
+                label = "Najít balíček ikon",
+                subtitle = "Otevře Obchod Play s ikonami ve stylu Pixelu",
+                onClick = {
+                    val search = Intent(Intent.ACTION_VIEW, Uri.parse("market://search?c=apps&q=pixel+icon+pack"))
+                    runCatching { context.startActivity(search) }
+                },
             )
             NavigationActionPreference(
                 label = "Mřížka plochy",

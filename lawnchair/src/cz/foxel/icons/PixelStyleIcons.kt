@@ -1,15 +1,17 @@
 package cz.foxel.icons
 
 import android.content.Context
+import android.content.pm.ActivityInfo
 import android.graphics.drawable.Drawable
 import com.android.launcher3.R
 
 /**
- * Ploché ikony na bílém kolečku pro aplikace Samsungu, aby ladily s aplikacemi od Googlu.
- * Symboly jsou z otevřené sady Material Icons (Apache 2.0).
+ * Ikony pro aplikace Samsungu, aby ladily s aplikacemi od Googlu. Když je v telefonu obdobná
+ * aplikace od Googlu, vezme se její skutečná ikona. Jinak plochý symbol z otevřené sady
+ * Material Icons (Apache 2.0).
  */
 object PixelStyleIcons {
-    const val VERSION = 1
+    private const val VERSION = 2
 
     private val icons = mapOf(
         "com.android.settings" to R.mipmap.fx_settings,
@@ -39,4 +41,28 @@ object PixelStyleIcons {
 
     fun get(context: Context, packageName: String): Drawable? =
         icons[packageName]?.let { context.getDrawable(it) }
+
+    private val google = mapOf(
+        "com.samsung.android.dialer" to "com.google.android.dialer",
+        "com.samsung.android.app.contacts" to "com.google.android.contacts",
+        "com.samsung.android.contacts" to "com.google.android.contacts",
+        "com.samsung.android.messaging" to "com.google.android.apps.messaging",
+        "com.samsung.android.calendar" to "com.google.android.calendar",
+        "com.sec.android.app.clockpackage" to "com.google.android.deskclock",
+        "com.sec.android.app.popupcalculator" to "com.google.android.calculator",
+        "com.sec.android.app.myfiles" to "com.google.android.apps.nbu.files",
+        "com.sec.android.app.voicenote" to "com.google.android.apps.recorder",
+        "com.samsung.android.app.find" to "com.google.android.apps.adm",
+    )
+
+    /** Hlavní obrazovka obdobné aplikace od Googlu, pokud je v telefonu. */
+    fun googleApp(context: Context, packageName: String): ActivityInfo? {
+        val name = google[packageName] ?: return null
+        val pm = context.packageManager
+        return pm.getLaunchIntentForPackage(name)?.resolveActivityInfo(pm, 0)
+    }
+
+    /** Změní se, když přibude nebo zmizí aplikace od Googlu, aby se ikona načetla znovu. */
+    fun state(context: Context, packageName: String?): String =
+        "$VERSION" + if (packageName != null && googleApp(context, packageName) != null) "g" else ""
 }
