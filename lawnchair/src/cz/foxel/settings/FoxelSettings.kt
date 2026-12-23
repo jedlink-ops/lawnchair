@@ -66,6 +66,11 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 description = "Nahoře v seznamu aplikací",
             )
             SwitchPreference(
+                adapter = prefs.dockSuggestions.getAdapter(),
+                label = "Návrhy aplikací v doku",
+                description = "Vyplní volná místa tím, co často používáte",
+            )
+            SwitchPreference(
                 adapter = prefs.allowRotation.getAdapter(),
                 label = "Povolit otáčení plochy",
             )

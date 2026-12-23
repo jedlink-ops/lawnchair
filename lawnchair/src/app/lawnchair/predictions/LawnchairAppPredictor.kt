@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
+import app.lawnchair.preferences.PreferenceManager
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherModel
 import com.android.launcher3.logger.LauncherAtom.ItemInfo
@@ -159,11 +160,15 @@ class LawnchairAppPredictor(private val context: Context) : StatsLogCompatManage
             idp.numDatabaseAllAppsColumns,
             currentDismissedApps,
         )
-        val hotseatTargets = predictionEngine.compileAppTargets(
-            hotseatCandidateRanked,
-            idp.numDatabaseHotseatIcons,
-            excludedHotseatItems,
-        )
+        val hotseatTargets = if (PreferenceManager.getInstance(context).dockSuggestions.get()) {
+            predictionEngine.compileAppTargets(
+                hotseatCandidateRanked,
+                idp.numDatabaseHotseatIcons,
+                excludedHotseatItems,
+            )
+        } else {
+            emptyList()
+        }
         val widgetTargets = predictionEngine.compileWidgetTargets(
             widgetCandidateRanked,
             dataModel,

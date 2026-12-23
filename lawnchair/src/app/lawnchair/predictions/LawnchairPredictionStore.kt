@@ -5,6 +5,7 @@ import app.lawnchair.util.isPackageInstalled
 import com.patrykmichalik.opto.core.firstBlocking
 import com.patrykmichalik.opto.core.setBlocking
 import com.patrykmichalik.opto.domain.Preference
+import kotlin.math.pow
 
 /**
  * Prediction store that supports both ordered and unordered modes.
@@ -67,15 +68,17 @@ class LawnchairPredictionStore(
     }
 
     /**
-     * Returns entries ranked by most recent order.
+     * Returns entries ranked by how often they were launched; recent launches weigh more.
      *
      * This is only useful for store with ordered mode.
      */
     fun getRanked(): List<String> = synchronized(lock) {
         cache
+            .asSequence()
             .filter { it.isNotEmpty() }
-            .groupingBy { it }
-            .eachCount()
+            .mapIndexed { index, key -> key to 0.5.pow(index / HALF_LIFE) }
+            .groupingBy { it.first }
+            .fold(0.0) { score, (_, weight) -> score + weight }
             .entries
             .sortedByDescending { it.value }
             .map { it.key }
@@ -120,5 +123,8 @@ class LawnchairPredictionStore(
 
     companion object {
         const val DEFAULT_MAX_SIZE = 250
+
+        /** After this many newer launches, a launch counts for half. */
+        private const val HALF_LIFE = 40.0
     }
 }

@@ -5,6 +5,8 @@ import android.app.prediction.AppTarget
 import android.app.prediction.AppTargetId
 import android.content.ComponentName
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.Process
@@ -118,13 +120,13 @@ class LawnchairPredictionEngine(
 
     /**
      * Returns a fallback ranking by merging weighted usage stats (if enabled and permitted) with a
-     * randomised activity list.
+     * stable list: common apps first, then the ones the user installed, newest first.
      */
     fun getFallbackRanked(): List<String> {
         val usageStatsRanked =
             if (shouldUseWeightedUsageStats()) getUsageStatsRanked() else emptyList()
-        val randomRanked = getRandomRanked()
-        return mergeRanked(usageStatsRanked, randomRanked)
+        val defaultRanked = getDefaultRanked()
+        return mergeRanked(usageStatsRanked, defaultRanked)
     }
 
     /**
@@ -182,7 +184,7 @@ class LawnchairPredictionEngine(
         )
     }
 
-    private fun getRandomRanked(): List<String> {
+    private fun getDefaultRanked(): List<String> {
         val launcherApps = context.getSystemService(LauncherApps::class.java) ?: return emptyList()
         val appFilter = AppFilter(context)
         return userProfilesInPredictionOrder()
@@ -198,10 +200,19 @@ class LawnchairPredictionEngine(
                 }.asSequence()
             }
             .filter { activityInfo -> appFilter.shouldShowApp(activityInfo.componentName) }
+            .sortedWith(
+                compareBy<LauncherActivityInfo> { activityInfo ->
+                    val rank = COMMON_APPS.indexOf(activityInfo.componentName.packageName)
+                    when {
+                        rank >= 0 -> rank
+                        activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM == 0 -> COMMON_APPS.size
+                        else -> COMMON_APPS.size + 1
+                    }
+                }.thenByDescending { it.firstInstallTime },
+            )
             .map { activityInfo -> toStoreKey(activityInfo.componentName, activityInfo.user) }
             .distinct()
             .toList()
-            .shuffled()
     }
 
     private fun resolvePackageToStoreKey(
@@ -272,5 +283,20 @@ class LawnchairPredictionEngine(
 
     companion object {
         private const val NUM_WIDGET_SUGGESTIONS = 20
+
+        /** Než se nasbírá, co se opravdu používá, nabídnou se tyhle běžné aplikace. */
+        private val COMMON_APPS = listOf(
+            "com.google.android.apps.maps",
+            "com.google.android.youtube",
+            "com.whatsapp",
+            "com.google.android.apps.photos",
+            "com.google.android.gm",
+            "com.sec.android.app.camera",
+            "com.android.chrome",
+            "com.google.android.calendar",
+            "com.samsung.android.calendar",
+            "com.android.settings",
+            "com.android.vending",
+        )
     }
 }
