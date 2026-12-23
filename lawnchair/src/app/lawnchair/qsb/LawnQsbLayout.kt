@@ -73,7 +73,8 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
                         val searchProvider = remember(searchProviderPref, context) {
                             getSearchProvider(context, searchProviderPref)
                         }
-                        val themed by prefs2.themedHotseatQsb.asState()
+                        // Jako na Pixelu: barevné logo, v barvách tapety jen s tematickými ikonami.
+                        val themed by prefs.themedIcons.observeAsState()
 
                         val supportsLens = searchProvider == Google || searchProvider == PixelSearch
                         val voiceIntent = remember(searchProvider, context) {

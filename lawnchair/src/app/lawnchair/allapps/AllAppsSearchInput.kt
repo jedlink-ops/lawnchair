@@ -38,6 +38,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.lifecycleScope
 import app.lawnchair.launcher
 import app.lawnchair.preferences.PreferenceManager
+import app.lawnchair.preferences.observeAsState
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.asState
 import app.lawnchair.preferences2.firstCached
@@ -164,7 +165,7 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                 val searchProvider = remember(searchProviderPref, context) {
                     getSearchProvider(context, searchProviderPref)
                 }
-                val themedQsb by prefs2.themedHotseatQsb.asState()
+                val themedQsb by prefs.themedIcons.observeAsState()
                 val shouldShowIcons by prefs2.matchHotseatQsbStyle.asState()
 
                 val supportsLens = searchProvider == Google || searchProvider == PixelSearch
