@@ -157,7 +157,7 @@ fun supportsRoundedCornersOnWindows(context: Context): Boolean {
 
 fun overrideAllAppsTextColor(textView: TextView) {
     val context = textView.context
-    val luminance = getAllAppsBaseColor(context, ColorTokens.AllAppsScrimColor.resolveColor(context)).luminance
+    val luminance = getAllAppsBaseColor(context).luminance
     val opacity = PreferenceManager.getInstance(context).drawerOpacity.get()
     if (luminance > 0.5f || opacity <= 0.3f) {
         textView.setTextColor(Themes.getAttrColor(context, R.attr.allAppsAlternateTextColor))
@@ -250,20 +250,14 @@ fun getFolderAnimDurationDelta(context: Context): Int {
     return prefs2.folderAnimationSpeed.firstCached(prefs2).durationDelta
 }
 
-/** Apply Lawnchair custom allapps colour to the provided colour */
-private fun getAllAppsBaseColor(context: Context, defaultColor: Int): Int {
-    val prefs2 = PreferenceManager2.getInstance(context)
-    val colorOptions: ColorOption = prefs2.appDrawerBackgroundColor.firstCached()
-    val color = colorOptions.colorPreferenceEntry.lightColor.invoke(context)
-    val baseColor = if (color != 0) color else defaultColor
-    return ColorUtils.setAlphaComponent(baseColor, 255)
-}
+/** Pozadí seznamu aplikací má stejnou barvu jako Pixel Launcher, bere ji ze systémové palety. */
+private fun getAllAppsBaseColor(context: Context): Int = context.getColor(R.color.materialColorSurfaceDim)
 
 /** Apply Lawnchair custom allapps opacity and colour to the provided colour */
-fun getAllAppsBackgroundColor(context: Context, defaultColor: Int): Int {
+fun getAllAppsBackgroundColor(context: Context, @Suppress("UNUSED_PARAMETER") defaultColor: Int): Int {
     val prefs = PreferenceManager.getInstance(context)
     val userOpacity = prefs.drawerOpacity.get()
-    return ColorUtils.setAlphaComponent(getAllAppsBaseColor(context, defaultColor), (userOpacity * 255).roundToInt())
+    return ColorUtils.setAlphaComponent(getAllAppsBaseColor(context), (userOpacity * 255).roundToInt())
 }
 
 fun Context.checkPackagePermission(packageName: String, permissionName: String): Boolean {
