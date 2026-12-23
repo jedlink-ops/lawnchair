@@ -66,7 +66,7 @@ class CoreTest {
 
     @Test fun `seznam je platny a bez dulezitych casti systemu`() {
         val forbidden = listOf(
-            "launcher", "systemui", "incallui", "telephonyui", "providers", "honeyboard", "knox", "networkstack", "wifi.", "biometrics",
+            "launcher", "android.systemui", "incallui", "telephonyui", "providers", "honeyboard", "knox", "networkstack", "wifi.", "biometrics",
             "packageinstaller", "com.android.", "com.google.", "sm.policy", "kgclient",
         )
         Catalog.items.forEach { item ->

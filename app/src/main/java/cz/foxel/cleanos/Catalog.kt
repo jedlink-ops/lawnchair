@@ -86,6 +86,9 @@ object Catalog {
         Junk("com.sec.android.app.dexonpc", "DeX pro počítač", Group.EXTRAS),
         Junk("com.samsung.android.app.watchmanagerstub", "Nabídka hodinek", Group.EXTRAS),
 
+        // Záznamník od Googlu jde stáhnout jen na Pixelu, proto se nenabízí k výměně.
+        Junk("com.sec.android.app.voicenote", "Hlasový záznamník", Group.EXTRAS, "Google ten svůj dává jen na Pixely, tenhle si radši nech", careful = true),
+
         // S náhradou
         Junk("com.samsung.android.dialer", "Telefon", Group.REPLACED, "Obrazovka hovoru od Samsungu zůstává v systému", careful = true, replacement = "com.google.android.dialer", role = "android.app.role.DIALER"),
         Junk("com.samsung.android.app.contacts", "Kontakty", Group.REPLACED, "Kontakty uložené jen v telefonu nejdřív přesuň do Googlu. Zmizí i nouzové kontakty na zamykací obrazovce", careful = true, replacement = "com.google.android.contacts"),
@@ -96,8 +99,7 @@ object Catalog {
         Junk("com.sec.android.app.myfiles", "Moje soubory", Group.REPLACED, replacement = "com.google.android.apps.nbu.files"),
         Junk("com.sec.android.gallery3d", "Galerie", Group.REPLACED, "Fotky v telefonu zůstanou", careful = true, replacement = "com.google.android.apps.photos"),
         Junk("com.samsung.android.app.notes", "Samsung Notes", Group.REPLACED, "Poznámky si pro jistotu nejdřív zálohuj", careful = true, replacement = "com.google.android.keep"),
-        Junk("com.sec.android.app.voicenote", "Hlasový záznamník", Group.REPLACED, "Nahrávky zůstanou v souborech", careful = true, replacement = "com.google.android.apps.recorder"),
-        Junk("com.samsung.android.messaging", "Zprávy", Group.REPLACED, replacement = "com.google.android.apps.messaging", role = "android.app.role.SMS"),
+        Junk("com.samsung.android.messaging", "Zprávy", Group.REPLACED, "SMS zůstanou v telefonu, Zprávy od Googlu si je načtou", careful = true, replacement = "com.google.android.apps.messaging", role = "android.app.role.SMS"),
         Junk("com.sec.android.daemonapp", "Počasí", Group.REPLACED, careful = true, replacement = "com.google.android.googlequicksearchbox"),
 
         Junk("com.samsung.android.app.reminder", "Připomínky", Group.REPLACED, careful = true, replacement = "com.google.android.apps.tasks"),
@@ -139,7 +141,6 @@ object Catalog {
         "com.google.android.apps.photos" to "Fotky",
         "com.google.android.apps.nbu.files" to "Files",
         "com.google.android.keep" to "Keep",
-        "com.google.android.apps.recorder" to "Záznamník",
         "com.google.android.apps.tasks" to "Úkoly",
         "com.google.android.apps.walletnfcrel" to "Peněženka",
         "com.google.android.apps.chromecast.app" to "Home",
