@@ -38,7 +38,7 @@ class Cleaner(
             return Obstacle.NeedsApp(replacement)
         }
         val role = junk.role ?: return null
-        val holders = shell.run("cmd role get-role-holders --user 0 $role").output.split(';', '\n').map { it.trim() }
+        val holders = shell.read("cmd role get-role-holders --user 0 $role").split(';', '\n').map { it.trim() }
         return if (replacement in holders) null else Obstacle.NeedsRole(replacement, role)
     }
 
@@ -70,7 +70,7 @@ class Cleaner(
     private suspend fun isActive(name: String) = name in packages("pm list packages --user 0 -e $name")
 
     /** Hledaný text v „pm list packages“ je jen část názvu, proto se vrací celé názvy k porovnání. */
-    private suspend fun packages(command: String): Set<String> = parsePackages(shell.run(command).output)
+    private suspend fun packages(command: String): Set<String> = parsePackages(shell.read(command))
 
     companion object {
         fun parsePackages(output: String): Set<String> =

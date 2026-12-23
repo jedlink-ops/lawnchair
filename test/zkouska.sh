@@ -54,4 +54,4 @@ if [ -n "$CODE" ] && [ -n "$PP" ]; then
   T=400 adb shell am instrument -w -e code "$CODE" -e pairPort "$PP" -e tlsPort "${TLS:-0}" -e class "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/parovani.txt | tail -20
 fi
 adb logcat -d -s CleanTest:I > $O/zapis.txt; adb logcat -d -b crash > $O/pady.txt; adb logcat -d | grep -iE 'cleanos|AndroidRuntime' | tail -200 > $O/log.txt
-exit 0
+

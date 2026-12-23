@@ -41,15 +41,23 @@ class Model(app: Application) : AndroidViewModel(app) {
 
     fun connect() = viewModelScope.launch {
         link = Link.CHECKING
-        link = if (adb.connect()) Link.ON else Link.OFF
-        if (link == Link.ON) refresh()
+        link = load(adb.connect())
     }
 
     /** Pro testy v emulátoru: spojení na daný port. */
     fun connectPort(port: Int) = viewModelScope.launch {
         link = Link.CHECKING
-        link = if (runCatching { adb.connect(port) }.getOrDefault(false)) Link.ON else Link.OFF
-        if (link == Link.ON) refresh()
+        link = load(runCatching { adb.connect(port) }.getOrDefault(false))
+    }
+
+    /** Připojeno je až ve chvíli, kdy se telefon opravdu podaří přečíst. */
+    private suspend fun load(connected: Boolean): Link {
+        if (!connected) return Link.OFF
+        return runCatching { refresh() }.fold({ Link.ON }, {
+            reportTitle = "Telefon se nepodařilo přečíst"
+            report = listOf(it.message.orEmpty() to false)
+            Link.OFF
+        })
     }
 
     private suspend fun refresh() {

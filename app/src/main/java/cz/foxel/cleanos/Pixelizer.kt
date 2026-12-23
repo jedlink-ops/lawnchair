@@ -23,7 +23,7 @@ class SettingStep(
     private val onlyIfPresent: Boolean = false,
 ) : Step(id, title, about, recommended) {
 
-    private suspend fun read(shell: Shell, space: String, key: String) = shell.run("settings get $space $key").output.trim()
+    private suspend fun read(shell: Shell, space: String, key: String) = shell.read("settings get $space $key").trim()
 
     override suspend fun isOn(shell: Shell): Boolean? {
         val current = values.map { (space, key, _) -> read(shell, space, key) }
@@ -66,7 +66,7 @@ class RoleStep(
 ) : Step(id, title, about, recommended) {
 
     private suspend fun holder(shell: Shell) =
-        shell.run("cmd role get-role-holders --user 0 $role").output.split(';', '\n').map { it.trim() }.firstOrNull { it.contains('.') && !it.contains(' ') }.orEmpty()
+        shell.read("cmd role get-role-holders --user 0 $role").split(';', '\n').map { it.trim() }.firstOrNull { it.contains('.') && !it.contains(' ') }.orEmpty()
 
     override suspend fun isOn(shell: Shell): Boolean? {
         if (!installed(shell, packageName)) return null
@@ -115,7 +115,7 @@ class CommandStep(
 }
 
 private suspend fun installed(shell: Shell, name: String) =
-    name in Cleaner.parsePackages(shell.run("pm list packages --user 0 -e ${ShellText.pkg(name)}").output)
+    name in Cleaner.parsePackages(shell.read("pm list packages --user 0 -e ${ShellText.pkg(name)}"))
 
 object Pixelizer {
     const val FOXEL = "cz.foxel.pixel"

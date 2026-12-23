@@ -57,6 +57,22 @@ class CoreTest {
         assertEquals(-1, ShellText.parse("useknuto").code)
     }
 
+    @Test fun `pozna konec vystupu`() {
+        fun ends(text: String) = ShellText.isComplete(Output().apply { write(text.toByteArray()) })
+        assertFalse(ends(""))
+        assertFalse(ends("text\n"))
+        assertFalse(ends("x__CLEANOS_KOD__"))
+        assertFalse(ends("x__CLEANOS_KOD__12"))
+        assertTrue(ends("ž".repeat(500) + "__CLEANOS_KOD__12\n"))
+    }
+
+    @Test fun `nepodarene cteni neni uklizeny telefon`() {
+        val broken = object : Shell {
+            override suspend fun run(command: String) = ShellResult("", -3)
+        }
+        assertThrows(IllegalStateException::class.java) { runBlocking { Cleaner(broken).states() } }
+    }
+
     @Test fun `do prikazu neprojde nic cizi`() {
         listOf("a; rm -rf /", "com.x && reboot", "", "com", "com.x\nreboot", "\$(id).b").forEach {
             assertThrows(IllegalArgumentException::class.java) { ShellText.pkg(it) }

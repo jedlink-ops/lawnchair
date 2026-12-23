@@ -5,9 +5,12 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import android.util.Log
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
+import io.github.muntashirakon.adb.AdbStream
 import java.io.ByteArrayInputStream
 import java.io.File
+import java.io.IOException
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
@@ -19,10 +22,13 @@ import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Date
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.bouncycastle.asn1.x500.X500Name
 import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
@@ -43,6 +49,9 @@ class Adb private constructor(private val context: Context) : Shell {
     }
 
     private val lock = Mutex()
+    private val shellLock = Mutex()
+    private var shell: AdbStream? = null
+    private var port = 0
     private val manager by lazy { load() }
 
     val isConnected get() = runCatching { manager.isConnected }.getOrDefault(false)
@@ -51,7 +60,7 @@ class Adb private constructor(private val context: Context) : Shell {
         get() = context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
     /** Připojí se k už spárovanému ladění. */
-    suspend fun connect(): Boolean = withContext(Dispatchers.IO) {
+    suspend fun connect(grant: Boolean = true): Boolean = withContext(Dispatchers.IO) {
         lock.withLock {
             if (isConnected) return@withLock true
             if (canUseSecureSettings) {
@@ -62,21 +71,26 @@ class Adb private constructor(private val context: Context) : Shell {
                     }
                 }
             }
-            runCatching { manager.autoConnect(context, 6_000) }
+            try {
+                blocking(CONNECT_LIMIT) { manager.autoConnect(context, 6_000) }
+            } catch (e: IOException) {
+                Log.i(TAG, "Připojení: ${e.message}")
+            }
             isConnected
-        }.also { if (it) afterConnect() }
+        }.also { if (it && grant) afterConnect() }
     }
 
     /** Připojení na známý port, používá se v testech. */
     suspend fun connect(port: Int): Boolean = withContext(Dispatchers.IO) {
         lock.withLock {
-            if (!isConnected) manager.connect("127.0.0.1", port)
+            if (!isConnected) blocking(CONNECT_LIMIT) { manager.connect("127.0.0.1", port) }
+            if (isConnected) this@Adb.port = port
             isConnected
         }
     }
 
     suspend fun pair(port: Int, code: String): Boolean = withContext(Dispatchers.IO) {
-        lock.withLock { manager.pair("127.0.0.1", port, code) }
+        lock.withLock { blocking(CONNECT_LIMIT) { manager.pair("127.0.0.1", port, code) } }
     }
 
     /** Po restartu telefonu se ladění přes Wi-Fi vypne. S tímto právem ho CleanOS zapne sám. */
@@ -85,36 +99,72 @@ class Adb private constructor(private val context: Context) : Shell {
     }
 
     override suspend fun run(command: String): ShellResult = withContext(Dispatchers.IO) {
-        if (!isConnected && !connect()) return@withContext ShellResult("Není spojení s laděním", -2)
-        try {
-            execute(command)
-        } catch (e: Exception) {
-            // Spojení mohlo usnout, jednou se zkusí znovu.
-            runCatching { manager.disconnect() }
-            if (!connect()) return@withContext ShellResult("Spojení se přerušilo", -2)
-            runCatching { execute(command) }.getOrElse { ShellResult(it.message.orEmpty(), -3) }
+        if (!isConnected && !reconnect()) return@withContext ShellResult("Není spojení s laděním", -2)
+        shellLock.withLock {
+            try {
+                execute(command)
+            } catch (e: IOException) {
+                // Spojení mohlo usnout, jednou se zkusí znovu.
+                closeShell()
+                runCatching { manager.disconnect() }
+                if (!reconnect()) return@withLock ShellResult("Spojení se přerušilo", -2)
+                try {
+                    execute(command)
+                } catch (e: IOException) {
+                    closeShell()
+                    ShellResult("Příkaz neprošel: ${e.message ?: e.javaClass.simpleName}", -3)
+                }
+            }
         }
     }
 
-    private fun execute(command: String): ShellResult =
-        manager.openStream("shell:" + ShellText.wrap(command)).use { stream ->
-            ShellText.parse(stream.openInputStream().readAll())
-        }
+    /** Naposledy použitý port má přednost, jinak se port ladění najde sám. */
+    private suspend fun reconnect(): Boolean =
+        (port != 0 && runCatching { connect(port) }.getOrDefault(false)) || connect(grant = false)
 
-    /** Konec spojení ze strany telefonu hlásí knihovna výjimkou, přečtený text tím není ztracený. */
-    private fun java.io.InputStream.readAll(): String {
-        val out = java.io.ByteArrayOutputStream()
-        val buffer = ByteArray(16 * 1024)
-        try {
-            while (true) {
-                val count = read(buffer)
-                if (count < 0) break
-                out.write(buffer, 0, count)
-            }
-        } catch (e: java.io.IOException) {
-            if (out.size() == 0) throw e
+    /**
+     * Všechny příkazy jdou jedním otevřeným shellem. Samostatné spojení na každý příkaz nejde použít,
+     * knihovna u krátkých příkazů nestihne zaznamenat začátek dřív než konec a ohlásí chybu.
+     */
+    private suspend fun execute(command: String): ShellResult = blocking(COMMAND_LIMIT) {
+        val stream = shell?.takeUnless { it.isClosed } ?: manager.openStream("shell:sh").also { shell = it }
+        val line = (ShellText.wrap(command) + "\n").toByteArray()
+        stream.write(line, 0, line.size)
+        stream.flush()
+        val out = Output()
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val count = stream.read(buffer, 0, buffer.size)
+            if (count < 0) throw IOException("shell skončil")
+            out.write(buffer, 0, count)
+            if (ShellText.isComplete(out)) break
         }
-        return out.toString("UTF-8").replace("\r\n", "\n")
+        ShellText.parse(out.toString("UTF-8"))
+    }
+
+    /** Čekání knihovny nemá časový limit, proto se po něm vlákno přeruší. */
+    private suspend fun <T> blocking(limit: Long, block: () -> T): T = try {
+        withTimeout(limit) {
+            runInterruptible(Dispatchers.IO) {
+                try {
+                    block()
+                } catch (e: InterruptedException) {
+                    throw e
+                } catch (e: IOException) {
+                    throw e
+                } catch (e: Exception) {
+                    throw IOException(e.message ?: e.javaClass.simpleName, e)
+                }
+            }
+        }
+    } catch (e: TimeoutCancellationException) {
+        throw IOException("telefon neodpověděl včas")
+    }
+
+    private fun closeShell() {
+        val old = shell ?: return
+        shell = null
+        runCatching { old.close() }
     }
 
     private fun load(): Manager {
@@ -137,6 +187,10 @@ class Adb private constructor(private val context: Context) : Shell {
     }
 
     companion object {
+        private const val TAG = "CleanOS"
+        private const val COMMAND_LIMIT = 90_000L
+        private const val CONNECT_LIMIT = 20_000L
+
         @Volatile private var instance: Adb? = null
 
         fun get(context: Context): Adb = instance ?: synchronized(this) {
