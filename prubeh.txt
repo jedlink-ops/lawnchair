@@ -1,0 +1,490 @@
++ P=cz.foxel.cleanos
+++ find apk -name '*debug.apk' '!' -name '*androidTest*'
+++ head -1
++ APP=apk/debug/app-debug.apk
+++ find apk -name '*androidTest*.apk'
+++ head -1
++ TEST=apk/androidTest/debug/app-debug-androidTest.apk
++ T=300
++ adb wait-for-device
+++ type -P adb
++ timeout 300 /usr/local/lib/android/sdk/platform-tools/adb wait-for-device
++ adb install -r -g apk/debug/app-debug.apk
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb install -r -g apk/debug/app-debug.apk
+Performing Streamed Install
+Success
++ adb install -r -g apk/androidTest/debug/app-debug-androidTest.apk
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb install -r -g apk/androidTest/debug/app-debug-androidTest.apk
+Performing Streamed Install
+Success
+++ find stubs -name '*.apk'
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.app.tips.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.rubin.app.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.arzone.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.messaging.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.app.clockpackage.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.sree.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.voc.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.app.sbrowser.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.gallery3d.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.dialer.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.facebook.system.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.bixby.agent.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.app.popupcalculator.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.calendar.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.app.myfiles.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.scloud.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.facebook.services.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.game.gamehome.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.app.spage.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.sec.android.app.kidshome.apk
++ for f in $(find stubs -name '*.apk' 2> /dev/null)
++ adb install -r stubs/com.samsung.android.bixby.wakeup.apk
++ adb shell settings put system screen_off_timeout 1800000
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put system screen_off_timeout 1800000
++ adb shell input keyevent WAKEUP
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell input keyevent WAKEUP
++ adb shell wm dismiss-keyguard
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm dismiss-keyguard
++ adb shell wm size 1080x2520
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm size 1080x2520
++ adb shell wm density 420
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm density 420
++ sleep 5
+++ adb shell getprop ro.build.version.release
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell getprop ro.build.version.release
+++ adb shell getprop ro.build.version.sdk
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell getprop ro.build.version.sdk
+++ adb shell getprop service.adb.tcp.port
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell getprop service.adb.tcp.port
+++ adb shell getprop ro.adb.secure
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell getprop ro.adb.secure
++ say 'Systém: 16 sdk 36, port , secure 0'
++ echo '== Systém: 16 sdk 36, port , secure 0'
++ tee -a snimky/vysledek.txt
+== Systém: 16 sdk 36, port , secure 0
++ adb shell settings put global development_settings_enabled 0
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put global development_settings_enabled 0
++ adb shell svc wifi disable
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell svc wifi disable
++ sleep 3
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity
++ snap 01-krok1 5
++ sleep 5
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ texts
++ grep -q 'Zapni možnosti'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cat /sdcard/u.xml
++ say 'krok 1 v pořádku'
++ echo '== krok 1 v pořádku'
++ tee -a snimky/vysledek.txt
+== krok 1 v pořádku
++ adb shell settings put global development_settings_enabled 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put global development_settings_enabled 1
++ adb shell input keyevent HOME
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell input keyevent HOME
++ sleep 2
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity
++ snap 01-krok2 4
++ sleep 4
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell svc wifi enable
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell svc wifi enable
++ sleep 12
++ adb shell input keyevent HOME
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell input keyevent HOME
++ sleep 2
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity
++ snap 01-krok3 4
++ sleep 4
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ tap 'Už mám spárováno, připojit'
++ python3 - 'Už mám spárováno, připojit'
+klepnuto Už mám spárováno, připojit
++ sleep 30
++ snap 01-nenalezeno 1
++ sleep 1
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ texts
++ adb shell uiautomator dump /sdcard/u.xml
++ grep -q 'Nepodařilo se připojit'
++ adb shell cat /sdcard/u.xml
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cat /sdcard/u.xml
++ say 'CHYBA nenalezené spojení'
++ echo '== CHYBA nenalezené spojení'
++ tee -a snimky/vysledek.txt
+== CHYBA nenalezené spojení
++ adb shell cmd uimode night yes
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cmd uimode night yes
+Night mode: yes
++ adb shell wm size 2184x1968
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm size 2184x1968
++ sleep 6
++ snap 01-tmavy
++ sleep 3
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell cmd uimode night no
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cmd uimode night no
+Night mode: no
++ adb shell wm size 1080x2520
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm size 1080x2520
++ sleep 5
++ adb logcat -c
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb logcat -c
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555
++ sleep 5
++ tap 'Always allow.*'
++ python3 - 'Always allow.*'
+klepnuto Always allow.*
++ tap 'Allow|Allow debugging'
++ python3 - 'Allow|Allow debugging'
+klepnuto Allow|Allow debugging
++ sleep 4
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555
++ snap 02-prehled 12
++ sleep 12
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 1:uklid 2:vymena 3:pixel 4:nastroje
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
++ snap 03-uklid 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 1:uklid 2:vymena 3:pixel 4:nastroje
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 2
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 2
++ snap 03-vymena 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 1:uklid 2:vymena 3:pixel 4:nastroje
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 3
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 3
++ snap 03-pixel 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 1:uklid 2:vymena 3:pixel 4:nastroje
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 4
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 4
++ snap 03-nastroje 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
++ sleep 10
++ tap Rozbalit
++ python3 - Rozbalit
+klepnuto Rozbalit
++ snap 04-uklid-rozbaleny
++ sleep 3
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ tap 'Odebrat [0-9]+'
++ python3 - 'Odebrat [0-9]+'
+klepnuto Odebrat [0-9]+
++ snap 05-potvrzeni
++ sleep 3
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ tap Odebrat
++ python3 - Odebrat
+klepnuto Odebrat
++ sleep 25
++ snap 06-vysledek
++ sleep 3
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell pm list packages --user 0
++ grep -E 'samsung|sec\.|facebook'
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell pm list packages --user 0
++ adb shell wm size 2184x1968
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm size 2184x1968
++ sleep 6
++ adb shell cmd uimode night yes
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cmd uimode night yes
+Night mode: yes
++ for i in 0:prehled 1:uklid 2:vymena 3:pixel
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 0
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 0
++ snap 07-rozlozeny-prehled 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 0:prehled 1:uklid 2:vymena 3:pixel
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 1
++ snap 07-rozlozeny-uklid 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 0:prehled 1:uklid 2:vymena 3:pixel
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 2
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 2
++ snap 07-rozlozeny-vymena 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ for i in 0:prehled 1:uklid 2:vymena 3:pixel
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 3
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n cz.foxel.cleanos/.MainActivity --ei port 5555 --ei tab 3
++ snap 07-rozlozeny-pixel 11
++ sleep 11
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell cmd uimode night no
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cmd uimode night no
+Night mode: no
++ adb shell wm size reset
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm size reset
++ adb shell wm density reset
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell wm density reset
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ tee snimky/testy.txt
++ T=400
++ adb shell am instrument -w -e port 5555 -e notClass cz.foxel.cleanos.PhoneTest#f_parovani cz.foxel.cleanos.test/androidx.test.runner.AndroidJUnitRunner
++ tail -60
+++ type -P adb
++ timeout 400 /usr/local/lib/android/sdk/platform-tools/adb shell am instrument -w -e port 5555 -e notClass cz.foxel.cleanos.PhoneTest#f_parovani cz.foxel.cleanos.test/androidx.test.runner.AndroidJUnitRunner
+
+cz.foxel.cleanos.PhoneTest:.....
+
+Time: 8.527
+
+OK (5 tests)
+
+
++ adb shell am force-stop cz.foxel.cleanos
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop cz.foxel.cleanos
++ adb shell settings put global development_settings_enabled 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put global development_settings_enabled 1
++ adb shell svc wifi enable
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell svc wifi enable
++ sleep 4
++ adb shell settings put global adb_wifi_enabled 1
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put global adb_wifi_enabled 1
++ sleep 4
++ tap 'Always allow.*'
++ python3 - 'Always allow.*'
+nenalezeno Always allow.*
++ tap Allow
++ python3 - Allow
+nenalezeno Allow
++ sleep 3
++ adb shell am start -a android.settings.ADB_WIFI_SETTINGS
++ true
++ adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es :settings:fragment_args_key toggle_adb_wireless
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS --es :settings:fragment_args_key toggle_adb_wireless
++ sleep 5
++ snap 08-ladeni 1
++ sleep 1
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ tap 'Wireless debugging'
++ python3 - 'Wireless debugging'
+klepnuto Wireless debugging
++ sleep 4
++ snap 09-bezdratove 1
++ sleep 1
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ tap 'Pair device with pairing code'
++ python3 - 'Pair device with pairing code'
+klepnuto Pair device with pairing code
++ sleep 5
++ snap 10-kod 1
++ sleep 1
++ adb exec-out screencap -p
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
+++ texts
+++ adb shell uiautomator dump /sdcard/u.xml
+++ adb shell cat /sdcard/u.xml
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell cat /sdcard/u.xml
++ X='<?xml version='\''1.0'\'' encoding='\''UTF-8'\'' standalone='\''yes'\'' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[28,903][1052,1570]" drawing-order="0" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="2" hint=""><node index="0" text="" resource-id="com.android.settings:id/action_bar_root" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/parentPanel" class="androidx.appcompat.widget.LinearLayoutCompat" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/topPanel" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/title_template" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="Pair with device" resource-id="com.android.settings:id/alertTitle" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[133,992][947,1063]" drawing-order="2" hint="" /></node></node><node index="1" text="" resource-id="com.android.settings:id/customPanel" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="3" hint=""><node index="0" text="" resource-id="com.android.settings:id/custom" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/dialog_scrollview" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_adbwirelessdialog" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_pairing_six_digit" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1343]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[91,1084][989,1343]" drawing-order="1" hint=""><node index="0" text="Wi‑Fi pairing code" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1084][426,1135]" drawing-order="1" hint="" /><node index="1" text="912636" resource-id="com.android.settings:id/pairing_code" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1135][343,1220]" drawing-order="2" hint="" /><node index="2" text="IP address &amp; Port" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1220][419,1292]" drawing-order="3" hint="" /><node index="3" text="10.0.2.16:40903" resource-id="com.android.settings:id/ip_addr" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1292][403,1343]" drawing-order="4" hint="" /></node></node></node></node></node></node><node index="2" text="" resource-id="com.android.settings:id/buttonPanel" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="4" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="1" hint=""><node index="0" text="Cancel" resource-id="android:id/button2" class="android.widget.Button" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[804,1375][978,1517]" drawing-order="3" hint="" /></node></node></node></node></node></node></node></node></hierarchy>'
+++ echo '<?xml version='\''1.0'\'' encoding='\''UTF-8'\'' standalone='\''yes'\'' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[28,903][1052,1570]" drawing-order="0" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="2" hint=""><node index="0" text="" resource-id="com.android.settings:id/action_bar_root" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/parentPanel" class="androidx.appcompat.widget.LinearLayoutCompat" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/topPanel" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/title_template" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="Pair with device" resource-id="com.android.settings:id/alertTitle" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[133,992][947,1063]" drawing-order="2" hint="" /></node></node><node index="1" text="" resource-id="com.android.settings:id/customPanel" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="3" hint=""><node index="0" text="" resource-id="com.android.settings:id/custom" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/dialog_scrollview" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_adbwirelessdialog" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_pairing_six_digit" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1343]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[91,1084][989,1343]" drawing-order="1" hint=""><node index="0" text="Wi‑Fi pairing code" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1084][426,1135]" drawing-order="1" hint="" /><node index="1" text="912636" resource-id="com.android.settings:id/pairing_code" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1135][343,1220]" drawing-order="2" hint="" /><node index="2" text="IP address &amp; Port" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1220][419,1292]" drawing-order="3" hint="" /><node index="3" text="10.0.2.16:40903" resource-id="com.android.settings:id/ip_addr" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1292][403,1343]" drawing-order="4" hint="" /></node></node></node></node></node></node><node index="2" text="" resource-id="com.android.settings:id/buttonPanel" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="4" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="1" hint=""><node index="0" text="Cancel" resource-id="android:id/button2" class="android.widget.Button" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[804,1375][978,1517]" drawing-order="3" hint="" /></node></node></node></node></node></node></node></node></hierarchy>'
+++ grep -oE 'text="[0-9]{6}"'
+++ head -1
+++ tr -dc 0-9
++ CODE=912636
+++ echo '<?xml version='\''1.0'\'' encoding='\''UTF-8'\'' standalone='\''yes'\'' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[28,903][1052,1570]" drawing-order="0" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="2" hint=""><node index="0" text="" resource-id="com.android.settings:id/action_bar_root" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/parentPanel" class="androidx.appcompat.widget.LinearLayoutCompat" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1528]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/topPanel" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/title_template" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,945][1010,1063]" drawing-order="1" hint=""><node index="0" text="Pair with device" resource-id="com.android.settings:id/alertTitle" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[133,992][947,1063]" drawing-order="2" hint="" /></node></node><node index="1" text="" resource-id="com.android.settings:id/customPanel" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="3" hint=""><node index="0" text="" resource-id="com.android.settings:id/custom" class="android.widget.FrameLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/dialog_scrollview" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_adbwirelessdialog" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1364]" drawing-order="1" hint=""><node index="0" text="" resource-id="com.android.settings:id/l_pairing_six_digit" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1063][1010,1343]" drawing-order="1" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[91,1084][989,1343]" drawing-order="1" hint=""><node index="0" text="Wi‑Fi pairing code" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1084][426,1135]" drawing-order="1" hint="" /><node index="1" text="912636" resource-id="com.android.settings:id/pairing_code" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1135][343,1220]" drawing-order="2" hint="" /><node index="2" text="IP address &amp; Port" resource-id="" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1220][419,1292]" drawing-order="3" hint="" /><node index="3" text="10.0.2.16:40903" resource-id="com.android.settings:id/ip_addr" class="android.widget.TextView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[112,1292][403,1343]" drawing-order="4" hint="" /></node></node></node></node></node></node><node index="2" text="" resource-id="com.android.settings:id/buttonPanel" class="android.widget.ScrollView" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="4" hint=""><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[70,1364][1010,1528]" drawing-order="1" hint=""><node index="0" text="Cancel" resource-id="android:id/button2" class="android.widget.Button" package="com.android.settings" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[804,1375][978,1517]" drawing-order="3" hint="" /></node></node></node></node></node></node></node></node></hierarchy>'
+++ tail -1
+++ grep -oE 'text="[0-9.]+:[0-9]+"'
+++ sed 's/.*://'
+++ tr -dc 0-9
++ PP=40903
+++ adb shell getprop service.adb.tls.port
+++ tr -dc 0-9
++++ type -P adb
+++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell getprop service.adb.tls.port
++ TLS=
++ say 'Párovací kód 6 číslic, port 40903, připojovací port '
++ echo '== Párovací kód 6 číslic, port 40903, připojovací port '
++ tee -a snimky/vysledek.txt
+== Párovací kód 6 číslic, port 40903, připojovací port 
++ '[' -n 912636 ']'
++ '[' -n 40903 ']'
++ T=400
++ adb shell am instrument -w -e code 912636 -e pairPort 40903 -e tlsPort 0 -e class cz.foxel.cleanos.PhoneTest#f_parovani cz.foxel.cleanos.test/androidx.test.runner.AndroidJUnitRunner
++ tee snimky/parovani.txt
++ tail -20
+++ type -P adb
++ timeout 400 /usr/local/lib/android/sdk/platform-tools/adb shell am instrument -w -e code 912636 -e pairPort 40903 -e tlsPort 0 -e class cz.foxel.cleanos.PhoneTest#f_parovani cz.foxel.cleanos.test/androidx.test.runner.AndroidJUnitRunner
+
+cz.foxel.cleanos.PhoneTest:.
+
+Time: 0.335
+
+OK (1 test)
+
+
++ adb logcat -d -s CleanTest:I
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb logcat -d -s CleanTest:I
++ adb logcat -d -b crash
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb logcat -d -b crash
++ adb logcat -d
++ grep -E 'CleanOS|CleanTest|AdbConnection|adbd|TestRunner|FATAL'
++ tail -400
+++ type -P adb
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb logcat -d

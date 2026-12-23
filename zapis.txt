@@ -1,0 +1,10 @@
+--------- beginning of main
+12-23 07:14:22.321  9176  9197 I CleanTest: CleanOS: průběh zavření
+12-23 07:14:22.321  9176  9197 I CleanTest:   0.0 s  Awake | ? | jas ? | poloha 0 | com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+12-23 07:14:22.321  9176  9197 I CleanTest: 
+12-23 07:14:22.321  9176  9197 I CleanTest: Zámky:
+12-23 07:14:22.321  9176  9197 I CleanTest: Wake Locks: size=1
+12-23 07:14:22.321  9176  9197 I CleanTest:   PARTIAL_WAKE_LOCK                 '*gms_scheduler*/com.google.android.gms/.phenotype.service.sync.PhenotypeConfigurator' ACQ=-832ms (uid=10146 pid=1411 ws=WorkSource{10146 com.google.android.gms})
+12-23 07:14:22.321  9176  9197 I CleanTest: 
+12-23 07:14:22.321  9176  9197 I CleanTest: Systém:
+12-23 07:14:22.321  9176  9197 I CleanTest: 

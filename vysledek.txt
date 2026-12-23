@@ -1,0 +1,4 @@
+== Systém: 16 sdk 36, port , secure 0
+== krok 1 v pořádku
+== CHYBA nenalezené spojení
+== Párovací kód 6 číslic, port 40903, připojovací port 

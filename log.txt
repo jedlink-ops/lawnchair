@@ -1,0 +1,49 @@
+12-23 07:14:22.321  9176  9197 I CleanTest: CleanOS: průběh zavření
+12-23 07:14:22.321  9176  9197 I CleanTest:   0.0 s  Awake | ? | jas ? | poloha 0 | com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+12-23 07:14:22.321  9176  9197 I CleanTest: 
+12-23 07:14:22.321  9176  9197 I CleanTest: Zámky:
+12-23 07:14:22.321  9176  9197 I CleanTest: Wake Locks: size=1
+12-23 07:14:22.321  9176  9197 I CleanTest:   PARTIAL_WAKE_LOCK                 '*gms_scheduler*/com.google.android.gms/.phenotype.service.sync.PhenotypeConfigurator' ACQ=-832ms (uid=10146 pid=1411 ws=WorkSource{10146 com.google.android.gms})
+12-23 07:14:22.321  9176  9197 I CleanTest: 
+12-23 07:14:22.321  9176  9197 I CleanTest: Systém:
+12-23 07:14:22.321  9176  9197 I CleanTest: 
+12-23 07:14:22.430  9176  9197 I TestRunner: finished: d_zaznam_a_animace(cz.foxel.cleanos.PhoneTest)
+12-23 07:14:22.431  9176  9197 I TestRunner: started: e_tapety(cz.foxel.cleanos.PhoneTest)
+12-23 07:14:23.133  9176  9197 I TestRunner: finished: e_tapety(cz.foxel.cleanos.PhoneTest)
+12-23 07:14:23.134  9176  9197 I TestRunner: run finished: 5 tests, 0 failed, 0 ignored
+12-23 07:14:23.286   556   556 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-23 07:14:23.286   556  9205 I adbd    : host-33: read failed: Success
+12-23 07:14:23.286   556  9205 I adbd    : host-33: connection terminated: read failed
+12-23 07:14:23.286   556   556 I adbd    : BlockingConnectionAdapter(host-33): stopping
+12-23 07:14:23.286   556   556 I adbd    : BlockingConnectionAdapter(host-33): stopped
+12-23 07:14:23.286   556   556 I adbd    : BlockingConnectionAdapter(host-33): destructing
+12-23 07:14:23.287   556   556 I adbd    : BlockingConnectionAdapter(host-33): already stopped
+12-23 07:14:24.293   556   556 W adbd    : timeout expired while flushing socket, closing
+12-23 07:15:03.556 10342 10342 W getprop : type=1400 audit(0.0:243): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:shell:s0 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0
+12-23 07:15:03.745   556   570 I adbd    : jdwp connection from 10357
+12-23 07:15:04.051 10357 10370 I TestRunner: run started: 1 tests
+12-23 07:15:04.051 10357 10370 I TestRunner: started: f_parovani(cz.foxel.cleanos.PhoneTest)
+12-23 07:15:04.108   672 10315 I AdbDebuggingManager: Pairing succeeded key=QAAAAFPYLJUl1CBRcObfO9pl8WD24OI0aT45fCrdvpTk57Kqt05ZvodW0qGSUkWvc1EAwk7pxQ5cOkfMfwFWKs7/2njqgVcQWQ7HlePxs87qT0LbcyOC8/UUQ/Q077+dBV8EAF4/OarI+qu0VyLGRTnwS7csQUuh5FJpJe7Zie29gz2uBU+U4FCUhXwLamJIquIlnyamOaDiJZV+YXldYiWc36fsW884eBi0iMqJVNzX/cx2lFWfrjYCdPw9UWH2YjCji42WSk/NPlDp85v0KPSbKAqcdepS6zVqCQMfV1NhHMhb0K1zJcYkF4EfsL97rtenSmgdIm+alaLD/w7jhlrwbnI1ROeeX2T7V8uiyW36wBv4ciDnutED34WOFYzvTSVcSQ+dI0mhYkW1KRbRjJrUWGWkcEy6FTuGy/4SnuQ1z4GmPm/xrfZFr5XwAGPoCBYhzaP0Z7+tpTWfjbUgkpYDPqaFUdH1Ownhujzh8R3w/UEHsLRQTfsANV+dNu+E24daaUP0vNl/bHz5dQTnAsAAzUVP+GyamZf0JdcLGrqhaRJPr3Dmbb6G1BhpDyKxfjMBW1r/U8COPZts4nsPPXp7NGq0Rvbf7jFyuiTOiG4gv7DOTBmk2Kx8Bz/xWIpzWalnYS1Ivm40ljnn1VfeZswLKFeyyhLtmBMM/RABs6F2CDbNh8k2ZwEAAQA= CleanOS
+12-23 07:15:04.219   556   556 I adbd    : New TLS connection [fd=34]
+12-23 07:15:04.226   556 10384 I adbd    : host-34: read thread spawning
+12-23 07:15:04.228   556 10385 I adbd    : host-34: write thread spawning
+12-23 07:15:04.229   556 10384 I adbd    : host-34: Received STLS packet. Stopping read thread.
+12-23 07:15:04.231   556 10387 I adbd    : [server]: Initializing adbwifi TlsConnection
+12-23 07:15:04.231   556 10387 I adbd    : [server]: Starting adbwifi tls handshake
+12-23 07:15:04.250 10357 10386 D AdbConnection: Handshake succeeded.
+12-23 07:15:04.250   556 10387 I adbd    : [server]: Handshake succeeded.
+12-23 07:15:04.250   556 10387 I adbd    : adbd_wifi_secure_connect: connected host-34
+12-23 07:15:04.250   556   566 I adbd    : adbd_auth: marking framework writable
+12-23 07:15:04.251   556 10388 I adbd    : host-34: read thread spawning
+12-23 07:15:04.384 10357 10370 I TestRunner: finished: f_parovani(cz.foxel.cleanos.PhoneTest)
+12-23 07:15:04.386 10357 10370 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-23 07:15:04.513   556 10388 E adbd    : [server]: SSL_read failed [invalid library (0)]
+12-23 07:15:04.513   556 10388 I adbd    : host-34: read failed: Success
+12-23 07:15:04.513   556 10388 I adbd    : host-34: connection terminated: read failed
+12-23 07:15:04.513   556   556 I adbd    : ADB wifi device disconnected
+12-23 07:15:04.513   556   556 I adbd    : BlockingConnectionAdapter(host-34): stopping
+12-23 07:15:04.513   556   566 I adbd    : adbd_auth: marking framework writable
+12-23 07:15:04.513   556   556 I adbd    : BlockingConnectionAdapter(host-34): stopped
+12-23 07:15:04.513   556   556 I adbd    : BlockingConnectionAdapter(host-34): destructing
+12-23 07:15:04.513   556   556 I adbd    : BlockingConnectionAdapter(host-34): already stopped
+12-23 07:15:04.529   556   556 I adbd    : Remote process closed the socket (on MSG_PEEK)

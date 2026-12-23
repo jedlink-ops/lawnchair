@@ -1,0 +1,10 @@
+++ type -P adb
++ timeout 400 /usr/local/lib/android/sdk/platform-tools/adb shell am instrument -w -e port 5555 -e notClass cz.foxel.cleanos.PhoneTest#f_parovani cz.foxel.cleanos.test/androidx.test.runner.AndroidJUnitRunner
+
+cz.foxel.cleanos.PhoneTest:.....
+
+Time: 8.527
+
+OK (5 tests)
+
+
