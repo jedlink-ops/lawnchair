@@ -1,6 +1,6 @@
 #!/bin/bash
 # Zkouška CleanOS v emulátoru: spojení, skutečné příkazy, párování a snímky.
-O=snimky; mkdir -p $O; P=cz.foxel.cleanos
+O=snimky; mkdir -p $O; exec > >(tee $O/prubeh.txt) 2>&1; adb() { timeout ${T:-60} "$(type -P adb)" "$@"; }; set -x; P=cz.foxel.cleanos
 APP=$(find apk -name '*debug.apk' ! -name '*androidTest*' | head -1); TEST=$(find apk -name '*androidTest*.apk' | head -1)
 say() { echo "== $*" | tee -a $O/vysledek.txt; }
 snap() { sleep ${2:-3}; adb exec-out screencap -p > $O/$1.png; }
@@ -8,16 +8,16 @@ texts() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell ca
 tap() { # klepne na prvek podle textu
   python3 - "$1" <<'P'
 import re,subprocess,sys
-subprocess.run(['adb','shell','uiautomator','dump','/sdcard/u.xml'],capture_output=True)
-x=subprocess.run(['adb','exec-out','cat','/sdcard/u.xml'],capture_output=True,text=True).stdout
+subprocess.run(['timeout','40','adb','shell','uiautomator','dump','/sdcard/u.xml'],capture_output=True)
+x=subprocess.run(['timeout','40','adb','exec-out','cat','/sdcard/u.xml'],capture_output=True,text=True).stdout
 for n in re.findall(r'<node[^>]*>',x):
     t=re.search(r' text="([^"]*)"',n); d=re.search(r'content-desc="([^"]*)"',n); b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n)
     if b and any(m and re.fullmatch(sys.argv[1],m[1]) for m in(t,d)):
-        a=list(map(int,b.groups())); subprocess.run(['adb','shell','input','tap',str((a[0]+a[2])//2),str((a[1]+a[3])//2)]); print('klepnuto',sys.argv[1]); sys.exit(0)
+        a=list(map(int,b.groups())); subprocess.run(['timeout','40','adb','shell','input','tap',str((a[0]+a[2])//2),str((a[1]+a[3])//2)]); print('klepnuto',sys.argv[1]); sys.exit(0)
 print('nenalezeno',sys.argv[1]); sys.exit(1)
 P
 }
-adb wait-for-device
+T=300 adb wait-for-device
 adb install -r -g "$APP" && adb install -r -g "$TEST" || exit 1
 for f in $(find stubs -name '*.apk' 2>/dev/null); do adb install -r "$f" >/dev/null 2>&1 || say "náhražka $f nejde"; done
 adb shell settings put system screen_off_timeout 1800000
@@ -41,7 +41,7 @@ for i in 0:prehled 1:uklid 2:vymena 3:pixel; do adb shell am force-stop $P; adb 
 adb shell cmd uimode night no; adb shell wm size reset; adb shell wm density reset
 # skutečné příkazy
 adb shell am force-stop $P
-adb shell am instrument -w -e port 5555 -e notClass "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/testy.txt | tail -60
+T=400 adb shell am instrument -w -e port 5555 -e notClass "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/testy.txt | tail -60
 # bezdrátové párování kódem
 adb shell am force-stop $P; adb shell svc wifi enable; sleep 4
 adb shell settings put global adb_wifi_enabled 1; sleep 4; tap "Always allow.*"; tap "Allow" ; sleep 3
@@ -51,7 +51,7 @@ snap 08-ladeni 1; tap "Wireless debugging"; sleep 4; snap 09-bezdratove 1; tap "
 X=$(texts); CODE=$(echo "$X" | grep -oE 'text="[0-9]{6}"' | head -1 | tr -dc 0-9); PP=$(echo "$X" | grep -oE 'text="[0-9.]+:[0-9]+"' | tail -1 | sed 's/.*://' | tr -dc 0-9); TLS=$(adb shell getprop service.adb.tls.port | tr -dc 0-9)
 say "Párovací kód ${#CODE} číslic, port $PP, připojovací port $TLS"
 if [ -n "$CODE" ] && [ -n "$PP" ]; then
-  adb shell am instrument -w -e code "$CODE" -e pairPort "$PP" -e tlsPort "${TLS:-0}" -e class "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/parovani.txt | tail -20
+  T=400 adb shell am instrument -w -e code "$CODE" -e pairPort "$PP" -e tlsPort "${TLS:-0}" -e class "$P.PhoneTest#f_parovani" $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $O/parovani.txt | tail -20
 fi
 adb logcat -d -s CleanTest:I > $O/zapis.txt; adb logcat -d -b crash > $O/pady.txt; adb logcat -d | grep -iE 'cleanos|AndroidRuntime' | tail -200 > $O/log.txt
 exit 0
