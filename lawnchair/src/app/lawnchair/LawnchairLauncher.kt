@@ -81,6 +81,7 @@ import cz.foxel.discover.DiscoverOverlay
 import cz.foxel.fold.FoldAwake
 import cz.foxel.fold.FoldDisplay
 import cz.foxel.popup.UninstallShortcut
+import cz.foxel.weather.Weather
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -402,6 +403,7 @@ class LawnchairLauncher : QuickstepLauncher() {
     override fun onResume() {
         super.onResume()
         foldAwake.onResume()
+        Weather.onHomeShown(this, preferenceManager2.enableSmartspace.firstCached() && preferenceManager2.foxelWeather.firstCached())
         restartIfPending()
         refreshPredictionContainersFromModel()
 

@@ -751,8 +751,8 @@ class PreferenceManager2 @Inject constructor(
         onSet = { reloadHelper.recreate() },
     )
 
-    val smartspaceAagWidget = preference(
-        key = booleanPreferencesKey("enable_smartspace_aag_widget"),
+    val foxelWeather = preference(
+        key = booleanPreferencesKey("foxel_weather"),
         defaultValue = true,
     )
 

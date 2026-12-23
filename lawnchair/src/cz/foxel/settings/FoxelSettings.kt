@@ -1,6 +1,5 @@
 package cz.foxel.settings
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -9,15 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.smartspace.provider.SmartspaceProvider
 import app.lawnchair.ui.preferences.components.NavigationActionPreference
 import app.lawnchair.ui.preferences.components.NotificationDotsPreference
 import app.lawnchair.ui.preferences.components.controls.ClickablePreference
@@ -33,7 +31,7 @@ import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
 import cz.foxel.fold.FoldLog
 import cz.foxel.icons.IconPacks
-import kotlinx.coroutines.launch
+import cz.foxel.weather.Weather
 
 /** Jediná obrazovka nastavení, krátká jako v Pixel Launcheru. */
 @Composable
@@ -41,13 +39,17 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
-    val scope = rememberCoroutineScope()
 
     val dotsEnabled by remember { notificationDotsEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
     val homeThemed = prefs.themedIcons.getAdapter()
     val drawerThemed = prefs.drawerThemedIcons.getAdapter()
     val forceThemed = prefs.forceIconMonochrome.getAdapter()
 
+    var weatherAllowed by remember { mutableStateOf(Weather.isAllowed(context)) }
+    LifecycleResumeEffect(Unit) {
+        weatherAllowed = Weather.isAllowed(context)
+        onPauseOrDispose { }
+    }
     var foldLog by remember { mutableStateOf(FoldLog.read(context)) }
     val iconPacks = remember {
         listOf(ListPreferenceEntry("") { "Výchozí" }) + IconPacks.installed(context).map { (name, label) ->
@@ -127,16 +129,22 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 label = "V kostce",
                 description = "Datum a události nahoře na první stránce",
             )
-            ClickablePreference(
-                label = "Počasí vedle data",
-                subtitle = "Povolit údaje z aplikace Google",
-                onClick = {
-                    scope.launch {
-                        prefs2.smartspaceAagWidget.set(true)
-                        SmartspaceProvider.INSTANCE.get(context).startSetup(context as Activity)
-                    }
-                },
+            SwitchPreference(
+                adapter = prefs2.foxelWeather.getAdapter(),
+                label = "Počasí pod datem",
+                description = "Podle přibližné polohy telefonu",
             )
+            if (!weatherAllowed) {
+                ClickablePreference(
+                    label = "Povolit polohu pro počasí",
+                    subtitle = "Bez ní se ukáže jen datum",
+                    onClick = {
+                        // Systém se po odmítnutí znovu nezeptá, proto rovnou obrazovka s oprávněními.
+                        val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                        runCatching { context.startActivity(details) }
+                    },
+                )
+            }
             SwitchPreference(
                 adapter = prefs2.enableFeed.getAdapter(),
                 label = "Google Discover",

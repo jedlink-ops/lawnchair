@@ -21,7 +21,7 @@ class SmartspaceProvider @Inject constructor(
 ) : SafeCloseable {
 
     val dataSources = listOf(
-        SmartspaceWidgetReader(context),
+        WeatherProvider(context),
         BatteryStatusProvider(context),
         TorchProvider(context),
         NowPlayingProvider(context),

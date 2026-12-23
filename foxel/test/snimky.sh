@@ -16,6 +16,7 @@ for s in 1968x2184:vyska 2184x1968:sirka 1080x2520:vnejsi; do
   tah 540 1900 90; snap pixel-${s##*:}-aplikace; adb shell input keyevent HOME; sleep 2
 done
 adb shell wm size reset; adb shell wm density reset; sleep 4
+adb shell cmd location set-location-enabled true; adb emu geo fix 13.97 49.96 >/dev/null 2>&1
 adb install -r -g "$APK" 2>&1 | tee $O/instalace.txt
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
@@ -57,6 +58,11 @@ adb shell dumpsys activity $HOME_ACT > $O/launcher-vnejsi.txt 2>&1
 C=$(adb shell pm path com.android.chrome | head -1 | sed 's/package://' | tr -d '\r'); adb pull "$C" /tmp/chrome.apk >/dev/null 2>&1
 A=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1); $A dump badging /tmp/chrome.apk 2>/dev/null | grep -E "^application|launchable" > $O/chrome.txt; $A dump xmltree /tmp/chrome.apk --file AndroidManifest.xml 2>/dev/null | grep -iE "icon" | head -20 >> $O/chrome.txt
 adb logcat -d -s RoundIcons:D > $O/ikony.txt
+# počasí: co se stáhlo, klepnutí na něj a žádost o polohu při prvním spuštění
+adb logcat -d -s FoxelPocasi:I > $O/pocasi.txt; adb shell run-as $P cat shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1 || adb shell cat /data/data/$P/shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1
+adb shell input keyevent HOME; sleep 2; snap 15-pocasi
+adb shell rm -f /data/data/$P/shared_prefs/foxel_weather.xml; adb shell pm revoke $P android.permission.ACCESS_COARSE_LOCATION; sleep 2; adb shell input keyevent HOME; sleep 10; snap 16-zadost
+adb shell input keyevent BACK; adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION; sleep 1
 # skutečné zavření a otevření
 adb shell wm size reset; adb shell wm density reset; sleep 4; adb shell input keyevent HOME; sleep 3
 snap 9-otevreny; adb emu fold; sleep 4; snap 10-zavreny
