@@ -79,6 +79,7 @@ import com.kieronquinn.app.smartspacer.sdk.client.SmartspacerClient
 import com.patrykmichalik.opto.core.onEach
 import cz.foxel.discover.DiscoverOverlay
 import cz.foxel.fold.FoldAwake
+import cz.foxel.fold.FoldDisplay
 import cz.foxel.popup.UninstallShortcut
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
@@ -378,6 +379,14 @@ class LawnchairLauncher : QuickstepLauncher() {
         options.launchDisplayId = if (v.display != null) v.display.displayId else Display.DEFAULT_DISPLAY
         val callback = RunnableList()
         return ActivityOptionsWrapper(options, callback)
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        // Stejná hustota jako ve výpočtu mřížky, jinak si obsah a mřížka neodpovídají.
+        if (FoldDisplay.isFold(newBase)) {
+            applyOverrideConfiguration(Configuration().apply { densityDpi = FoldDisplay.DPI })
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

@@ -301,7 +301,8 @@ public class InvariantDeviceProfile {
         mPrefs = prefs;
         mThemeManager = themeManager;
 
-        String gridName = prefs.get(GRID_NAME);
+        String gridName = cz.foxel.fold.FoldDisplay.isFold(context)
+                ? cz.foxel.fold.FoldDisplay.GRID : prefs.get(GRID_NAME);
         initGrid(context, gridName);
 
         dc.setPriorityListener(
@@ -451,7 +452,7 @@ public class InvariantDeviceProfile {
 
          DeviceProfileOverrides.Options overrideOptions = DeviceProfileOverrides.INSTANCE.get(context)
                  .getOverrides(displayOption.grid, displayInfo.getDeviceType(), previewOverrides);
-        DisplayMetrics metrics = context.getResources().getDisplayMetrics();
+        DisplayMetrics metrics = cz.foxel.fold.FoldDisplay.metrics(context);
         GridOption closestProfile = displayOption.grid;
         numRows = dbGridInfo.getNumRows();
         numColumns = dbGridInfo.getNumColumns();

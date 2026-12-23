@@ -14,6 +14,7 @@ import com.android.launcher3.dagger.LauncherAppComponent
 import com.android.launcher3.dagger.LauncherAppSingleton
 import com.android.launcher3.util.DaggerSingletonObject
 import com.android.launcher3.util.SafeCloseable
+import cz.foxel.fold.FoldDisplay
 import javax.inject.Inject
 
 @LauncherAppSingleton
@@ -40,13 +41,15 @@ class DeviceProfileOverrides @Inject constructor(
         .first
 
     fun getGridName(gridInfo: DBGridInfo): String {
+        // Na skládačce vždy naše mřížka, i když si telefon pamatuje starší.
+        if (FoldDisplay.isFold(context)) return FoldDisplay.GRID
         val match = predefinedGrids
             .firstOrNull { it.first.numRows >= gridInfo.numRows && it.first.numColumns >= gridInfo.numColumns }
             ?: predefinedGrids.last()
         return match.second
     }
 
-    fun getCurrentGridName() = getGridName(getGridInfo())
+    fun getCurrentGridName() = if (FoldDisplay.isFold(context)) FoldDisplay.GRID else getGridName(getGridInfo())
 
     fun setCurrentGrid(gridName: String) {
         val gridInfo = getGridInfo(gridName)

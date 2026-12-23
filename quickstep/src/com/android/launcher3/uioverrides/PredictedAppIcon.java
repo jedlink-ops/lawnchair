@@ -219,7 +219,7 @@ public class PredictedAppIcon extends DoubleShadowBubbleTextView {
         } else {
             float[] hctPlateColor = new float[3];
             ColorUtils.colorToM3HCT(mDotParams.appColor, hctPlateColor);
-            mPlateColor.endColor = ColorUtils.M3HCTToColor(hctPlateColor[0], 36, 85);
+            mPlateColor.endColor = ColorUtils.M3HCTToColor(hctPlateColor[0], hctPlateColor[1] < 12 ? 4 : 36, 85);
         }
         mPlateColor.onUpdate();
     }

@@ -7,8 +7,10 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,6 +31,7 @@ import app.lawnchair.ui.preferences.components.notificationServiceEnabled
 import app.lawnchair.ui.preferences.navigation.AboutLicenses
 import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
+import cz.foxel.fold.FoldLog
 import cz.foxel.icons.IconPacks
 import kotlinx.coroutines.launch
 
@@ -45,6 +48,7 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
     val drawerThemed = prefs.drawerThemedIcons.getAdapter()
     val forceThemed = prefs.forceIconMonochrome.getAdapter()
 
+    var foldLog by remember { mutableStateOf(FoldLog.read(context)) }
     val iconPacks = remember {
         listOf(ListPreferenceEntry("") { "Výchozí" }) + IconPacks.installed(context).map { (name, label) ->
             ListPreferenceEntry(name) { label }
@@ -154,6 +158,18 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 label = "Návrhy z webu",
                 description = "Hledaný text se posílá Googlu",
             )
+        }
+        if (foldLog.isNotEmpty()) {
+            PreferenceGroup(heading = "Záznam zavírání telefonu") {
+                ClickablePreference(
+                    label = "Smazat záznam",
+                    subtitle = foldLog,
+                    onClick = {
+                        FoldLog.clear(context)
+                        foldLog = ""
+                    },
+                )
+            }
         }
         PreferenceGroup {
             NavigationActionPreference(

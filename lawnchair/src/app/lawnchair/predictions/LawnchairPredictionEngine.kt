@@ -16,6 +16,7 @@ import androidx.annotation.RequiresApi
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
 import com.android.launcher3.AppFilter
+import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_DESKTOP
 import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_HOTSEAT
 import com.android.launcher3.model.BgDataModel
 import com.android.launcher3.model.WidgetItem
@@ -149,12 +150,12 @@ class LawnchairPredictionEngine(
     fun toStoreKey(componentName: ComponentName, user: UserHandle): String = PredictionAppKey.create(componentName, userToken(user))
 
     /**
-     * Returns the set of store keys for items currently occupying the hotseat.
+     * Returns the set of store keys for items that are already in the hotseat or on a home page.
      */
     fun getOccupiedHotseatItems(dataModel: BgDataModel): Set<String> {
         val itemsSnapshot = synchronized(dataModel) { dataModel.itemsIdMap.copy() }
         return itemsSnapshot
-            .filter { it.container == CONTAINER_HOTSEAT }
+            .filter { it.container == CONTAINER_HOTSEAT || it.container == CONTAINER_DESKTOP }
             .mapNotNull { item ->
                 item.targetComponent?.let { component ->
                     toStoreKey(component, item.user)

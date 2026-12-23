@@ -92,5 +92,16 @@
                 android:name="com.android.launcher3.grid.control"
                 android:value="${applicationId}.grid_control" />
         </activity>
+
+        <!-- Foxel: průhledná obrazovka jen po dobu zavírání Foldu -->
+        <activity
+            android:name="cz.foxel.fold.FoldGuardActivity"
+            android:theme="@style/Theme.Transparent"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity="cz.foxel.fold"
+            android:resizeableActivity="true"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection|touchscreen" />
     </application>
 </manifest>

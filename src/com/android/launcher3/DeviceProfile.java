@@ -2454,6 +2454,11 @@ public class DeviceProfile {
         config.orientation = orientation;
         config.densityDpi = info.getDensityDpi();
         config.smallestScreenWidthDp = (int) info.smallestSizeDp(bounds);
+        if (cz.foxel.fold.FoldDisplay.isFold(c)) {
+            int side = Math.min(bounds.bounds.width(), bounds.bounds.height());
+            config.densityDpi = cz.foxel.fold.FoldDisplay.DPI;
+            config.smallestScreenWidthDp = side * 160 / cz.foxel.fold.FoldDisplay.DPI;
+        }
         return c.createConfigurationContext(config);
     }
 

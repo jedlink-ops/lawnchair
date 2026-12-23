@@ -57,10 +57,11 @@ class FoldAwake(private val activity: Activity) : SensorEventListener {
 
     fun onResume() {
         resumed = true
+        if (hinge == null) FoldLog.add(activity, "snímač pantu chybí")
         if (hinge != null) {
             sensors?.unregisterListener(this)
             wasOpen = false
-            sensors?.registerListener(this, hinge, SensorManager.SENSOR_DELAY_UI, handler)
+            sensors?.registerListener(this, hinge, SensorManager.SENSOR_DELAY_GAME, handler)
         }
     }
 
@@ -79,16 +80,21 @@ class FoldAwake(private val activity: Activity) : SensorEventListener {
         val now = isUnfolded(configuration)
         if (now == unfolded) return
         unfolded = now
+        FoldLog.add(activity, if (now) "rozložený" else "složený, na ploše ${onHome()}")
         if (!now && onHome()) keepBright()
     }
 
     override fun onSensorChanged(event: SensorEvent) {
         val angle = event.values.firstOrNull() ?: return
-        if (angle > 100f) {
+        if (angle > OPEN_ANGLE) {
             wasOpen = true
-        } else if (wasOpen && angle < 80f) {
+        } else if (wasOpen && angle < CLOSING_ANGLE) {
             wasOpen = false
-            if (onHome()) keepBright()
+            FoldLog.add(activity, "zavírá se, úhel ${angle.toInt()}, na ploše ${onHome()}")
+            if (onHome()) {
+                FoldGuardActivity.start(activity)
+                keepBright()
+            }
         }
     }
 
@@ -96,5 +102,7 @@ class FoldAwake(private val activity: Activity) : SensorEventListener {
 
     private companion object {
         const val FOLD_TIME = 6_000L
+        const val OPEN_ANGLE = 160f
+        const val CLOSING_ANGLE = 145f
     }
 }
