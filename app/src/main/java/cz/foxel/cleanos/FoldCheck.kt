@@ -20,7 +20,7 @@ class FoldCheck(private val shell: Shell) {
             if (!sample.same(samples.lastOrNull())) samples += sample
             delay(150)
         }
-        val log = shell.run(LOG).output.lines().takeLast(220).joinToString("\n")
+        val log = shell.run(LOG).output.lines().takeLast(260).joinToString("\n")
         val locks = shell.run("dumpsys power | sed -n '/Wake Locks:/,/^\$/p' | head -20").output
         return buildString {
             appendLine("CleanOS: průběh zavření")
@@ -35,7 +35,7 @@ class FoldCheck(private val shell: Shell) {
                 "dumpsys display | grep -m1 -o 'mActualBacklight=[0-9.]*\\|mCurrentScreenBrightnessSetting=[0-9.]*\\|mBrightnessSetting=[0-9.]*'; " +
                 "cmd device_state print-state 2>/dev/null; dumpsys activity activities | grep -m1 -o 'topResumedActivity=.*'"
         private const val LOG =
-            "logcat -d -v time | grep -iE 'PowerManagerService|DisplayPowerController|FoldGrace|DeviceState|Folded|goToSleep|userActivity|dim|cover' | grep -viE 'dimen|audio'"
+            "logcat -d -v time | grep -iE 'PowerManagerService|DisplayPowerController|FoldGrace|DeviceState|Folded|goToSleep|userActivity|dim|cover' | grep -viE 'dimen|audio|FastPrintWriter|CleanOS'"
 
         fun parse(at: Long, output: String): Sample {
             val lines = output.lines().map { it.trim() }

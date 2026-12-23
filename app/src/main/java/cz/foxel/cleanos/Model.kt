@@ -64,7 +64,7 @@ class Model(app: Application) : AndroidViewModel(app) {
         val states = cleaner.states()
         junk.clear()
         junk.putAll(states)
-        if (chosen.isEmpty()) chosen += Catalog.recommended.map { it.packageName }.filter { states[it] == JunkState.INSTALLED }
+        if (chosen.isEmpty()) chosen += recommendedNow()
         chosen.retainAll { states[it] == JunkState.INSTALLED }
         Pixelizer.steps.forEach { steps[it.id] = runCatching { it.isOn(adb) }.getOrNull() }
         refreshGoogle()
@@ -87,9 +87,14 @@ class Model(app: Application) : AndroidViewModel(app) {
         if (chosen.containsAll(names)) chosen.removeAll(names) else chosen += names - chosen.toSet()
     }
 
+    /** Aplikace bez stažené náhrady se předem nevybírá, patří do Výměny. */
+    private fun recommendedNow() = Catalog.recommended
+        .filter { junk[it.packageName] == JunkState.INSTALLED && (it.replacement == null || hasReplacement(it)) }
+        .map { it.packageName }
+
     fun chooseRecommended() {
         chosen.clear()
-        chosen += Catalog.recommended.map { it.packageName }.filter { junk[it] == JunkState.INSTALLED }
+        chosen += recommendedNow()
     }
 
     private fun task(title: String, block: suspend () -> List<Pair<String, Boolean>>) {

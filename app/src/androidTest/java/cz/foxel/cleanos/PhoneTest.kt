@@ -85,7 +85,7 @@ class PhoneTest {
         val code = arguments.getString("code")
         assumeTrue(code != null)
         assertTrue(adb.pair(arguments.getString("pairPort")!!.toInt(), code!!))
-        assertTrue("připojení po spárování", adb.connect(arguments.getString("tlsPort")!!.toInt()))
+        assertTrue("připojení po spárování", adb.connect())
         assertTrue(adb.run("id").output.contains("shell"))
     }
 }
