@@ -46,7 +46,7 @@ import app.lawnchair.ui.preferences.destinations.IconPickerPreference
 import app.lawnchair.ui.preferences.destinations.LauncherPopupPreference
 import app.lawnchair.ui.preferences.destinations.PickAppForGesture
 import app.lawnchair.ui.preferences.destinations.PredictionsPreferences
-import app.lawnchair.ui.preferences.destinations.PreferencesDashboard
+import cz.foxel.settings.FoxelSettings
 import app.lawnchair.ui.preferences.destinations.QuickstepPreferences
 import app.lawnchair.ui.preferences.destinations.SearchPreferences
 import app.lawnchair.ui.preferences.destinations.SearchProviderPreferences
@@ -91,12 +91,7 @@ fun PreferenceNavigation(
         composable<Root> {
             val isExpandedScreen = LocalIsExpandedScreen.current
 
-            PreferencesDashboard(
-                currentRoute = Root,
-                onNavigate = {
-                    navController.navigate(it)
-                },
-            )
+            FoxelSettings()
 
             LaunchedEffect(isExpandedScreen) {
                 if (isExpandedScreen) {

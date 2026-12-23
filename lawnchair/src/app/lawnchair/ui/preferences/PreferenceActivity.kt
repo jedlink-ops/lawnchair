@@ -39,13 +39,8 @@ class PreferenceActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val initialRoute: PreferenceRoute? = intent.getStringExtra(EXTRA_DESTINATION_ROUTE)?.let { routeString ->
-            try {
-                Json.decodeFromString<PreferenceRoute>(routeString)
-            } catch (e: Exception) {
-                null // Fallback to default if deserialization fails
-            }
-        }
+        // Foxel: všechny vstupy vedou na stejnou obrazovku
+        val initialRoute: PreferenceRoute? = null
 
         setContent {
             LawnchairTheme {
@@ -54,7 +49,6 @@ class PreferenceActivity : ComponentActivity() {
                     windowSizeClass = calculateWindowSizeClass(this),
                     displayFeatures = calculateDisplayFeatures(this),
                     startDestination = initialRoute,
-                    intent = intent,
                 )
             }
         }

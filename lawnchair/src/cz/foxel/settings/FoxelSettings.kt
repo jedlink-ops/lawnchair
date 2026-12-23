@@ -1,0 +1,103 @@
+package cz.foxel.settings
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.lawnchair.preferences.getAdapter
+import app.lawnchair.preferences.preferenceManager
+import app.lawnchair.preferences2.preferenceManager2
+import app.lawnchair.ui.preferences.components.NavigationActionPreference
+import app.lawnchair.ui.preferences.components.NotificationDotsPreference
+import app.lawnchair.ui.preferences.components.controls.SwitchPreference
+import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
+import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
+import app.lawnchair.ui.preferences.components.notificationDotsEnabled
+import app.lawnchair.ui.preferences.components.notificationServiceEnabled
+import app.lawnchair.ui.preferences.destinations.PreferencesSetDefaultLauncherWarning
+import app.lawnchair.ui.preferences.navigation.AboutLicenses
+import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
+import app.lawnchair.util.isDefaultLauncher
+
+/** Jediná obrazovka nastavení, krátká jako v Pixel Launcheru. */
+@Composable
+fun FoxelSettings(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val prefs = preferenceManager()
+    val prefs2 = preferenceManager2()
+
+    val dotsEnabled by remember { notificationDotsEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
+    val homeThemed = prefs.themedIcons.getAdapter()
+    val drawerThemed = prefs.drawerThemedIcons.getAdapter()
+    val forceThemed = prefs.forceIconMonochrome.getAdapter()
+
+    PreferenceLayout(
+        label = "Nastavení plochy",
+        modifier = modifier,
+        backArrowVisible = false,
+        verticalArrangement = Arrangement.Top,
+    ) {
+        if (!context.isDefaultLauncher()) {
+            PreferencesSetDefaultLauncherWarning()
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+        PreferenceGroup {
+            NotificationDotsPreference(enabled = dotsEnabled, serviceEnabled = notificationServiceEnabled())
+            SwitchPreference(
+                adapter = prefs.addIconToHome.getAdapter(),
+                label = "Přidávat ikony aplikací na plochu",
+                description = "U nově nainstalovaných aplikací",
+            )
+            SwitchPreference(
+                adapter = prefs2.showSuggestedAppsInDrawer.getAdapter(),
+                label = "Návrhy aplikací",
+                description = "Nahoře v seznamu aplikací",
+            )
+            SwitchPreference(
+                adapter = prefs.allowRotation.getAdapter(),
+                label = "Povolit otáčení plochy",
+            )
+        }
+        PreferenceGroup(heading = "Vzhled") {
+            SwitchPreference(
+                checked = homeThemed.state.value,
+                onCheckedChange = {
+                    forceThemed.onChange(it)
+                    drawerThemed.onChange(it)
+                    homeThemed.onChange(it)
+                },
+                label = "Tematické ikony",
+                description = "Ikony v barvách tapety",
+            )
+            NavigationActionPreference(
+                label = "Mřížka plochy",
+                destination = HomeScreenGrid,
+            )
+        }
+        PreferenceGroup(heading = "Obsah plochy") {
+            SwitchPreference(
+                adapter = prefs2.enableSmartspace.getAdapter(),
+                label = "V kostce",
+                description = "Datum a události nahoře na první stránce",
+            )
+            SwitchPreference(
+                adapter = prefs2.enableFeed.getAdapter(),
+                label = "Novinky",
+                description = "Přejetím doprava z první stránky",
+            )
+        }
+        PreferenceGroup {
+            NavigationActionPreference(
+                label = "Licence",
+                destination = AboutLicenses,
+                subtitle = "Foxel vychází z projektů Lawnchair a Launcher3",
+            )
+        }
+    }
+}

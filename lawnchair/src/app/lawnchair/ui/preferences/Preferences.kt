@@ -80,9 +80,8 @@ fun Preferences(
     interactor: PreferenceInteractor = viewModel<PreferenceViewModel>(),
 ) {
     val navController = rememberNavController()
-    val isExpandedScreen = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Expanded &&
-        windowSizeClass.heightSizeClass in
-        setOf(WindowHeightSizeClass.Expanded, WindowHeightSizeClass.Medium)
+    // Foxel: jediná krátká obrazovka, dvousloupcové nastavení není potřeba
+    val isExpandedScreen = false
 
     val defaultStartingRoute = if (isExpandedScreen) General else Root
     val startingRoute = startDestination ?: defaultStartingRoute

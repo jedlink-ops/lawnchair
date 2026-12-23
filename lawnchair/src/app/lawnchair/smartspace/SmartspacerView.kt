@@ -137,7 +137,7 @@ class SmartspacerView(context: Context, attrs: AttributeSet?) : BcSmartspaceView
         if (settingsIntent == null) return null
         return OptionsPopupView.OptionItem(
             context,
-            R.string.action_customize,
+            R.string.settings_button_text,
             R.drawable.ic_setting,
             StatsLogManager.LauncherEvent.IGNORE,
         ) {
@@ -148,7 +148,7 @@ class SmartspacerView(context: Context, attrs: AttributeSet?) : BcSmartspaceView
 
     private fun getCustomizeOptionFallback() = OptionsPopupView.OptionItem(
         context,
-        R.string.action_customize,
+        R.string.settings_button_text,
         R.drawable.ic_setting,
         StatsLogManager.LauncherEvent.IGNORE,
     ) {

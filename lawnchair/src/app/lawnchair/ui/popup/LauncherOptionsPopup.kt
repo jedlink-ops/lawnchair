@@ -16,13 +16,16 @@ import com.patrykmichalik.opto.core.setBlocking
 import kotlinx.coroutines.flow.first
 
 object LauncherOptionsPopup {
+    // Foxel: stejná nabídka jako v Pixel Launcheru
+    private val FOXEL_OPTIONS = setOf("wallpaper", "widgets", "home_settings")
+
     val DEFAULT_ORDER = listOf(
-        LauncherOptionPopupItem("carousel", true),
+        LauncherOptionPopupItem("carousel", false),
         LauncherOptionPopupItem("lock", false),
         LauncherOptionPopupItem("edit_mode", false),
         LauncherOptionPopupItem("wallpaper", true),
         LauncherOptionPopupItem("widgets", true),
-        LauncherOptionPopupItem("all_apps", true),
+        LauncherOptionPopupItem("all_apps", false),
         LauncherOptionPopupItem("home_settings", true),
         LauncherOptionPopupItem("sys_settings", false),
         LauncherOptionPopupItem("default_page", false),
@@ -141,7 +144,7 @@ object LauncherOptionsPopup {
         val options = ArrayList<OptionItem>()
         optionOrder
             .filter {
-                (it.isEnabled && it.identifier != "carousel")
+                it.identifier in FOXEL_OPTIONS
             }
             .filter {
                 if (lockHomeScreen) {

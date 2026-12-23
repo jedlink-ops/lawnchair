@@ -53,7 +53,7 @@ class SmartspaceViewContainer @JvmOverloads constructor(
 
     private fun getCustomizeOption() = OptionsPopupView.OptionItem(
         context,
-        R.string.action_customize,
+        R.string.settings_button_text,
         R.drawable.ic_setting,
         StatsLogManager.LauncherEvent.IGNORE,
     ) {
