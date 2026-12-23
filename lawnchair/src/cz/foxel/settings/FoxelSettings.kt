@@ -88,7 +88,7 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
             )
             SwitchPreference(
                 adapter = prefs2.enableFeed.getAdapter(),
-                label = "Novinky",
+                label = "Google Discover",
                 description = "Přejetím doprava z první stránky",
             )
         }

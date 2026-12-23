@@ -87,8 +87,8 @@ import com.android.systemui.plugins.shared.LauncherOverlayManager
 import com.android.systemui.shared.system.QuickStepContract
 import com.kieronquinn.app.smartspacer.sdk.client.SmartspacerClient
 import com.patrykmichalik.opto.core.onEach
+import cz.foxel.discover.DiscoverOverlay
 import cz.foxel.fold.FoldAwake
-import cz.foxel.news.FoxelOverlay
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -98,7 +98,7 @@ import kotlinx.coroutines.launch
 
 class LawnchairLauncher : QuickstepLauncher() {
     private val foldAwake by unsafeLazy { FoldAwake(this) }
-    private val defaultOverlay by unsafeLazy { FoxelOverlay(this) }
+    private val defaultOverlay by unsafeLazy { DiscoverOverlay(this) }
     private val prefs by unsafeLazy { PreferenceManager.getInstance(this) }
     private val preferenceManager2 by unsafeLazy { PreferenceManager2.getInstance(this) }
     private val insetsController: WindowInsetsControllerCompat by lazy {
@@ -164,9 +164,6 @@ class LawnchairLauncher : QuickstepLauncher() {
         super.onCreate(savedInstanceState)
 
         prefs.launcherTheme.subscribeChanges(this, ::updateTheme)
-        if (Utilities.ATLEAST_U) {
-            addBackAnimationCallback(defaultOverlay.createBackHandler())
-        }
         preferenceManager2.enableFeed.get().distinctUntilChanged().onEach { enable ->
             defaultOverlay.setEnableFeed(enable)
         }.launchIn(scope = lifecycleScope)
