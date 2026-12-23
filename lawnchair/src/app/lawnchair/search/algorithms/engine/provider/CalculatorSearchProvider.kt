@@ -21,7 +21,7 @@ object CalculatorSearchProvider : SearchProvider {
     ): Flow<List<SearchResult>> = flow {
         val legacyPrefs = PreferenceManager.getInstance(context)
 
-        if (query.isBlank() || !legacyPrefs.searchResultCalculator.get()) {
+        if (query.none { it.isDigit() } || query.trim().all { it.isDigit() } || !legacyPrefs.searchResultCalculator.get()) {
             emit(emptyList())
             return@flow
         }
@@ -40,7 +40,7 @@ object CalculatorSearchProvider : SearchProvider {
         query: String,
     ): Calculation {
         return try {
-            val evaluatedValue = Expressions().eval(query)
+            val evaluatedValue = Expressions().eval(query.replace(',', '.').replace('×', '*').replace('÷', '/').replace(':', '/'))
             val roundedValue = evaluatedValue.round(MathContext.DECIMAL64)
             val formattedValue = roundedValue.stripTrailingZeros()
             val absoluteValue = formattedValue.abs()

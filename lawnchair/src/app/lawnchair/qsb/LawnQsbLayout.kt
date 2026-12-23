@@ -3,6 +3,7 @@ package app.lawnchair.qsb
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
@@ -240,9 +241,13 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
         fun getLensIntent(context: Context): Intent? {
             val lensIntent = Intent.makeMainActivity(ComponentName(LENS_PACKAGE, LENS_ACTIVITY))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-            if (context.packageManager.resolveActivity(lensIntent, 0) == null) return null
+            if (context.packageManager.resolveActivity(lensIntent, 0) != null) return lensIntent
 
-            return lensIntent
+            // Samostatná aplikace Lens už většinou není, hledání fotkou je v aplikaci Google.
+            val googleLens = Intent(Intent.ACTION_VIEW, Uri.parse("googleapp://lens"))
+                .setPackage("com.google.android.googlequicksearchbox")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            return googleLens.takeIf { context.packageManager.resolveActivity(it, 0) != null }
         }
 
         fun getSearchProvider(
