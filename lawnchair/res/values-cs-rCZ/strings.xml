@@ -763,7 +763,7 @@
 
     -->
     <!-- Launcher strings used -->
-    <string name="all_apps_device_search_hint">Hledat aplikace a web</string>
+    <string name="all_apps_device_search_hint">Hledat v aplikacích</string>
     <string name="all_apps_search_result_suggestions">Z webu</string>
     <string name="all_apps_search_result_contacts_from_device">Kontakty ze zařízení</string>
     <string name="all_apps_search_result_files">Soubory ze zařízení</string>
