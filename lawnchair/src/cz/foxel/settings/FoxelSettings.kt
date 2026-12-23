@@ -1,5 +1,6 @@
 package cz.foxel.settings
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,7 +33,9 @@ import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
 import cz.foxel.fold.FoldLog
 import cz.foxel.icons.IconPacks
+import cz.foxel.weather.GoogleWeather
 import cz.foxel.weather.Weather
+import kotlinx.coroutines.launch
 
 /** Jediná obrazovka nastavení, krátká jako v Pixel Launcheru. */
 @Composable
@@ -45,6 +49,10 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
     val drawerThemed = prefs.drawerThemedIcons.getAdapter()
     val forceThemed = prefs.forceIconMonochrome.getAdapter()
 
+    val scope = rememberCoroutineScope()
+    val googleWeather = remember { GoogleWeather.get(context) }
+    // Překreslí popis, jakmile Google počasí pošle.
+    googleWeather.current.collectAsStateWithLifecycle().value
     var weatherAllowed by remember { mutableStateOf(Weather.isAllowed(context)) }
     LifecycleResumeEffect(Unit) {
         weatherAllowed = Weather.isAllowed(context)
@@ -132,12 +140,24 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
             SwitchPreference(
                 adapter = prefs2.foxelWeather.getAdapter(),
                 label = "Počasí pod datem",
-                description = "Podle přibližné polohy telefonu",
+                description = when (googleWeather.state) {
+                    GoogleWeather.State.WORKING -> "Z aplikace Google"
+                    GoogleWeather.State.WAITING -> "Google zatím žádné počasí neposlal"
+                    GoogleWeather.State.NOT_LINKED -> "Google ještě není propojený"
+                    GoogleWeather.State.MISSING -> "Aplikace Google ho tady nenabízí, použije se záložní zdroj"
+                },
             )
-            if (!weatherAllowed) {
+            if (googleWeather.state == GoogleWeather.State.NOT_LINKED) {
                 ClickablePreference(
-                    label = "Povolit polohu pro počasí",
-                    subtitle = "Bez ní se ukáže jen datum",
+                    label = "Propojit počasí s Googlem",
+                    subtitle = "Android se jednou zeptá na povolení",
+                    onClick = { scope.launch { googleWeather.link(context as Activity) } },
+                )
+            }
+            if (!weatherAllowed && googleWeather.state != GoogleWeather.State.WORKING) {
+                ClickablePreference(
+                    label = "Záložní počasí",
+                    subtitle = "Povol polohu, když Google nic neukazuje",
                     onClick = {
                         // Systém se po odmítnutí znovu nezeptá, proto rovnou obrazovka s oprávněními.
                         val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))

@@ -1,8 +1,6 @@
 package app.lawnchair.smartspace.provider
 
-import android.app.Activity
 import android.content.Context
-import app.lawnchair.util.dropWhileBusy
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppComponent
 import com.android.launcher3.dagger.LauncherAppSingleton
@@ -40,18 +38,6 @@ class SmartspaceProvider @Inject constructor(
     val targets = state.map { it.targets }
     val previewTargets = state
         .map { it.targets }
-
-    suspend fun startSetup(activity: Activity) {
-        state
-            .map { it.requiresSetup }
-            .dropWhileBusy()
-            .collect { sources ->
-                sources.forEach {
-                    it.startSetup(activity)
-                    it.onSetupDone()
-                }
-            }
-    }
 
     override fun close() {
         TODO("Not yet implemented")

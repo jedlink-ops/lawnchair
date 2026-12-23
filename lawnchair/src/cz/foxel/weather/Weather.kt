@@ -20,6 +20,7 @@ import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -49,10 +50,26 @@ object Weather {
 
     fun isAllowed(context: Context) = context.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED
 
-    /** Při návratu na plochu. Stahuje se nejvýš jednou za půl hodiny. */
+    /** Při návratu na plochu. Vlastní počasí se stahuje, jen když ho neukazuje Google. */
     fun onHomeShown(activity: Activity, enabled: Boolean) {
         if (!enabled) return
         val saved = prefs(activity)
+        when (GoogleWeather.get(activity).state) {
+            GoogleWeather.State.WORKING -> return
+            GoogleWeather.State.NOT_LINKED -> {
+                if (!saved.getBoolean("asked_google", false)) {
+                    saved.edit().putBoolean("asked_google", true).apply()
+                    MainScope().launch { GoogleWeather.get(activity).link(activity) }
+                }
+                if (isAllowed(activity)) refresh(activity.applicationContext)
+                return
+            }
+            GoogleWeather.State.WAITING -> {
+                if (isAllowed(activity)) refresh(activity.applicationContext)
+                return
+            }
+            GoogleWeather.State.MISSING -> Unit
+        }
         if (!isAllowed(activity)) {
             // O polohu si řekne jen jednou, potom už jde povolit v nastavení plochy.
             if (!saved.getBoolean("asked", false)) {

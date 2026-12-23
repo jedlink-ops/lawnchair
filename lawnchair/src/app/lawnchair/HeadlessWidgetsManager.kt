@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 import androidx.core.content.edit
+import androidx.core.os.bundleOf
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppComponent
@@ -102,6 +103,14 @@ class HeadlessWidgetsManager @Inject constructor(
         val isBound: Boolean
             get() = widgetId > -1 && manager.widgetManager.getAppWidgetInfo(widgetId)?.provider == info.provider
         val updates = callbackFlow {
+            // Bez rozměrů by widget mohl poslat zmenšenou podobu bez počasí.
+            val size = bundleOf(
+                AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH to 360,
+                AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH to 360,
+                AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT to 110,
+                AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT to 110,
+            )
+            manager.widgetManager.updateAppWidgetOptions(widgetId, size)
             val view = manager.host.createView(manager.context, widgetId, info) as HeadlessAppWidgetHostView
             trySend(view)
             view.updateCallback = { trySend(it) }

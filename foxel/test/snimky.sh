@@ -22,6 +22,8 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put system screen_off_timeout 1800000
 adb shell cmd locale set-app-locales $P --user 0 --locales cs-CZ
+adb shell appwidget grantbind --package $P --user 0
+adb shell dumpsys appwidget | grep -i 'smartspace' | head -5 > $O/widget.txt
 adb shell cmd package set-home-activity $HOME_ACT
 adb shell cmd role add-role-holder android.app.role.HOME $P 0
 adb logcat -c
@@ -61,8 +63,9 @@ adb logcat -d -s RoundIcons:D > $O/ikony.txt
 # počasí: co se stáhlo, klepnutí na něj a žádost o polohu při prvním spuštění
 adb logcat -d -s FoxelPocasi:I > $O/pocasi.txt; adb shell run-as $P cat shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1 || adb shell cat /data/data/$P/shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1
 adb shell input keyevent HOME; sleep 2; snap 15-pocasi
-adb shell rm -f /data/data/$P/shared_prefs/foxel_weather.xml; adb shell pm revoke $P android.permission.ACCESS_COARSE_LOCATION; sleep 2; adb shell input keyevent HOME; sleep 10; snap 16-zadost
-adb shell input keyevent BACK; adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION; sleep 1
+adb shell appwidget revokebind --package $P --user 0; adb shell pm clear $P; adb shell cmd role add-role-holder android.app.role.HOME $P 0; sleep 2; adb shell input keyevent HOME; sleep 12; snap 16-zadost
+adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -oE 'text="[^"]+"' | head -20 >> $O/widget.txt
+adb shell input keyevent BACK; sleep 2
 # skutečné zavření a otevření
 adb shell wm size reset; adb shell wm density reset; sleep 4; adb shell input keyevent HOME; sleep 3
 snap 9-otevreny; adb emu fold; sleep 4; snap 10-zavreny

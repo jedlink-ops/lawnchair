@@ -7,8 +7,11 @@ import app.lawnchair.smartspace.model.SmartspaceScores
 import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.util.Temperature
 import com.android.launcher3.R
+import cz.foxel.weather.GoogleNow
+import cz.foxel.weather.GoogleWeather
 import cz.foxel.weather.Weather
-import kotlinx.coroutines.flow.map
+import cz.foxel.weather.WeatherNow
+import kotlinx.coroutines.flow.combine
 
 /** Karta s datem a počasím. Bez známého počasí zůstane jen datum. */
 class WeatherProvider(context: Context) :
@@ -16,11 +19,31 @@ class WeatherProvider(context: Context) :
 
     override val disabledTargets = listOf(dateOnly)
 
-    override val internalTargets = Weather.now.map { weather ->
-        if (weather == null) return@map disabledTargets
+    /** Přednost má Google, vlastní počasí je jen záloha. */
+    override val internalTargets = combine(GoogleWeather.get(context).updates, Weather.now) { google, own ->
+        google?.let(::official) ?: own?.let(::backup) ?: disabledTargets
+    }
+
+    private fun official(weather: GoogleNow) = listOf(
+        SmartspaceTarget(
+            id = "googleWeather",
+            headerAction = SmartspaceAction(
+                id = "googleWeatherAction",
+                icon = weather.icon?.let { Icon.createWithBitmap(it) },
+                title = "",
+                subtitle = weather.temperature,
+                pendingIntent = weather.open,
+                onClick = if (weather.open == null) Runnable { Weather.openForecast(context) } else null,
+            ),
+            score = SmartspaceScores.SCORE_WEATHER,
+            featureType = SmartspaceTarget.FeatureType.FEATURE_WEATHER,
+        ),
+    )
+
+    private fun backup(weather: WeatherNow): List<SmartspaceTarget> {
         val unit = Temperature.preferredUnit() ?: Temperature.Unit.Celsius
         val degrees = Temperature(weather.celsius, Temperature.Unit.Celsius).inUnit(unit)
-        listOf(
+        return listOf(
             SmartspaceTarget(
                 id = "foxelWeather",
                 headerAction = SmartspaceAction(
