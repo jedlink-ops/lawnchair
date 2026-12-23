@@ -504,7 +504,7 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
 
     @Override
     public boolean isAllAppsBackgroundBlurEnabled() {
-        // Foxel: One UI hlásí rozmazání jako dostupné, ale pozadí plochy nerozmaže.
+        // Foxel: tapetu One UI cizímu launcheru nerozmaže, ikony si rozmazáváme sami.
         return false;
     }
 

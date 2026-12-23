@@ -122,6 +122,12 @@ public class BaseDepthControllerImpl implements BaseDepthController {
      * Last blur value, in pixels, that was applied.
      */
     protected int mCurrentBlur;
+
+    /**
+     * Foxel: blur applied to our own icons and widgets, in pixels. It is a plain view effect, so
+     * unlike the blur behind the window it also works where One UI reports blurs as disabled.
+     */
+    private int mContentBlur;
     /**
      * If we requested early wake-up offsets to SurfaceFlinger.
      */
@@ -275,6 +281,13 @@ public class BaseDepthControllerImpl implements BaseDepthController {
         // (same depth) and leave workspace/hotseat stuck blurred until the activity restarts.
         if (!skipUpdate) {
             mCurrentBlur = newBlur;
+        }
+        int contentBlur = !hasOpaqueBg && !mPauseBlurs ? (int) (blurAmount * mMaxBlurRadius) : 0;
+        boolean skipContent = skipSimilarBlur && contentBlur != 0 && mContentBlur != 0
+                && blurAmount != 1f
+                && Math.abs(contentBlur - mContentBlur) < Utilities.dpToPx(1);
+        if (!skipContent) {
+            mContentBlur = contentBlur;
             blurWorkspaceDepthTargets();
         }
 
@@ -386,7 +399,7 @@ public class BaseDepthControllerImpl implements BaseDepthController {
         // is settled. Always clear once we are on NORMAL with no active transition, or depth is 0.
         if (!Flags.allAppsBlur()
                 || mDepth <= 0f
-                || mCurrentBlur <= 0
+                || mContentBlur <= 0
                 || (settledState == LauncherState.NORMAL && !stateManager.isInTransition())) {
             clearWorkspaceRenderEffects();
             return false;
@@ -401,7 +414,7 @@ public class BaseDepthControllerImpl implements BaseDepthController {
         }
 
         RenderEffect blurEffect = RenderEffect.createBlurEffect(
-                mCurrentBlur, mCurrentBlur, Shader.TileMode.DECAL);
+                mContentBlur, mContentBlur, Shader.TileMode.DECAL);
         mLauncher.getDepthBlurTargets().forEach(target -> target.setRenderEffect(blurEffect));
         return true;
     }
@@ -437,7 +450,7 @@ public class BaseDepthControllerImpl implements BaseDepthController {
         if (Float.compare(mDepth, depthF) == 0) {
             // Depth is unchanged, but a previous apply may have returned early (invalid surface)
             // leaving blur stuck. Force a re-apply when clearing.
-            if (depthF == 0f && mCurrentBlur != 0) {
+            if (depthF == 0f && (mCurrentBlur != 0 || mContentBlur != 0)) {
                 applyDepthAndBlur();
             }
             return;
