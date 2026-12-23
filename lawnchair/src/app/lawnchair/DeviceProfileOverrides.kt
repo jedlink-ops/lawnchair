@@ -137,13 +137,15 @@ class DeviceProfileOverrides @Inject constructor(
 
             foldableShownHotseatIcons = if (deviceType == InvariantDeviceProfile.TYPE_MULTI_DISPLAY) {
                 val folded = prefs.hotseatColumns.get()
-                val unfolded = previewOverrides.foldableDatabaseHotseatIcons ?: prefs.hotseatColumnsUnfolded.get()
+                val unfolded = previewOverrides.foldableDatabaseHotseatIcons
+                    ?: prefs.hotseatColumnsUnfolded.get().coerceAtLeast(MIN_UNFOLDED_HOTSEAT)
                 folded.coerceAtMost(unfolded)
             } else {
                 -1
             },
             foldableDatabaseHotseatIcons = if (deviceType == InvariantDeviceProfile.TYPE_MULTI_DISPLAY) {
-                previewOverrides.foldableDatabaseHotseatIcons ?: prefs.hotseatColumnsUnfolded.get()
+                previewOverrides.foldableDatabaseHotseatIcons
+                    ?: prefs.hotseatColumnsUnfolded.get().coerceAtLeast(MIN_UNFOLDED_HOTSEAT)
             } else {
                 -1
             },
@@ -233,3 +235,6 @@ class DeviceProfileOverrides @Inject constructor(
         val INSTANCE = DaggerSingletonObject(LauncherAppComponent::getDPO)
     }
 }
+
+/** Rozložený Pixel Fold má v doku vždy aspoň šest míst. */
+private const val MIN_UNFOLDED_HOTSEAT = 6

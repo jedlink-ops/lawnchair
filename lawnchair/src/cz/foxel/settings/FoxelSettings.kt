@@ -1,11 +1,13 @@
 package cz.foxel.settings
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -13,8 +15,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.preferenceManager2
+import app.lawnchair.smartspace.provider.SmartspaceProvider
 import app.lawnchair.ui.preferences.components.NavigationActionPreference
 import app.lawnchair.ui.preferences.components.NotificationDotsPreference
+import app.lawnchair.ui.preferences.components.controls.ClickablePreference
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
@@ -24,6 +28,7 @@ import app.lawnchair.ui.preferences.destinations.PreferencesSetDefaultLauncherWa
 import app.lawnchair.ui.preferences.navigation.AboutLicenses
 import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
+import kotlinx.coroutines.launch
 
 /** Jediná obrazovka nastavení, krátká jako v Pixel Launcheru. */
 @Composable
@@ -31,6 +36,7 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
+    val scope = rememberCoroutineScope()
 
     val dotsEnabled by remember { notificationDotsEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
     val homeThemed = prefs.themedIcons.getAdapter()
@@ -85,6 +91,16 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 adapter = prefs2.enableSmartspace.getAdapter(),
                 label = "V kostce",
                 description = "Datum a události nahoře na první stránce",
+            )
+            ClickablePreference(
+                label = "Počasí vedle data",
+                subtitle = "Povolit údaje z aplikace Google",
+                onClick = {
+                    scope.launch {
+                        prefs2.smartspaceAagWidget.set(true)
+                        SmartspaceProvider.INSTANCE.get(context).startSetup(context as Activity)
+                    }
+                },
             )
             SwitchPreference(
                 adapter = prefs2.enableFeed.getAdapter(),
