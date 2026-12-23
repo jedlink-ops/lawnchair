@@ -81,6 +81,7 @@ import cz.foxel.discover.DiscoverOverlay
 import cz.foxel.fold.FoldAwake
 import cz.foxel.fold.FoldDisplay
 import cz.foxel.popup.UninstallShortcut
+import cz.foxel.search.GoogleSearchBar
 import cz.foxel.weather.Weather
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
@@ -403,7 +404,8 @@ class LawnchairLauncher : QuickstepLauncher() {
     override fun onResume() {
         super.onResume()
         foldAwake.onResume()
-        Weather.onHomeShown(this, preferenceManager2.enableSmartspace.firstCached() && preferenceManager2.foxelWeather.firstCached())
+        val asking = Weather.onHomeShown(this, preferenceManager2.enableSmartspace.firstCached() && preferenceManager2.foxelWeather.firstCached())
+        if (!asking) GoogleSearchBar.onHomeShown(this, preferenceManager2.googleSearchWidget.firstCached())
         restartIfPending()
         refreshPredictionContainersFromModel()
 

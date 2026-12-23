@@ -50,23 +50,24 @@ object Weather {
 
     fun isAllowed(context: Context) = context.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED
 
-    /** Při návratu na plochu. Vlastní počasí se stahuje, jen když ho neukazuje Google. */
-    fun onHomeShown(activity: Activity, enabled: Boolean) {
-        if (!enabled) return
+    /** Při návratu na plochu. Vlastní počasí se stahuje, jen když ho neukazuje Google. Vrací, jestli se právě na něco ptá. */
+    fun onHomeShown(activity: Activity, enabled: Boolean): Boolean {
+        if (!enabled) return false
         val saved = prefs(activity)
         when (GoogleWeather.get(activity).state) {
-            GoogleWeather.State.WORKING -> return
+            GoogleWeather.State.WORKING -> return false
             GoogleWeather.State.NOT_LINKED -> {
                 if (!saved.getBoolean("asked_google", false)) {
                     saved.edit().putBoolean("asked_google", true).apply()
                     MainScope().launch { GoogleWeather.get(activity).link(activity) }
+                    return true
                 }
                 if (isAllowed(activity)) refresh(activity.applicationContext)
-                return
+                return false
             }
             GoogleWeather.State.WAITING -> {
                 if (isAllowed(activity)) refresh(activity.applicationContext)
-                return
+                return false
             }
             GoogleWeather.State.MISSING -> Unit
         }
@@ -75,10 +76,12 @@ object Weather {
             if (!saved.getBoolean("asked", false)) {
                 saved.edit().putBoolean("asked", true).apply()
                 activity.requestPermissions(arrayOf(PERMISSION), 7301)
+                return true
             }
-            return
+            return false
         }
         refresh(activity.applicationContext)
+        return false
     }
 
     fun refresh(context: Context) {

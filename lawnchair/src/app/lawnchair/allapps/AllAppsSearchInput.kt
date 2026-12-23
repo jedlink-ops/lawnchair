@@ -16,12 +16,9 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewTreeObserver
-import android.view.ViewTreeObserver.OnGlobalFocusChangeListener
 import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +30,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.addTextChangedListener
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.lifecycleScope
@@ -141,26 +139,6 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
 
             setContent {
-                var isFocused by remember(input) { mutableStateOf(input.hasFocus()) }
-
-                // Yes, this is a bit hacky, but it's the only way to ensure that
-                // we can check if the input has focus in Compose without wrestling
-                // with multiple global variables or state changes
-                DisposableEffect(input) {
-                    val focusListener = OnGlobalFocusChangeListener { _, _ ->
-                        isFocused = input.hasFocus()
-                    }
-
-                    val observer = input.viewTreeObserver
-                    observer.addOnGlobalFocusChangeListener(focusListener)
-
-                    onDispose {
-                        if (observer.isAlive) {
-                            observer.removeOnGlobalFocusChangeListener(focusListener)
-                        }
-                    }
-                }
-
                 val searchProviderPref by prefs2.hotseatQsbProvider.asState()
                 val searchProvider = remember(searchProviderPref, context) {
                     getSearchProvider(context, searchProviderPref)
@@ -191,9 +169,8 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     ColorTokens.SearchboxHighlight.resolveColor(context)
                 }
 
-                val backgroundAlpha by animateIntAsState(
-                    if (isFocused || !queryEmpty) 0 else 100,
-                )
+                // Na Pixelu zůstává pruh vidět i při psaní.
+                val backgroundAlpha = 100
 
                 // Ignore other theme attributes to preserve existing behavior
                 val style = buildQsbStyle(
@@ -226,9 +203,9 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     },
                     onEndIconClick = { id ->
                         when (id) {
-                            QsbIconId.MIC -> voiceIntent?.let { context.startActivity(it) }
+                            QsbIconId.MIC -> voiceIntent?.let { runCatching { context.startActivity(it) } }
 
-                            QsbIconId.LENS -> lensIntent?.let { context.startActivity(it) }
+                            QsbIconId.LENS -> lensIntent?.let { runCatching { context.startActivity(it) } }
 
                             QsbIconId.CLEAR -> {
                                 input.reset()
@@ -335,14 +312,24 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     animatePadding(initialPaddingLeft, initialPaddingRight)
                 }
                 queryEmpty = isEmpty
+                makeRoomForIcons()
             },
         )
 
+        makeRoomForIcons()
         hideSearchBar = prefs2.hideAppDrawerSearchBar.firstCached()
         if (hideSearchBar) {
             // GONE so top margin/height do not reserve empty space above the app list.
             isGone = true
             layoutParams.height = 0
+        }
+    }
+
+    /** Textové pole leží nad ikonami. Musí skončit před nimi, jinak by jim sebralo klepnutí. */
+    private fun makeRoomForIcons() {
+        val room = (if (queryEmpty) 104 else 56) * resources.displayMetrics.density
+        listOf(input, hint).forEach { view ->
+            view.updateLayoutParams<MarginLayoutParams> { marginEnd = room.toInt() }
         }
     }
 

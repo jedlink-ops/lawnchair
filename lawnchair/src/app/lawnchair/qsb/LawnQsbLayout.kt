@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.speech.RecognizerIntent
 import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
@@ -12,6 +13,7 @@ import android.widget.FrameLayout
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.isVisible
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.children
@@ -38,10 +40,14 @@ import com.android.launcher3.R
 import com.android.launcher3.logging.StatsLogManager
 import com.android.launcher3.views.ActivityContext
 import com.android.launcher3.views.OptionsPopupView
+import cz.foxel.search.GoogleSearchBar
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
@@ -51,6 +57,7 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
     private lateinit var preferenceManager2: PreferenceManager2
 
     private lateinit var searchProvider: QsbSearchProvider
+    private var googleWidget: View? = null
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun onFinishInflate() {
@@ -156,6 +163,12 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
             LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT),
         )
 
+        repeatOnAttached {
+            combine(preferenceManager2.googleSearchWidget.get(), GoogleSearchBar.linked) { enabled, _ -> enabled }
+                .onEach(::showGoogleWidget)
+                .launchIn(this)
+        }
+
         if (searchProvider == Google) {
             repeatOnAttached {
                 val forceWebsite = preferenceManager2.hotseatQsbForceWebsite.get()
@@ -166,6 +179,14 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
                     .collect()
             }
         }
+    }
+
+    /** Widget Googlu překryje nakreslený pruh. Bez něj nebo bez povolení zůstane ten nakreslený. */
+    private fun showGoogleWidget(enabled: Boolean) {
+        googleWidget?.let(::removeView)
+        googleWidget = if (enabled) GoogleSearchBar.createView(context) else null
+        composeView.isVisible = googleWidget == null
+        googleWidget?.let { addView(it, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)) }
     }
 
     private fun openOptions() {
@@ -204,13 +225,12 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
             provider: QsbSearchProvider,
             context: Context,
         ): Intent? {
-            val intent = if (provider.supportVoiceIntent) provider.createVoiceIntent() else null
-
-            return if (intent == null || !resolveIntent(context, intent)) {
-                null
-            } else {
-                intent
-            }
+            if (!provider.supportVoiceIntent) return null
+            // Hlasové hledání Googlu jako na Pixelu, teprve potom obecný hlasový příkaz.
+            val search = Intent(RecognizerIntent.ACTION_WEB_SEARCH)
+                .setPackage(provider.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            return listOf(search, provider.createVoiceIntent()).firstOrNull { resolveIntent(context, it) }
         }
 
         fun getLensIntent(context: Context): Intent? {

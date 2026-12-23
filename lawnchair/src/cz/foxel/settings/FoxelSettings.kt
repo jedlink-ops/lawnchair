@@ -33,6 +33,7 @@ import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
 import cz.foxel.fold.FoldLog
 import cz.foxel.icons.IconPacks
+import cz.foxel.search.GoogleSearchBar
 import cz.foxel.weather.GoogleWeather
 import cz.foxel.weather.Weather
 import kotlinx.coroutines.launch
@@ -163,6 +164,18 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                         val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
                         runCatching { context.startActivity(details) }
                     },
+                )
+            }
+            if (GoogleSearchBar.isAvailable(context)) {
+                val searchWidget = prefs2.googleSearchWidget.getAdapter()
+                SwitchPreference(
+                    checked = searchWidget.state.value,
+                    onCheckedChange = {
+                        searchWidget.onChange(it)
+                        if (it) scope.launch { GoogleSearchBar.link(context as Activity) }
+                    },
+                    label = "Vyhledávací widget Googlu",
+                    description = "Vypnutý ukáže pruh ve vzhledu Pixelu",
                 )
             }
             SwitchPreference(

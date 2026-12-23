@@ -63,6 +63,12 @@ adb logcat -d -s RoundIcons:D > $O/ikony.txt
 # počasí: co se stáhlo, klepnutí na něj a žádost o polohu při prvním spuštění
 adb logcat -d -s FoxelPocasi:I > $O/pocasi.txt; adb shell run-as $P cat shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1 || adb shell cat /data/data/$P/shared_prefs/foxel_weather.xml >> $O/pocasi.txt 2>&1
 adb shell input keyevent HOME; sleep 2; snap 15-pocasi
+# mikrofon a Lens v doku i v seznamu aplikací
+kam() { sleep 5; echo "$1: $(adb shell dumpsys activity activities | grep -m1 topResumedActivity)" >> $O/ikonky.txt; adb exec-out screencap -p > $O/17-$1.png; adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 2; }
+adb shell input tap 775 2327; kam dok-mikrofon
+adb shell input tap 907 2327; kam dok-lens
+tah 540 1900 90; sleep 3; adb shell input tap 820 288; kam seznam-mikrofon
+tah 540 1900 90; sleep 3; adb shell input tap 950 288; kam seznam-lens
 adb shell appwidget revokebind --package $P --user 0; adb shell pm clear $P; adb shell cmd role add-role-holder android.app.role.HOME $P 0; sleep 2; adb shell input keyevent HOME; sleep 12; snap 16-zadost
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -oE 'text="[^"]+"' | head -20 >> $O/widget.txt
 adb shell input keyevent BACK; sleep 2

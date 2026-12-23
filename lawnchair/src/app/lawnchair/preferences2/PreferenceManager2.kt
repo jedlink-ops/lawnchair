@@ -751,6 +751,11 @@ class PreferenceManager2 @Inject constructor(
         onSet = { reloadHelper.recreate() },
     )
 
+    val googleSearchWidget = preference(
+        key = booleanPreferencesKey("foxel_google_search_widget"),
+        defaultValue = true,
+    )
+
     val foxelWeather = preference(
         key = booleanPreferencesKey("foxel_weather"),
         defaultValue = true,
