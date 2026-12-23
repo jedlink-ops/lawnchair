@@ -160,6 +160,48 @@
 
     </grid-option>
 
+    <!-- Foxel: skládačka jako Pixel Fold. Složená 4 sloupce, rozložená dvě stránky vedle sebe
+         a menší ikony. -->
+    <grid-option
+        launcher:name="foxel_fold"
+        launcher:numRows="6"
+        launcher:numColumns="4"
+        launcher:numFolderRows="3"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="4"
+        launcher:numExtendedHotseatIcons="6"
+        launcher:numAllAppsColumns="4"
+        launcher:numExtendedAllAppsColumns="6"
+        launcher:dbFile="launcher_foxel_fold.db"
+        launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
+        launcher:defaultLayoutId="@xml/default_workspace_4x4"
+        launcher:deviceCategory="phone|multi_display" >
+
+        <display-option
+            launcher:name="Fold"
+            launcher:minWidthDps="400"
+            launcher:minHeightDps="800"
+            launcher:iconImageSize="66"
+            launcher:iconSizeLandscape="57"
+            launcher:iconSizeTwoPanelPortrait="57"
+            launcher:iconSizeTwoPanelLandscape="57"
+            launcher:iconTextSize="14"
+            launcher:iconTextSizeTwoPanelPortrait="12"
+            launcher:iconTextSizeTwoPanelLandscape="12"
+            launcher:allAppsIconSize="66"
+            launcher:allAppsIconSizeTwoPanelPortrait="57"
+            launcher:allAppsIconSizeTwoPanelLandscape="57"
+            launcher:allAppsIconTextSize="14"
+            launcher:allAppsIconTextSizeTwoPanelPortrait="12"
+            launcher:allAppsIconTextSizeTwoPanelLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:allAppsCellHeightTwoPanelPortrait="104"
+            launcher:allAppsCellHeightTwoPanelLandscape="104"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
     <grid-option
         launcher:name="6_by_5"
         launcher:numRows="5"
