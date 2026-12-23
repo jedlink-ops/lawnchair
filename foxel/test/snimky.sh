@@ -38,6 +38,14 @@ snap 4-vnejsi
 adb shell input swipe 540 1900 540 90 900; snap 5-vnejsi-aplikace
 adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6-hledani
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME
+# bez rozmazání, které je v emulátoru bez grafické karty velmi pomalé
+adb shell settings put global disable_window_blurs 1; sleep 2
+adb shell input swipe 540 1900 540 90 900; snap 5b-aplikace-bez-rozmazani; adb shell dumpsys activity $HOME_ACT | grep -m3 -E "mState:|topOpenView|mResumed" > $O/stav.txt
+adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6b-hledani
+adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 1
+adb shell input swipe 540 1900 540 90 3000; snap 5c-aplikace-pomalu; adb shell input keyevent HOME; sleep 2
+adb shell wm size 2184x1968; sleep 8; adb shell input swipe 1092 1490 1092 60 900; snap 3b-vnitrni-aplikace; adb shell input keyevent HOME; adb shell wm size 1968x2184; sleep 8; adb shell input swipe 984 1700 984 60 900; snap 3c-vnitrni-vyska-aplikace; adb shell input keyevent HOME; adb shell wm size 1080x2520; sleep 8
+adb logcat -d -s FoxelTah:D > $O/tah.txt
 adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni
 adb shell input swipe 540 1900 540 500 300; snap 8-nastaveni-dole
 adb shell input keyevent HOME; sleep 2

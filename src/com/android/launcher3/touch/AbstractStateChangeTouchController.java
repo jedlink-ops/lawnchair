@@ -330,6 +330,9 @@ public abstract class AbstractStateChangeTouchController
                     (interpolatedProgress > successTransitionProgress) ? mToState : mFromState;
         }
 
+        android.util.Log.d("FoxelTah", "konec rychlost=" + velocity + " fling=" + fling
+                + " blok=" + blockedFling + " postup=" + progress + "/" + interpolatedProgress
+                + " " + mFromState + ">" + mToState + " cíl=" + targetState);
         final float endProgress;
         final float startProgress;
         final long duration;
