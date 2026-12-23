@@ -131,7 +131,7 @@ class FoxelOverlay(private val launcher: LawnchairLauncher) :
         val before = progress
         progress = value.coerceIn(0f, 1f)
         if (progress > 0f && panel == null) {
-            val content = launcher.window.decorView.findViewById<ViewGroup>(android.R.id.content)
+            val content = launcher.rootView.parent as ViewGroup
             panel = NewsPanel(launcher, this).also {
                 content.addView(it, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             }
