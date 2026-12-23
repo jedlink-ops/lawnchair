@@ -1,0 +1,2 @@
+      mResumed=true mStopped=false mFinished=false
+    	mState:AllApps

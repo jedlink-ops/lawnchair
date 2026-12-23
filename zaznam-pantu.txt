@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="log">08:38:26.805 rozložený&#10;08:38:39.643 zavírá se, úhel 0, na ploše true&#10;08:38:39.768 hlídač otevřen&#10;08:38:47.790 hlídač zavřen</string>
+</map>

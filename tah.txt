@@ -1,0 +1,8 @@
+--------- beginning of main
+12-23 08:34:15.065  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.71595526/0.71595526 Normal>AllApps cíl=AllApps
+12-23 08:34:36.322  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.70992106/0.70992106 Normal>AllApps cíl=AllApps
+12-23 08:34:53.178  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.70992106/0.70992106 Normal>AllApps cíl=AllApps
+12-23 08:35:08.147  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.70992106/0.70992106 Normal>AllApps cíl=AllApps
+12-23 08:35:24.172  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.71595526/0.71595526 Normal>AllApps cíl=AllApps
+12-23 08:35:39.090  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.74130034/0.74130034 Normal>AllApps cíl=AllApps
+12-23 08:36:06.720  5101  5101 D FoxelTah: konec rychlost=0.0 fling=false blok=false postup=0.70992106/0.70992106 Normal>AllApps cíl=AllApps

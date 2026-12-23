@@ -1,0 +1,4 @@
+dok-mikrofon:     topResumedActivity=ActivityRecord{169867235 u0 com.google.android.googlequicksearchbox/.InternalGoogleAppActivityEntrypoint t10}
+dok-lens:     topResumedActivity=ActivityRecord{263538191 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t11}
+seznam-mikrofon:     topResumedActivity=ActivityRecord{251445157 u0 com.google.android.googlequicksearchbox/.InternalGoogleAppActivityEntrypoint t10}
+seznam-lens:     topResumedActivity=ActivityRecord{107886471 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t11}

@@ -1,0 +1,400 @@
+12-23 08:38:03.635   671  1084 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.635   671  1084 I AppWidgetServiceImpl: Allocated widget id 6 for host HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}
+12-23 08:38:03.636   671  1084 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.636  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:03.653   671  1084 I ActivityTaskManager: START u0 {xflg=0x4 cmp=cz.foxel.pixel/app.lawnchair.BlankActivity (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=181383136) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 08:38:03.666   671  1201 D CoreBackPreview: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43199a1, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 08:38:03.666   671  1201 D CoreBackPreview: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@973a7c6, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-23 08:38:03.692   671  1201 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.692   671  1201 I AppWidgetServiceImpl: Allocated widget id 7 for host HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}
+12-23 08:38:03.692   671  1201 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.692   671  1201 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{7:Host{HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.693   671  1201 I AppWidgetServiceImpl: Deleted widget id 7 for host HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}
+12-23 08:38:03.743   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:03.783  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:03.789  7420  7420 I ActivityThread: Schedule relaunch activity: app.lawnchair.LawnchairLauncher
+12-23 08:38:03.789  7420  7420 I ActivityThread: Schedule relaunch activity: app.lawnchair.LawnchairLauncher
+12-23 08:38:03.801  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:03.804  7420  7420 I ActivityThread: Schedule relaunch activity: app.lawnchair.LawnchairLauncher
+12-23 08:38:03.816  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:03.832  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a0df8) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2acfb8) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ab398) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1478) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1dd8) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.845  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c29f1d8) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.846  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a1a78) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.846  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac978) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.846  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2afb78) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:03.871   671  1420 D CoreBackPreview: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}: Setting back callback null
+12-23 08:38:03.875   671  1420 D CoreBackPreview: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1fc894d, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 08:38:03.875   671  1420 D CoreBackPreview: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ea1c02, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-23 08:38:03.877   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:03.902  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.903  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.904  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.904  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.905  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.905  7420  7420 E ThemeUtils: View class app.lawnchair.views.CustomButton is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:03.924  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ......I. 0,0-0,0 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:03.928  7420  7420 W TaskStackChangeListeners: 	at app.lawnchair.LawnchairLauncher.onCreate(r8-map-id-eb862210833c260cf9ac9b1188fa3dfae690ee39a89d4a0dc676aa8f0d87fd02:13)
+12-23 08:38:03.942   671  1201 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.942  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:03.943   671  1201 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.943   671  1201 I AppWidgetServiceImpl: Allocated widget id 8 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:03.944   671  1201 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.944   671  1201 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{8:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:03.944   671  1201 I AppWidgetServiceImpl: Deleted widget id 8 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:03.947  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bc378) locale list changing from [] to [en-US]
+12-23 08:38:03.975   671  2285 D CoreBackPreview: Window{5a8197b u0 cz.foxel.pixel/app.lawnchair.BlankActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@af887f1, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 08:38:04.013   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:04.027   671  2225 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}}:Provider{ProviderId{user:0, app:10162, cmp:ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}}}}
+12-23 08:38:04.027   671  2225 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{4:Host{HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}}:Provider{ProviderId{user:0, app:10162, cmp:ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}}}}
+12-23 08:38:04.027   671  2225 I AppWidgetServiceImpl: Deleted widget id 4 for host HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}
+12-23 08:38:04.054   671  2285 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:04.054   671  2285 I AppWidgetServiceImpl: Allocated widget id 9 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:04.055   671  1084 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:04.055   671  1084 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{9:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:04.055   671  1084 I AppWidgetServiceImpl: Deleted widget id 9 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:04.072   671  1205 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:04.072   671  1205 I AppWidgetServiceImpl: Allocated widget id 10 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:04.078   671  1205 I ActivityTaskManager: START u0 {xflg=0x4 cmp=cz.foxel.pixel/app.lawnchair.BlankActivity (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=181383136) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 08:38:04.089  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c14b8) locale list changing from [] to [en-US]
+12-23 08:38:04.121   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:04.147  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ba758) locale list changing from [] to [en-US]
+12-23 08:38:04.155  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:04.182   671  2285 D CoreBackPreview: Window{696c01a u0 cz.foxel.pixel/app.lawnchair.BlankActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@15f1241, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 08:38:04.224  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ......ID 0,0-966,255 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:04.236   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:04.307  7420  7420 D BaseDepthController: 	mBaseSurface: Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:04.307  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:04.313   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:04.655   671  2285 I WindowManager: finishDrawing of relaunch: Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher} 810ms
+12-23 08:38:04.676  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:04.683  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ........ 0,0-966,255 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:04.828   671  1443 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:04.828  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:04.848  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.IcuDateTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:04.848  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:04.854  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:04.854  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:04.880  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c2778) locale list changing from [] to [en-US]
+12-23 08:38:04.883  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c8218) locale list changing from [] to [en-US]
+12-23 08:38:04.885  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cadd8) locale list changing from [] to [en-US]
+12-23 08:38:04.886  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cc3b8) locale list changing from [] to [en-US]
+12-23 08:38:04.887  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cb418) locale list changing from [] to [en-US]
+12-23 08:38:04.888  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd678) locale list changing from [] to [en-US]
+12-23 08:38:04.890  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d0238) locale list changing from [] to [en-US]
+12-23 08:38:04.891  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd038) locale list changing from [] to [en-US]
+12-23 08:38:04.893  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:04.894  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9518) locale list changing from [] to [en-US]
+12-23 08:38:04.895  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d3438) locale list changing from [] to [en-US]
+12-23 08:38:04.902  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d91f8) locale list changing from [] to [en-US]
+12-23 08:38:04.931  7420  7464 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher}
+12-23 08:38:05.132   671   702 W ActivityTaskManager: Unable to send transaction to client proc cz.foxel.pixel: no app thread
+12-23 08:38:05.179   671   698 V WindowManager: Sent Transition (#62) createdAt=12-23 08:38:02.899 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher} numActivities=0 lastActiveTime=407582 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ea00094 Task{888ce91 #8 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(296, 725 - 785, 1805) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 62 }
+12-23 08:38:05.179   671   698 V WindowManager:         {WCT{RemoteToken{75473f6 Task{9445299 #20 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher}}} m=OPEN f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=20)/@0xe0e12b8 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 taskParent=-1},
+12-23 08:38:05.179   671   698 V WindowManager:         {WCT{RemoteToken{ea00094 Task{888ce91 #8 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher}}} m=CLOSE f=SHOW_WALLPAPER leash=Surface(name=Task=8)/@0xc532c01 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 taskParent=-1}
+12-23 08:38:05.240   671  1443 W WindowManager: Exception thrown during dispatchAppVisibility Window{569bc61 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher EXITING}
+12-23 08:38:05.361   671   699 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-23 08:38:05.363  7420  7420 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher (has extras) }
+12-23 08:38:05.370  1101  1185 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher}, wasVisible=true
+12-23 08:38:05.505   671   698 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{191516513 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0x1ad49d7 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}},
+12-23 08:38:05.505   671   698 V WindowManager:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{214509050 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0x6fd2556 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}}
+12-23 08:38:05.506  1101  1185 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{191516513 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0xa8c2bc8 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}},
+12-23 08:38:05.506  1101  1185 V WindowManagerShell:         {m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{214509050 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0x7b5c461 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}}
+12-23 08:38:05.507  1101  1185 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=63 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{18718990 u0 com.android.settings/.AllowBindAppWidgetActivity)/@0x57d846b sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=com.android.settings/.AllowBindAppWidgetActivity opt={t=FROM_STYLE mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{191516513 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0xa8c2bc8 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{214509050 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0x7b5c461 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}}]}
+12-23 08:38:05.507  1101  1185 V WindowManagerShell: start default transition animation, info = {id=63 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{18718990 u0 com.android.settings/.AllowBindAppWidgetActivity)/@0x57d846b sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=com.android.settings/.AllowBindAppWidgetActivity opt={t=FROM_STYLE mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{191516513 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0xa8c2bc8 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}},{m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{214509050 u0 cz.foxel.pixel/app.lawnchair.BlankActivity)/@0x7b5c461 sb=Rect(0, 0 - 1080, 2520) eb=Rect(0, 0 - 1080, 2520) epz=Point(1080, 2520) d=0 bc=ffeeedf4 component=cz.foxel.pixel/app.lawnchair.BlankActivity opt={t=FROM_STYLE mUserId=0}}]}
+12-23 08:38:05.538   671  1443 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:05.538  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:05.548   671  1420 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:05.548   671  1420 I AppWidgetServiceImpl: Allocated widget id 11 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:05.599   671  2285 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:05.599   671  2285 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{11:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:05.599   671  2285 I AppWidgetServiceImpl: Deleted widget id 11 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:05.609  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a0df8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.610  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2acfb8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.610  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ab398) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.611  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1478) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.611  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9518) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.611  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1dd8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.611  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd678) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.612  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cadd8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.614  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c2778) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.615  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c29f1d8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.615  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a1a78) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.615  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d91f8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.615  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cb418) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.616  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d0238) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.616  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c8218) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.620  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac978) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.626  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd038) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.626  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2afb78) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:05.626  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d3438) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:06.056  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d27b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.060   671  2285 D CoreBackPreview: Window{696c01a u0 cz.foxel.pixel/app.lawnchair.BlankActivity}: Setting back callback null
+12-23 08:38:06.080   671  2285 I WindowManager: setOnBackInvokedCallback(): No window state for package:cz.foxel.pixel
+12-23 08:38:06.091   671   804 I ImeTracker: cz.foxel.pixel:a1c8e60: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-23 08:38:06.099  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:06.099   671  1420 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:06.099   671  1420 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{10:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:06.099   671  1420 I AppWidgetServiceImpl: Deleted widget id 10 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:06.100   671  1420 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:06.103  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:06.103  1785  1785 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=cz.foxel.pixel, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-23 08:38:06.104   671  1084 W PackageConfigPersister: App-specific configuration not found for packageName: cz.foxel.pixel and userId: 0
+12-23 08:38:06.130  7420  7420 I ImeTracker: cz.foxel.pixel:a1c8e60: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-23 08:38:06.257  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:06.262  7420  7537 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e56d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.294  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e7f78) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.324  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e4418) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.361  7420  7444 W cz.foxel.pixel: Cleared Reference was only reachable from finalizer (only reported once)
+12-23 08:38:06.376  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e2b18) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.431  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd038) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.438  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cc3b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.450  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c3718) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.454  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e3158) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.464  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e3dd8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.467  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e3ab8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.472  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c2778) locale list changing from [] to [en-US]
+12-23 08:38:06.493  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bdc78) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.584  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2f0c18) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.595  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e5098) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.608  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cb418) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.617  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ca478) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.625  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9518) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.634  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e7f78) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.643  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e8f18) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.654  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0838) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.669  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:06.693  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d91f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.716  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2adf58) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.732  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ae8b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:06.737  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2acc98) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.419  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2af858) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.445  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac338) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.457  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a9a98) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.468  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b04d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.473  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cc3b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.490  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2aa0d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.496  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e8f18) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.504  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9518) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.516  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0838) locale list changing from [] to [en-US]
+12-23 08:38:07.522  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ca478) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.529  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cf298) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.538  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d0238) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.543  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ebdf8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.620  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ba758) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.635  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d91f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.643  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a7838) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.664  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c2778) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.702  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b2418) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.741  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b8b38) locale list changing from [] to [en-US]
+12-23 08:38:07.751  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c17d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.759  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b3d18) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.770  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2f0c18) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.787  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e2e38) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.806  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b2a58) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.814  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d91f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.819  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c49d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.827  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d1b38) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.847  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c4398) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.886  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d3118) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.893  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2de018) locale list changing from [] to [cs-CZ]
+12-23 08:38:07.995  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e8f18) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.049  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cc3b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.066  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2de018) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.074  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e2b18) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.092  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c4398) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.104  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d1b38) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.115  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c49d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.135  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0838) locale list changing from [] to [cs-CZ]
+12-23 08:38:08.274  7420  7461 D ProfileInstaller: Installing profile for cz.foxel.pixel
+12-23 08:38:08.288  7420  7461 D LawnchairApp: Baseline profile installed
+12-23 08:38:22.509  7568  7568 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 08:38:22.511  7568  7568 I AndroidRuntime: Using default boot image
+12-23 08:38:22.511  7568  7568 I AndroidRuntime: Leaving lock profiling enabled
+12-23 08:38:22.601  7568  7568 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 08:38:23.664  7568  7568 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@31072; boundsInParent: Rect(0, 0 - 0, 47); boundsInScreen: Rect(83, 300 - 83, 343); boundsInWindow: Rect(83, 300 - 83, 343); packageName: cz.foxel.pixel; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: cz.foxel.pixel:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 08:38:23.664  7568  7568 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@31433; boundsInParent: Rect(0, 0 - 0, 47); boundsInScreen: Rect(93, 300 - 93, 343); boundsInWindow: Rect(93, 300 - 93, 343); packageName: cz.foxel.pixel; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: cz.foxel.pixel:id/base_action_icon_subtitle; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-23 08:38:23.681  7568  7568 D AndroidRuntime: Shutting down VM
+12-23 08:38:26.616  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b6298) locale list changing from [] to [en-US]
+12-23 08:38:26.631  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b52f8) locale list changing from [] to [en-US]
+12-23 08:38:26.631  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b97b8) locale list changing from [] to [en-US]
+12-23 08:38:26.638  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b04d8) locale list changing from [] to [en-US]
+12-23 08:38:26.644  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac338) locale list changing from [] to [en-US]
+12-23 08:38:26.674  1785  1785 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=cz.foxel.pixel, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-23 08:38:26.676   671  1404 W PackageConfigPersister: App-specific configuration not found for packageName: cz.foxel.pixel and userId: 0
+12-23 08:38:26.703  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2afe98) locale list changing from [] to [en-US]
+12-23 08:38:26.743  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a58f8) locale list changing from [] to [en-US]
+12-23 08:38:26.753  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2aad58) locale list changing from [] to [en-US]
+12-23 08:38:26.785  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:26.791  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:26.793  7420  7420 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Foxel
+12-23 08:38:26.793  7420  7420 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Foxel
+12-23 08:38:26.796  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c01f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:26.801  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:26.803  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:26.846  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cf298) locale list changing from [] to [cs-CZ]
+12-23 08:38:26.852  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cb418) locale list changing from [] to [cs-CZ]
+12-23 08:38:26.881  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ab078) locale list changing from [] to [cs-CZ]
+12-23 08:38:26.903  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac018) locale list changing from [] to [cs-CZ]
+12-23 08:38:26.971  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c7278) locale list changing from [] to [en-US]
+12-23 08:38:27.239  1379  1411 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher}
+12-23 08:38:27.351  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ........ 0,0-1006,189 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:27.357  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.IcuDateTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:27.358  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:27.358  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:27.359  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:27.469   671  1205 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:27.469  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:27.487  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c3718) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.499  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2eca78) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.501  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e21b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.506  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:27.507  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2da198) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.507  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e0ef8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.541  1379  1411 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:27.550  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dba98) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.658  7420  7464 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher}
+12-23 08:38:27.680  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2db458) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.690  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dff58) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.729  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d72b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.737  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0518) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.741  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c7278) locale list changing from [] to [en-US]
+12-23 08:38:27.746  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bc378) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.751  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bf898) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.756  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cb418) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.761  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1dd8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.769  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ab398) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.773  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1158) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.777  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2afe98) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.779  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b97b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.784  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:27.789  7420  7537 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9838) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.812  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9b58) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.829  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dd398) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.834  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dbdb8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.836  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e5d18) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.918  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c1e18) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.947  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bb6f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.955  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2ac978) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.966  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b1158) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.968  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2acc98) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.974  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cf298) locale list changing from [] to [en-US]
+12-23 08:38:27.992  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bfbb8) locale list changing from [] to [cs-CZ]
+12-23 08:38:27.996  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0518) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.032  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a7e78) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.108  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e4d78) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.115  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dc718) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.166  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c4398) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.179  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd038) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.194  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2acfb8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.211  7420  7464 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:28.322  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e4418) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.333  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d27b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.347  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bbd38) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.358  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2db778) locale list changing from [] to [en-US]
+12-23 08:38:28.367  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bec18) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.377  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dec98) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.389  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dc718) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.396  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dc3f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.443  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e4d78) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.487  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c0518) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.499  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d7c18) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.508  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a7e78) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.517  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c7278) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.543  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cf298) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.554  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bf898) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.605  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b01b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.625  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a58f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.704  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bc9b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.732  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c29f1d8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.752  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c29eb98) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.763  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e08b8) locale list changing from [] to [en-US]
+12-23 08:38:28.773  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a58f8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.783  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bc9b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.799  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2b01b8) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.817  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bf898) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.825  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a7e78) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.836  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d0558) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.849  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d7c18) locale list changing from [] to [cs-CZ]
+12-23 08:38:28.980  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e9238) locale list changing from [] to [cs-CZ]
+12-23 08:38:29.026  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e1858) locale list changing from [] to [cs-CZ]
+12-23 08:38:29.039  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e4d78) locale list changing from [] to [cs-CZ]
+12-23 08:38:29.061  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d9e78) locale list changing from [] to [cs-CZ]
+12-23 08:38:29.085  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2de338) locale list changing from [] to [cs-CZ]
+12-23 08:38:29.127  7420  7464 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bd638) locale list changing from [] to [cs-CZ]
+12-23 08:38:30.728   671   699 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-23 08:38:30.728  1101  1185 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{cz.foxel.pixel/app.lawnchair.LawnchairLauncher}, wasVisible=true
+12-23 08:38:30.730  7420  7420 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher (has extras) }
+12-23 08:38:30.734   671  2269 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:30.734  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:30.735   671  2269 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:30.735   671  2269 I AppWidgetServiceImpl: Allocated widget id 12 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:30.736   671  2269 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:30.736   671  2269 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{12:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:30.736   671  2269 I AppWidgetServiceImpl: Deleted widget id 12 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:30.744  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:39.650   671  1201 I ActivityTaskManager: START u0 {flg=0x10010000 xflg=0x4 cmp=cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} with LAUNCH_SINGLE_INSTANCE from uid 10216 (sr=181383136) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-23 08:38:39.650  1101  1185 V WindowManagerShell: Transition requested (#66): android.os.BinderProxy@9e59298 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=21 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10810000 cmp=cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity } baseActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} topActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} origActivity=null realActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} numActivities=1 lastActiveTime=446460 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2f9eaf1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{164a6d6 cz.foxel.fold.FoldGuardActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true isActivityStackTransparent=true lastNonFullscreenBounds=Rect(609, 145 - 1600, 1706) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2208, 1840) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 66 }
+12-23 08:38:39.652   671  1575 I PowerManagerService: Allowing device wake-up without android.permission.TURN_SCREEN_ON for cz.foxel.pixel
+12-23 08:38:39.707   671   698 V WindowManager: Sent Transition (#66) createdAt=12-23 08:38:39.645 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=21 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10810000 cmp=cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity } baseActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} topActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} origActivity=null realActivity=ComponentInfo{cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity} numActivities=1 lastActiveTime=446460 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{276f090 Task{46b3763 #21 type=standard A=10216:cz.foxel.fold}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{9507d89 cz.foxel.fold.FoldGuardActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true isActivityStackTransparent=true lastNonFullscreenBounds=Rect(609, 145 - 1600, 1706) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2208, 1840) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 66 }
+12-23 08:38:39.717  7420  7420 D VRI[LawnchairLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+12-23 08:38:39.717  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a0df8) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:39.721  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a1a78) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:39.722  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bd638) locale list changing from [cs-CZ] to [en-US]
+12-23 08:38:39.766  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2defb8) locale list changing from [] to [en-US]
+12-23 08:38:39.794   671  2269 D CoreBackPreview: Window{4b95b11 u0 cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a73d668, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-23 08:38:39.809  1785  1785 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=cz.foxel.pixel, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-23 08:38:39.836  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cd038) locale list changing from [] to [en-US]
+12-23 08:38:39.843   671   698 I ActivityTaskManager: Displayed cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity for user 0: +189ms
+12-23 08:38:39.861  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c4398) locale list changing from [] to [en-US]
+12-23 08:38:39.872  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a58f8) locale list changing from [] to [en-US]
+12-23 08:38:39.882  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e59f8) locale list changing from [] to [en-US]
+12-23 08:38:39.886  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e08b8) locale list changing from [] to [en-US]
+12-23 08:38:39.908  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bb6f8) locale list changing from [] to [en-US]
+12-23 08:38:39.977  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2aad58) locale list changing from [] to [en-US]
+12-23 08:38:40.089  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dc0d8) locale list changing from [] to [en-US]
+12-23 08:38:40.145  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2cc3b8) locale list changing from [] to [en-US]
+12-23 08:38:40.293  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:40.307  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ........ 0,0-1006,220 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:40.335  7420  7420 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:40.352  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.IcuDateTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:40.355  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:40.356  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:40.357  7420  7420 E ThemeUtils: View class app.lawnchair.smartspace.DoubleShadowTextView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+12-23 08:38:40.402   671  1205 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:40.402  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:40.491   671  2285 I AppWidgetServiceImpl: Pruning host HostId{user:0, app:10216, hostId:1024, pkg:cz.foxel.pixel}
+12-23 08:38:47.782   671  1205 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:47.782  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6
+12-23 08:38:47.783   671  1205 I AppWidgetServiceImpl: addWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:47.783   671  1205 I AppWidgetServiceImpl: Allocated widget id 13 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:47.784   671  1205 I AppWidgetServiceImpl: deleteAppWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:47.784   671  1205 I AppWidgetServiceImpl: removeWidgetLocked() AppWidgetId{13:Host{HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:47.784   671  1205 I AppWidgetServiceImpl: Deleted widget id 13 for host HostId{user:0, app:10216, hostId:1031, pkg:cz.foxel.pixel}
+12-23 08:38:47.788  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a0df8) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:47.789  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a1a78) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:47.789  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2bd638) locale list changing from [en-US] to [cs-CZ]
+12-23 08:38:47.791   671  2285 D CoreBackPreview: Window{4b95b11 u0 cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity}: Setting back callback null
+12-23 08:38:47.792   671   772 W UsageStatsService: Unexpected activity event reported! (cz.foxel.pixel/cz.foxel.fold.FoldGuardActivity event : 23 instanceId : 102297440)
+12-23 08:38:47.800  7420  7420 D BaseDepthController: 	mBaseSurface: Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:47.800  7420  7420 V BaseDepthController: Applying blur: 0 to Surface(name=cz.foxel.pixel/app.lawnchair.LawnchairLauncher)/@0x48ddb65
+12-23 08:38:48.883  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2f0c18) locale list changing from [] to [en-US]
+12-23 08:38:48.883  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2c2778) locale list changing from [] to [en-US]
+12-23 08:38:48.883  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2dca38) locale list changing from [] to [en-US]
+12-23 08:38:48.883  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2d8258) locale list changing from [] to [en-US]
+12-23 08:38:48.883  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2a4638) locale list changing from [] to [en-US]
+12-23 08:38:48.884  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2df918) locale list changing from [] to [en-US]
+12-23 08:38:48.898  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e0bd8) locale list changing from [] to [en-US]
+12-23 08:38:48.913  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e7c58) locale list changing from [] to [en-US]
+12-23 08:38:48.924  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e40f8) locale list changing from [] to [en-US]
+12-23 08:38:48.934  7420  7420 I cz.foxel.pixel: AssetManager2(0x7f9e3c2e6678) locale list changing from [] to [en-US]
+12-23 08:38:48.952  7420  7420 D IDP     : After initGrid:gridName:foxel_fold, dbFile:launcher_6_4_4.db, LauncherPrefs GRID_NAME:null, LauncherPrefs DB_FILE:launcher_6_4_4.db
+12-23 08:38:48.957  1785  1785 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=cz.foxel.pixel, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-23 08:38:48.960  7420  7420 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: app.lawnchair.smartspace.SmartspaceViewContainer{45caa3a V.E....L. ........ 0,0-1006,214 #7f0a030a app:id/search_container_workspace}
+12-23 08:38:48.974  7420  7420 D AlphabeticIndexCompat: computeSectionName: cs: Foxel sectionName: F
+12-23 08:38:49.029   671  2010 E AppWidgetServiceImpl: getAppWidgetInfo() returns null because widget.provider is null. appWidgetId=6 userId=0 widget=AppWidgetId{6:Host{HostId{user:0, app:10216, hostId:1028, pkg:cz.foxel.pixel}}:null}
+12-23 08:38:49.029  7420  7420 E AppWidgetManager: App widget provider info is null. PackageName=cz.foxel.pixel appWidgetId-6

@@ -1,0 +1,140 @@
+== pixel-vyska
+Physical size: 2208x1840
+Override size: 1968x2184
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== pixel-vyska-aplikace
+Physical size: 2208x1840
+Override size: 1968x2184
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== pixel-sirka
+Physical size: 2208x1840
+Override size: 2184x1968
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== pixel-sirka-aplikace
+Physical size: 2208x1840
+Override size: 2184x1968
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== pixel-vnejsi
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== pixel-vnejsi-aplikace
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{264450460 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+== 1-vnitrni-vyska
+Physical size: 2208x1840
+Override size: 1968x2184
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 2-vnitrni-sirka
+Physical size: 2208x1840
+Override size: 2184x1968
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 3-vnitrni-aplikace
+Physical size: 2208x1840
+Override size: 2184x1968
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 4-vnejsi
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 5-vnejsi-aplikace
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 6-hledani
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 5b-aplikace-bez-rozmazani
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 6b-hledani
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 5c-aplikace-pomalu
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 3b-vnitrni-aplikace
+Physical size: 2208x1840
+Override size: 2184x1968
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 3c-vnitrni-vyska-aplikace
+Physical size: 2208x1840
+Override size: 1968x2184
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 12-tmavy
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 13-tmavy-aplikace
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 14-tmavy-hledani
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 7-nastaveni
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+    topResumedActivity=ActivityRecord{40957586 u0 cz.foxel.pixel/app.lawnchair.ui.preferences.PreferenceActivity t9}
+== 8-nastaveni-dole
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+    topResumedActivity=ActivityRecord{40957586 u0 cz.foxel.pixel/app.lawnchair.ui.preferences.PreferenceActivity t9}
+== 15-pocasi
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 18-text
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{81346744 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t8}
+== 18-smazano
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+    topResumedActivity=ActivityRecord{157902591 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t11}
+== 16-zadost
+Physical size: 2208x1840
+Override size: 1080x2520
+Physical density: 420
+      topResumedActivity=ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+== 9-otevreny
+Physical size: 2208x1840
+Physical density: 420
+      topResumedActivity=ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+== 10-zavreny
+Physical size: 1080x2092
+Physical density: 420
+== 11-znovu-otevreny
+Physical size: 2208x1840
+Physical density: 420

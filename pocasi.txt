@@ -1,0 +1,14 @@
+--------- beginning of main
+12-23 08:33:35.212  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:33:35.270  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:33:35.606  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:33:49.196  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:33:49.294  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:34:00.979  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+12-23 08:34:01.021  5101  5101 I FoxelPocasi: widget Google bez teploty, textů 1
+run-as: package not debuggable: cz.foxel.pixel
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="place">49.96396396396396;13.977665110793906</string>
+    <string name="now">4;2;1;1798014830793</string>
+</map>

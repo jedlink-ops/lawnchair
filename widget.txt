@@ -1,0 +1,10 @@
+  [26] provider ProviderId{user:0, app:10147, cmp:ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider}}
+  [34] provider ProviderId{user:0, app:10216, cmp:ComponentInfo{cz.foxel.pixel/app.lawnchair.smartspace.SmartspaceAppWidgetProvider}}
+text="Wed, Dec 23"
+text="Gmail"
+text="Photos"
+text="YouTube"
+text="Phone"
+text="Messages"
+text="Chrome"
+text="Maps"

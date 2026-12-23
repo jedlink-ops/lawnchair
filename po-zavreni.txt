@@ -1,0 +1,19 @@
+    * Task{9445299 #20 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher U=0 rootTaskId=1 visible=true visibleRequested=false mode=fullscreen translucent=false sz=1}
+      mLastPausedActivity: ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+      * Hist  #0: ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+        packageName=cz.foxel.pixel processName=cz.foxel.pixel
+        app=ProcessRecord{67e7f55 7420:cz.foxel.pixel/u0a216}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=cz.foxel.pixel/app.lawnchair.LawnchairLauncher (has extras) }
+        rootOfTask=true task=Task{9445299 #20 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher}
+        mActivityComponent=cz.foxel.pixel/app.lawnchair.LawnchairLauncher
+        baseDir=/data/app/~~ZTGx2vOGbS-nffagO-aH9Q==/cz.foxel.pixel-QifvVoKsVLP2gFh0sP5sdg==/base.apk
+        dataDir=/data/user/0/cz.foxel.pixel
+        windows=[Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}]
+        connections={ConnectionRecord{aa43068 u0 cz.foxel.pixel/com.android.quickstep.TouchInteractionService:@2d6378b flags=0x0}}
+    Resumed: ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+  ResumedActivity: ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+  mFocusedApp=ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+        * Task{9445299 #20 type=home I=cz.foxel.pixel/app.lawnchair.LawnchairLauncher U=0 rootTaskId=1 visible=true visibleRequested=false mode=fullscreen translucent=false sz=1}
+          * ActivityRecord{181383136 u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher t20}
+      Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}:
+        mControlTarget=Window{30b68ee u0 cz.foxel.pixel/app.lawnchair.LawnchairLauncher}
