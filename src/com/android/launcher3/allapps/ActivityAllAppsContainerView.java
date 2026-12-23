@@ -384,7 +384,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
         mActivityContext.addOnDeviceProfileChangeListener(this);
         if (Utilities.ATLEAST_S) {
             java.util.function.Consumer<Boolean> listener = enabled -> {
-                if (updateBottomSheetBackgroundColor(enabled)) {
+                if (updateBottomSheetBackgroundColor()) {
                     invalidate();
                 }
             };

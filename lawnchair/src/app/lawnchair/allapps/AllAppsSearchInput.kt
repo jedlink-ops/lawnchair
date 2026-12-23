@@ -273,6 +273,7 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
             false
         }
 
+        input.setHint(R.string.all_apps_device_search_hint)
         input.onFocusChangeListener = { _, hasFocus ->
             if (hasFocus) {
                 if (prefs2.searchAlgorithm.firstCached() != LawnchairSearchAlgorithm.APP_SEARCH) {
@@ -304,7 +305,7 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     animatePadding(initialPaddingLeft, initialPaddingRight)
                 }
                 focusedResultTitle = ""
-                input.setHint("")
+                input.setHint(R.string.all_apps_device_search_hint)
                 hint.text = ""
             }
 

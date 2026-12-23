@@ -31,6 +31,9 @@
     Refer comments around specific entries on how to extend individual components.
     -->
 
+    <!-- Foxel: krátké podržení displeje po zavření Foldu -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <!-- Foxel: osobní launcher tyhle přístupy nepotřebuje -->
     <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />

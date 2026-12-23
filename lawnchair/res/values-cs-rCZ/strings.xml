@@ -770,7 +770,7 @@
 
     -->
     <!-- Launcher strings used -->
-    <string name="all_apps_device_search_hint">Prohledávejte web a další</string>
+    <string name="all_apps_device_search_hint">Hledat aplikace a web</string>
     <string name="all_apps_search_bar_hint">Vyhledat aplikace</string>
     <string name="all_apps_no_search_results">No apps found matching \"<xliff:g example="Android" id="query">%1$s</xliff:g>\"
     </string>

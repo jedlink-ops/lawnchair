@@ -504,8 +504,8 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
 
     @Override
     public boolean isAllAppsBackgroundBlurEnabled() {
-        return mDepthController != null && mDepthController.isCrossWindowBlursEnabled()
-                && Flags.allAppsBlur();
+        // Foxel: One UI hlásí rozmazání jako dostupné, ale pozadí plochy nerozmaže.
+        return false;
     }
 
     @Override

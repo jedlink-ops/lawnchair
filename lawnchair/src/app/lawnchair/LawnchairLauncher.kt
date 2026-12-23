@@ -462,11 +462,6 @@ class LawnchairLauncher : QuickstepLauncher() {
         return ActivityOptionsWrapper(options, callback)
     }
 
-    override fun onUserInteraction() {
-        super.onUserInteraction()
-        foldAwake.onTouch()
-    }
-
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         foldAwake.onConfiguration(newConfig)
