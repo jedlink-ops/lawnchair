@@ -613,7 +613,7 @@
     <string name="home_lawn_deck_label_beta">Deck (Beta)</string>
     <string name="home_lawn_deck_description">Effortlessly access your apps with Deck, a drawerless experience designed for simplicity and seamless organization</string>
     <string name="auto_add_shortcuts_label">Přidávat nové aplikace na domovskou obrazovku</string>
-    <string name="minus_one_enable">Zobrazit feed</string>
+    <string name="minus_one_enable">Zobrazit novinky</string>
     <string name="minus_one_unavailable">Není nainstalován žádný poskytovatel Feedu</string>
     <string name="minus_one">Kanál</string>
     <string name="feed_provider">Poskytovatel feedu</string>

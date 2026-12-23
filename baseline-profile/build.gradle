@@ -18,6 +18,7 @@ android {
         withQuickstep { dimension = "recents" }
         github { dimension = "channel" }
         nightly { dimension = "channel" }
+        foxel { dimension = "channel" }
         play { dimension = "channel" }
     }
 

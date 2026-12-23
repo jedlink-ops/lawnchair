@@ -236,7 +236,7 @@ android {
         }
 
         release {
-            resValue("string", "derived_app_name", "Lawnchair")
+            resValue("string", "derived_app_name", "Foxel")
             minifyEnabled true
             shrinkResources true
             pseudoLocalesEnabled false
@@ -273,6 +273,11 @@ android {
 
         nightly {
             applicationId 'app.lawnchair.nightly'
+            dimension "channel"
+        }
+
+        foxel {
+            applicationId 'cz.foxel.pixel'
             dimension "channel"
         }
 
@@ -322,6 +327,14 @@ android {
         nightly {
             manifest.srcFile "nightly/AndroidManifest.xml"
             res.srcDirs = ["nightly/res"]
+        }
+
+        foxel {
+            res.srcDirs = ["foxel/res"]
+        }
+
+        lawnWithQuickstepFoxel {
+            manifest.srcFile "foxel/AndroidManifest-launcher.xml"
         }
 
         lawnWithQuickstepGithub {

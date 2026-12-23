@@ -1,0 +1,53 @@
+name: Foxel
+
+on:
+  push:
+    branches:
+      - foxel
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foxel
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+      - name: Podpisový klíč
+        env:
+          FOXEL_KEYSTORE: ${{ secrets.FOXEL_KEYSTORE }}
+          FOXEL_KEYSTORE_PASSWORD: ${{ secrets.FOXEL_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$FOXEL_KEYSTORE" ]; then
+            echo "$FOXEL_KEYSTORE" | base64 --decode > foxel-key.jks
+            {
+              echo "storeFile=foxel-key.jks"
+              echo "storePassword=$FOXEL_KEYSTORE_PASSWORD"
+              echo "keyAlias=f"
+              echo "keyPassword=$FOXEL_KEYSTORE_PASSWORD"
+            } > keystore.properties
+          else
+            echo "::warning::Chybí tajný údaj FOXEL_KEYSTORE, APK bude podepsané jen dočasným klíčem."
+          fi
+      - name: Sestavení
+        run: ./gradlew assembleLawnWithQuickstepFoxelRelease --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Foxel
+          path: build/outputs/apk/**/*.apk
+          if-no-files-found: error
