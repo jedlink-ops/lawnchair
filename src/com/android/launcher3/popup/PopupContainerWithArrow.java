@@ -565,7 +565,7 @@ public class PopupContainerWithArrow<T extends Context & ActivityContext>
             final DeepShortcutView shortcutView = (DeepShortcutView) view;
             if (enableGsf()) {
                 shortcutView.getBubbleText().setTypeface(
-                        Typeface.create(GOOGLE_SANS_FLEX_LABEL_LARGE, Typeface.NORMAL));
+                        cz.foxel.font.PixelFont.get(getContext(), 500));
             }
             info.setIconAndLabelFor(shortcutView.getIconView(), shortcutView.getBubbleText());
         } else if (view instanceof ImageView) {

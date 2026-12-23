@@ -31,7 +31,7 @@
 
     <dimen name="dynamic_grid_cell_border_spacing">16dp</dimen>
     <dimen name="cell_layout_padding">10.77dp</dimen>
-    <dimen name="dynamic_grid_cell_padding_x">8dp</dimen>
+    <dimen name="dynamic_grid_cell_padding_x">7dp</dimen>
 
     <!-- Hotseat -->
     <dimen name="dynamic_grid_hotseat_bottom_tall_padding">0dp</dimen>
@@ -528,7 +528,7 @@
 
     <!-- Search results related parameters -->
     <dimen name="search_row_icon_size">48dp</dimen>
-    <dimen name="search_row_small_icon_size">38dp</dimen> <!-- LC-Note: Intentional raise from 32dp to 38dp -->
+    <dimen name="search_row_small_icon_size">32dp</dimen> <!-- LC-Note: Intentional raise from 32dp to 38dp -->
     <dimen name="padded_rounded_button_padding">8dp</dimen>
 
     <!-- Bottom sheet related parameters -->

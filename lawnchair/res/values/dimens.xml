@@ -51,7 +51,7 @@
     <dimen name="search_box_container_height">60dp</dimen>
     <dimen name="search_box_height">52dp</dimen>
     <dimen name="search_decoration_padding">1dp</dimen>
-    <dimen name="search_group_radius">20dp</dimen>
+    <dimen name="search_group_radius">28dp</dimen>
     <dimen name="search_hero_inline_button_text_size">12sp</dimen>
     <dimen name="search_result_recycler_view_padding">8dp</dimen>
     <dimen name="search_result_hero_title_size">16sp</dimen>
@@ -61,9 +61,9 @@
     <dimen name="search_result_padding_medium">12dp</dimen>
     <dimen name="search_result_text_padding">12dp</dimen>
     <dimen name="search_result_radius">4dp</dimen>
-    <dimen name="search_result_row_height">92dp</dimen>
-    <dimen name="search_result_row_medium_height">76dp</dimen>
-    <dimen name="search_result_small_row_height">64dp</dimen>
+    <dimen name="search_result_row_height">88dp</dimen>
+    <dimen name="search_result_row_medium_height">72dp</dimen>
+    <dimen name="search_result_small_row_height">56dp</dimen>
     <dimen name="search_result_files_row_height">100dp</dimen>
     <dimen name="search_result_text_height">52dp</dimen>
     <dimen name="search_result_subtitle_padding_start">4dp</dimen>
@@ -83,14 +83,14 @@
     <dimen name="smartspaceAmbientShadowBlur">1.5dp</dimen>
     <dimen name="smartspaceKeyShadowBlur">2dp</dimen>
     <dimen name="smartspaceKeyShadowOffset">0.5dp</dimen>
-    <dimen name="smartspaceLetterSpacing">0.02</dimen>
+    <dimen name="smartspaceLetterSpacing">0.01</dimen>
 
     <dimen name="ambient_text_shadow_radius">1.5dp</dimen>
     <dimen name="enhanced_smartspace_combination_card_padding">8dp</dimen>
     <dimen name="enhanced_smartspace_combination_sub_card_corner_radius">20dp</dimen>
     <dimen name="enhanced_smartspace_dismiss_margin">16dp</dimen>
     <dimen name="enhanced_smartspace_height">104dp</dimen>
-    <dimen name="enhanced_smartspace_icon_margin">6dp</dimen>
+    <dimen name="enhanced_smartspace_icon_margin">4dp</dimen>
     <dimen name="enhanced_smartspace_icon_size">20dp</dimen>
     <dimen name="enhanced_smartspace_margin_start_launcher">10dp</dimen>
     <dimen name="enhanced_smartspace_padding_start">16dp</dimen>

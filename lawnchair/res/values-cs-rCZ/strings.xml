@@ -94,9 +94,7 @@
     <string name="managed_by_lawnchair">Spravováno aplikací Lawnchair</string>
     <!-- When mentioning settings UI -->
     <string name="smartspace_preferences">Předvolby</string>
-    <string name="settings_button_text">Nastavení domovské obrazovky</string>
     <string name="system_settings">Systémová nastavení</string>
-    <string name="title_change_settings">Změnit nastavení</string>
     <!--
 
     General "words" used throughout Lawnchair
@@ -124,7 +122,6 @@
     <!-- Toast text and tips -->
     <string name="copied_toast">Zkopírováno do schránky</string>
     <string name="calculator_search_result_copied_toast">Výsledek zkopírován do schránky</string>
-    <string name="item_removed">Položka odebrána</string>
     <!-- Miscellaneous -->
     <string name="what_to_show">Co zobrazit</string>
     <string name="wallpapers">Tapety</string>
@@ -193,7 +190,6 @@
     <string name="backup_and_restore_label">Zálohovat a obnovit</string>
     <string name="backup_and_restore_description">Uložit aktuální nastavení, obnovit zálohy</string>
     <string name="about_label">O aplikaci</string>
-    <string name="app_info_drop_target_label">Informace o aplikaci</string>
     <string name="debug_restart_launcher">Restartovat Lawnchair</string>
     <string name="experimental_features_label">Experimentální funkce</string>
     <!-- Experimental features -->
@@ -612,7 +608,6 @@
     <string name="home_lawn_deck_label">Deck</string>
     <string name="home_lawn_deck_label_beta">Deck (Beta)</string>
     <string name="home_lawn_deck_description">Effortlessly access your apps with Deck, a drawerless experience designed for simplicity and seamless organization</string>
-    <string name="auto_add_shortcuts_label">Přidávat nové aplikace na domovskou obrazovku</string>
     <string name="minus_one_enable">Zobrazit novinky</string>
     <string name="minus_one_unavailable">Není nainstalován žádný poskytovatel Feedu</string>
     <string name="minus_one">Kanál</string>
@@ -755,9 +750,7 @@
     <string name="custom_translucent_background_alpha_label">Custom background opacity</string>
     <string name="translucent_background_alpha">Průhlednost pozadí</string>
     <string name="recents_actions_label">Rychlé akce</string>
-    <string name="action_share">Sdílet</string>
     <string name="action_lens">Lens</string>
-    <string name="recents_clear_all">Vymazat vše</string>
     <string name="task_menu_force_stop">Vynutit ukončení</string>
     <string name="window_corner_radius_label">Poloměr rohů obrazovky</string>
     <string name="override_window_corner_radius_label">Vlastní poloměr rohů obrazovky</string>
@@ -771,9 +764,6 @@
     -->
     <!-- Launcher strings used -->
     <string name="all_apps_device_search_hint">Hledat aplikace a web</string>
-    <string name="all_apps_search_bar_hint">Vyhledat aplikace</string>
-    <string name="all_apps_no_search_results">No apps found matching \"<xliff:g example="Android" id="query">%1$s</xliff:g>\"
-    </string>
     <string name="all_apps_search_result_suggestions">Z webu</string>
     <string name="all_apps_search_result_contacts_from_device">Kontakty ze zařízení</string>
     <string name="all_apps_search_result_files">Soubory ze zařízení</string>

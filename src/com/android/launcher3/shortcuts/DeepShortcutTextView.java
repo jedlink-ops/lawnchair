@@ -52,7 +52,7 @@ public class DeepShortcutTextView extends BubbleTextView {
         super(context, attrs, defStyle);
         showLoadingState(true);
         if (enableGsf()) {
-            setTypeface(Typeface.create(GOOGLE_SANS_FLEX_LABEL_LARGE, Typeface.NORMAL));
+            setTypeface(cz.foxel.font.PixelFont.get(context, 500));
         }
     }
 
