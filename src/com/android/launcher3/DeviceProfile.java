@@ -99,6 +99,8 @@ import app.lawnchair.theme.color.ColorOption;
 
 @SuppressLint("NewApi")
 public class DeviceProfile {
+    private static final float ALL_APPS_PANEL_PADDING_DP = 24f;
+
 
     private static final int DEFAULT_DOT_SIZE = 100;
     private static final float MIN_FOLDER_TEXT_SIZE_SP = 16f;
@@ -1451,30 +1453,22 @@ public class DeviceProfile {
 
 
     private void updateAllAppsContainerWidth() {
-        int cellLayoutHorizontalPadding =
-                (cellLayoutPaddingPx.left + cellLayoutPaddingPx.right) / 2;
+        int border = getAllAppsProfile().getBorderSpacePx().x;
         if (mDeviceProperties.isTablet()) {
-            int usedWidth = (getAllAppsProfile().getCellWidthPx() * numShownAllAppsColumns)
-                    + (getAllAppsProfile().getBorderSpacePx().x * (numShownAllAppsColumns - 1))
-                    + allAppsPadding.left + allAppsPadding.right;
-            allAppsLeftRightMargin = Math.max(1, (mDeviceProperties.getAvailableWidthPx() - usedWidth) / 2);
-        } else if (!mIsResponsiveGrid) {
-            allAppsPadding.left = allAppsPadding.right =
-                    Math.max(0, desiredWorkspaceHorizontalMarginPx + cellLayoutHorizontalPadding
-                            - (getAllAppsProfile().getBorderSpacePx().x / 2));
+            // Panel uprostřed displeje je široký podle sloupců, okraj uvnitř je stejný jako na Pixelu.
+            int padding = pxFromDp(ALL_APPS_PANEL_PADDING_DP, mMetrics);
+            allAppsPadding.left = allAppsPadding.right = padding;
+            int usedWidth = getAllAppsProfile().getCellWidthPx() * numShownAllAppsColumns
+                    + border * (numShownAllAppsColumns - 1) + 2 * padding;
+            allAppsLeftRightMargin =
+                    Math.max(1, (mDeviceProperties.getAvailableWidthPx() - usedWidth) / 2);
+        } else {
+            allAppsLeftRightMargin = 0;
+            if (!mIsResponsiveGrid) {
+                allAppsPadding.left = allAppsPadding.right =
+                        Math.max(0, desiredWorkspaceHorizontalMarginPx - border / 2);
+            }
         }
-        var allAppLeftRightMarginMultiplier = PreferenceCacheExtensionsKt
-                .firstCached(preferenceManager2.getDrawerLeftRightMarginFactor());
-        var marginMultiplier = allAppLeftRightMarginMultiplier * (!getDeviceProperties().isTablet() ? 100 : 10);
-        allAppsLeftRightMargin = (int) (allAppsLeftRightMargin * marginMultiplier);
-
-        // todo fix how drawer padding values are calculated in responsive grid type
-        int leftPadding = (int) (allAppsPadding.left != 0 ? allAppsPadding.left * marginMultiplier : marginMultiplier);
-        int rightPadding = (int) (allAppsPadding.right != 0 ? allAppsPadding.right * marginMultiplier
-                : marginMultiplier);
-
-        allAppsPadding.left = leftPadding;
-        allAppsPadding.right = rightPadding;
     }
 
     /** Whether All Apps should be presented on a bottom sheet. */

@@ -4,13 +4,16 @@ APK=$(find apk -name '*.apk' | head -1); O=snimky; mkdir -p $O
 P=cz.foxel.pixel; HOME_ACT=$P/app.lawnchair.LawnchairLauncher
 snap() { sleep 4; adb exec-out screencap -p 2>/dev/null | python3 -c "import sys;d=sys.stdin.buffer.read();sys.stdout.buffer.write(d[max(d.find(b'\\x89PNG'),0):])" > $O/$1.png; echo "== $1" >> $O/rozmery.txt; adb shell wm size >> $O/rozmery.txt; adb shell wm density >> $O/rozmery.txt; adb shell dumpsys activity activities | grep -m1 'topResumedActivity' >> $O/rozmery.txt; }
 adb wait-for-device; adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+tah() { # tah prstem po krocích, pomalý emulátor tak nepřeskočí konec: x odkud kam
+  adb shell "input motionevent DOWN $1 $2; for i in 1 2 3 4 5 6 7 8; do input motionevent MOVE $1 \$(( $2 + ($3 - $2) * i / 8 )); done; input motionevent UP $1 $3"
+}
 # předloha: skutečný Pixel Launcher z emulátoru ve stejných rozměrech
 adb shell settings put system screen_off_timeout 1800000; adb shell settings put system accelerometer_rotation 0
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; adb emu unfold >/dev/null 2>&1; sleep 3
 for s in 1968x2184:vyska 2184x1968:sirka 1080x2520:vnejsi; do
   adb shell wm size ${s%%:*}; adb shell wm density 420; sleep 7; adb shell input keyevent HOME; snap pixel-${s##*:}
   adb shell dumpsys activity com.google.android.apps.nexuslauncher > $O/pixel-${s##*:}.txt 2>&1
-  adb shell input swipe 540 1900 540 90 900; snap pixel-${s##*:}-aplikace; adb shell input keyevent HOME; sleep 2
+  tah 540 1900 90; snap pixel-${s##*:}-aplikace; adb shell input keyevent HOME; sleep 2
 done
 adb shell wm size reset; adb shell wm density reset; sleep 4
 adb install -r -g "$APK" 2>&1 | tee $O/instalace.txt
@@ -29,22 +32,22 @@ adb shell wm size 1968x2184; adb shell wm density 420; sleep 6; adb shell input 
 snap 1-vnitrni-vyska
 adb shell wm size 2184x1968; sleep 6; adb shell input keyevent HOME
 snap 2-vnitrni-sirka
-adb shell input swipe 1092 1490 1092 60 900; snap 3-vnitrni-aplikace
+tah 1092 1490 60; snap 3-vnitrni-aplikace
 adb shell input keyevent HOME; sleep 2
 adb shell dumpsys activity $HOME_ACT > $O/launcher-vnitrni.txt 2>&1
 # vnější displej
 adb shell wm size 1080x2520; adb shell wm density 420; sleep 8; adb shell input keyevent HOME
 snap 4-vnejsi
-adb shell input swipe 540 1900 540 90 900; snap 5-vnejsi-aplikace
+tah 540 1900 90; snap 5-vnejsi-aplikace
 adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6-hledani
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME
 # bez rozmazání, které je v emulátoru bez grafické karty velmi pomalé
 adb shell settings put global disable_window_blurs 1; sleep 2
-adb shell input swipe 540 1900 540 90 900; snap 5b-aplikace-bez-rozmazani; adb shell dumpsys activity $HOME_ACT | grep -m3 -E "mState:|topOpenView|mResumed" > $O/stav.txt
+tah 540 1900 90; snap 5b-aplikace-bez-rozmazani; adb shell dumpsys activity $HOME_ACT | grep -m3 -E "mState:|topOpenView|mResumed" > $O/stav.txt
 adb shell input tap 540 330; sleep 2; adb shell input text "nas"; snap 6b-hledani
 adb shell input keyevent HOME; sleep 2; adb shell input keyevent HOME; sleep 1
-adb shell input swipe 540 1900 540 90 3000; snap 5c-aplikace-pomalu; adb shell input keyevent HOME; sleep 2
-adb shell wm size 2184x1968; sleep 8; adb shell input swipe 1092 1490 1092 60 900; snap 3b-vnitrni-aplikace; adb shell input keyevent HOME; adb shell wm size 1968x2184; sleep 8; adb shell input swipe 984 1700 984 60 900; snap 3c-vnitrni-vyska-aplikace; adb shell input keyevent HOME; adb shell wm size 1080x2520; sleep 8
+tah 540 1900 90; snap 5c-aplikace-pomalu; adb shell input keyevent HOME; sleep 2
+adb shell wm size 2184x1968; sleep 8; tah 1092 1490 60; snap 3b-vnitrni-aplikace; adb shell input keyevent HOME; adb shell wm size 1968x2184; sleep 8; tah 984 1700 60; snap 3c-vnitrni-vyska-aplikace; adb shell input keyevent HOME; adb shell wm size 1080x2520; sleep 8
 adb logcat -d -s FoxelTah:D > $O/tah.txt
 adb shell am start -n $P/app.lawnchair.ui.preferences.PreferenceActivity; snap 7-nastaveni
 adb shell input swipe 540 1900 540 500 300; snap 8-nastaveni-dole
