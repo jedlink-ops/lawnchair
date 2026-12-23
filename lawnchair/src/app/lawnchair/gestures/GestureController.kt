@@ -24,7 +24,6 @@ import app.lawnchair.gestures.handlers.GestureHandler
 import app.lawnchair.gestures.handlers.NoOpGestureHandler
 import app.lawnchair.preferences2.PreferenceManager2
 import com.android.launcher3.util.MSDLPlayerWrapper
-import com.android.launcher3.util.VibratorWrapper
 import com.google.android.msdl.data.model.MSDLToken
 import com.patrykmichalik.opto.domain.Preference
 import kotlinx.coroutines.flow.Flow

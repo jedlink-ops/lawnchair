@@ -12,7 +12,6 @@ import com.android.launcher3.Utilities
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.popup.SystemShortcut
 import com.android.launcher3.views.OptionsPopupView.OptionItem
-import com.patrykmichalik.opto.core.setBlocking
 import kotlinx.coroutines.flow.first
 
 object LauncherOptionsPopup {

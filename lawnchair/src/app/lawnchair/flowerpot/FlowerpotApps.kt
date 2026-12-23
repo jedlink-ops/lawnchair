@@ -2,7 +2,6 @@ package app.lawnchair.flowerpot
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ApplicationInfo
 import app.lawnchair.flowerpot.rules.CodeRules
 import app.lawnchair.flowerpot.rules.Rules
 import com.android.launcher3.model.data.AppInfo

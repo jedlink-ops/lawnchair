@@ -4,7 +4,6 @@ import android.content.Context
 import app.lawnchair.flowerpot.Flowerpot
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.util.ApplicationInfoWrapper
-import com.android.launcher3.util.PackageManagerHelper
 
 /**
  * Categorizes apps into System Apps, Google Apps, and Flowerpot categories.

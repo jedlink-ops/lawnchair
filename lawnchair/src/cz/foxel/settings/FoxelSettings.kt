@@ -1,16 +1,15 @@
 package cz.foxel.settings
 
 import android.app.Activity
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences.preferenceManager
@@ -24,7 +23,6 @@ import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
 import app.lawnchair.ui.preferences.components.notificationDotsEnabled
 import app.lawnchair.ui.preferences.components.notificationServiceEnabled
-import app.lawnchair.ui.preferences.destinations.PreferencesSetDefaultLauncherWarning
 import app.lawnchair.ui.preferences.navigation.AboutLicenses
 import app.lawnchair.ui.preferences.navigation.HomeScreenGrid
 import app.lawnchair.util.isDefaultLauncher
@@ -50,8 +48,13 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Top,
     ) {
         if (!context.isDefaultLauncher()) {
-            PreferencesSetDefaultLauncherWarning()
-            Spacer(modifier = Modifier.height(8.dp))
+            PreferenceGroup {
+                ClickablePreference(
+                    label = "Nastavit jako výchozí plochu",
+                    subtitle = "Bez toho nefungují zkratky aplikací ani tlačítko domů",
+                    onClick = { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
+                )
+            }
         }
         PreferenceGroup {
             NotificationDotsPreference(enabled = dotsEnabled, serviceEnabled = notificationServiceEnabled())

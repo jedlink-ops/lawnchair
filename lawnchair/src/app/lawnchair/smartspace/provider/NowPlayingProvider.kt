@@ -11,7 +11,6 @@ import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.ui.preferences.PreferenceActivity
 import app.lawnchair.ui.preferences.components.isNotificationServiceEnabled
 import app.lawnchair.ui.preferences.components.notificationDotsEnabled
-import app.lawnchair.ui.preferences.navigation.General
 import com.android.launcher3.R
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
@@ -65,7 +64,7 @@ class NowPlayingProvider(context: Context) :
         notificationDotsEnabled(context = context).first().not()
 
     override suspend fun startSetup(activity: Activity) {
-        val intent = PreferenceActivity.createIntent(activity, General)
+        val intent = PreferenceActivity.createIntent(activity)
         val message = activity.getString(
             R.string.event_provider_missing_notification_dots,
             activity.getString(providerName),

@@ -22,54 +22,24 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
-import androidx.core.content.edit
-import app.lawnchair.smartspace.provider.OnboardingProvider
-import app.lawnchair.ui.preferences.navigation.PreferenceRoute
 import app.lawnchair.ui.theme.EdgeToEdge
 import app.lawnchair.ui.theme.LawnchairTheme
-import com.android.launcher3.LauncherPrefs
-import com.google.accompanist.adaptive.calculateDisplayFeatures
-import kotlinx.serialization.json.Json
 
 class PreferenceActivity : ComponentActivity() {
-    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Foxel: všechny vstupy vedou na stejnou obrazovku
-        val initialRoute: PreferenceRoute? = null
-
         setContent {
             LawnchairTheme {
                 EdgeToEdge()
-                Preferences(
-                    windowSizeClass = calculateWindowSizeClass(this),
-                    displayFeatures = calculateDisplayFeatures(this),
-                    startDestination = initialRoute,
-                )
+                Preferences()
             }
-        }
-        LauncherPrefs.getPrefs(this).edit {
-            putBoolean(
-                OnboardingProvider.PREF_HAS_OPENED_SETTINGS,
-                true,
-            )
         }
     }
 
     companion object {
-
-        private const val EXTRA_DESTINATION_ROUTE = "app.lawnchair.ui.preferences.DESTINATION_ROUTE"
-
         @JvmStatic
-        fun createIntent(context: Context, destination: PreferenceRoute): Intent {
-            val intent = Intent(context, PreferenceActivity::class.java)
-            val routeString = Json.encodeToString(destination)
-            intent.putExtra(EXTRA_DESTINATION_ROUTE, routeString)
-            return intent
-        }
+        fun createIntent(context: Context) = Intent(context, PreferenceActivity::class.java)
     }
 }

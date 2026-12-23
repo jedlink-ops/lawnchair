@@ -22,40 +22,20 @@ import android.app.ActivityManager
 import android.app.Application
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
 import android.util.Log
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.requiredWidth
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
 import androidx.profileinstaller.ProfileInstaller
-import app.lawnchair.backup.LawnchairBackup
 import app.lawnchair.flowerpot.Flowerpot
 import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.ui.preferences.destinations.openAppInfo
 import app.lawnchair.util.DecorReattachGuard
 import app.lawnchair.util.restartLauncher
 import app.lawnchair.util.unsafeLazy
-import app.lawnchair.views.ComposeBottomSheet
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.InvariantDeviceProfile
-import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherApplication
-import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.Executors
 import com.android.quickstep.RecentsActivity
@@ -67,14 +47,9 @@ class LawnchairApp : LauncherApplication() {
     private val isRecentsComponent: Boolean by unsafeLazy { checkRecentsComponent() }
     private val recentsEnabled: Boolean get() = compatible && isRecentsComponent
     private val isAtleastT = Utilities.ATLEAST_T
-    internal var accessibilityService: LawnchairAccessibilityService? = null
     val isVibrateOnIconAnimation: Boolean by unsafeLazy { getSystemUiBoolean("config_vibrateOnIconAnimation", false) }
 
     override fun onCreate() {
-        // A restored backup is moved into place before super.onCreate() starts loading the
-        // launcher's settings and databases (see LawnchairBackup.restore).
-        val isMainProcess = isMainProcess()
-        if (isMainProcess) LawnchairBackup.applyPendingRestore(this)
         super.onCreate()
         instance = this
         QuickStepContract.sRecentsDisabled = !recentsEnabled
@@ -83,7 +58,6 @@ class LawnchairApp : LauncherApplication() {
         // Framework crash workaround on Android 15 and below, see DecorReattachGuard.
         DecorReattachGuard.install(this)
         scheduleBaselineProfileInstall()
-        if (isMainProcess) LawnchairBackup.finishPendingRestore(this)
     }
 
     private fun isMainProcess(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -159,13 +133,6 @@ class LawnchairApp : LauncherApplication() {
         } else {
             restartLauncher(this)
         }
-    }
-
-    fun renameRestoredDb(dbName: String) {
-        val restoredDbFile = getDatabasePath(LawnchairBackup.RESTORED_DB_FILE_NAME)
-        if (!restoredDbFile.exists()) return
-        val dbFile = getDatabasePath(dbName)
-        restoredDbFile.renameTo(dbFile)
     }
 
     fun migrateDbName(dbName: String) {
@@ -269,17 +236,6 @@ class LawnchairApp : LauncherApplication() {
         return true
     }
 
-    fun isAccessibilityServiceBound(): Boolean = accessibilityService != null
-
-    fun performGlobalAction(action: Int): Boolean {
-        return accessibilityService?.performGlobalAction(action) ?: run {
-            Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .let(::startActivity)
-            false
-        }
-    }
-
     companion object {
         private const val TAG = "LawnchairApp"
         private const val PROFILE_INSTALL_DELAY_MS = 5_000L
@@ -296,47 +252,6 @@ class LawnchairApp : LauncherApplication() {
 
         @JvmStatic
         val launcher: LawnchairLauncher? get() = instance.activityHandler.launcher
-
-        @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
-        fun Launcher.showQuickstepWarningIfNecessary() {
-            val launcher = this
-            if (!lawnchairApp.isRecentsComponent || isRecentsEnabled) return
-            ComposeBottomSheet.show(this) {
-                ModalBottomSheetContent(
-                    title = { Text(text = stringResource(id = R.string.quickstep_incompatible)) },
-                    text = {
-                        val description = stringResource(
-                            id = R.string.quickstep_incompatible_description,
-                            stringResource(id = R.string.derived_app_name),
-                            Build.VERSION.RELEASE,
-                        )
-                        Text(text = description)
-                    },
-                    buttons = {
-                        OutlinedButton(
-                            onClick = {
-                                openAppInfo(launcher)
-                                close(true)
-                            },
-                            shapes = ButtonDefaults.shapes(),
-                        ) {
-                            Text(text = stringResource(id = R.string.app_info_drop_target_label))
-                        }
-                        Spacer(modifier = Modifier.requiredWidth(8.dp))
-                        Button(
-                            onClick = { close(true) },
-                            shapes = ButtonDefaults.shapes(),
-                        ) {
-                            Text(text = stringResource(id = android.R.string.ok))
-                        }
-                    },
-                )
-            }
-        }
-
-        fun getUriForFile(context: Context, file: File): Uri {
-            return FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
-        }
     }
 }
 

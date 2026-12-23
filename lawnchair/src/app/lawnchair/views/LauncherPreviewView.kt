@@ -1,26 +1,21 @@
 package app.lawnchair.views
 
 import android.annotation.SuppressLint
-import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.util.Log
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.annotation.UiThread
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
-import com.android.launcher3.model.BgDataModel
 import com.android.launcher3.preview.LauncherPreviewRenderer
-import com.android.launcher3.util.ComponentKey
 import com.android.launcher3.util.Executors.MAIN_EXECUTOR
 import com.android.launcher3.util.RunnableList
 import com.android.launcher3.util.Themes
-import com.android.launcher3.widget.LauncherWidgetHolder
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import kotlin.math.min
 

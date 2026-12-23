@@ -19,7 +19,6 @@ import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.Workspace
-import com.android.launcher3.util.IntArray
 import com.android.launcher3.util.OnboardingPrefs
 import com.android.launcher3.views.ArrowTipView
 

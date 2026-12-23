@@ -88,7 +88,6 @@ import javax.inject.Inject;
 import javax.inject.Named;
 
 import app.lawnchair.LawnchairActivityCachingLogic;
-import app.lawnchair.gestures.ui.LawnchairShortcutActivity;
 import app.lawnchair.icons.LawnchairIconProvider;
 
 /**
@@ -326,9 +325,7 @@ public class IconCache extends BaseIconCache {
             return;
         }
 
-        info.bitmap = LawnchairShortcutActivity.Companion.shouldSkipShortcutBadge(context, si.getShortcutInfo())
-            ? bitmapInfo.withFlags(FlagOp.NO_OP)
-            : bitmapInfo.withBadgeInfo(getShortcutInfoBadge(si.getShortcutInfo()));
+        info.bitmap = bitmapInfo.withBadgeInfo(getShortcutInfoBadge(si.getShortcutInfo()));
     }
 
     /**
@@ -405,9 +402,7 @@ public class IconCache extends BaseIconCache {
                     lookupFlag.withSkipAddToMemCache());
             applyCacheEntry(entry, info);
 
-            if (!LawnchairShortcutActivity.Companion.shouldSkipShortcutBadge(context, si)) {
-                info.bitmap = info.bitmap.withBadgeInfo(getShortcutInfoBadge(si));
-            }
+            info.bitmap = info.bitmap.withBadgeInfo(getShortcutInfoBadge(si));
         } else {
             Intent intent = info.getIntent();
             getTitleAndIcon(info, () -> mLauncherApps.resolveActivity(intent, info.user),

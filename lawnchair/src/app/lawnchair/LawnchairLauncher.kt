@@ -21,7 +21,6 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Pair
@@ -32,14 +31,11 @@ import android.window.SplashScreen
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.LawnchairApp.Companion.showQuickstepWarningIfNecessary
 import app.lawnchair.compat.LawnchairQuickstepCompat
 import app.lawnchair.data.AppDatabase
-import app.lawnchair.data.wallpaper.service.WallpaperService
 import app.lawnchair.gestures.GestureController
 import app.lawnchair.gestures.VerticalSwipeTouchController
 import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.gestures.ui.LawnchairShortcutActivity
 import app.lawnchair.preferences.PreferenceManager
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
@@ -47,7 +43,6 @@ import app.lawnchair.root.RootHelperManager
 import app.lawnchair.root.RootNotAvailableException
 import app.lawnchair.theme.ThemeProvider
 import app.lawnchair.ui.popup.LauncherOptionsPopup
-import app.lawnchair.ui.popup.LawnchairShortcut
 import app.lawnchair.util.unsafeLazy
 import app.lawnchair.views.LawnchairFloatingSurfaceView
 import com.android.launcher3.AbstractFloatingView
@@ -61,11 +56,9 @@ import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_WIDGETS_PREDIC
 import com.android.launcher3.LauncherState
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
-import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.model.data.PredictedContainerInfo
 import com.android.launcher3.popup.SystemShortcut
-import com.android.launcher3.shortcuts.DeepShortcutView
 import com.android.launcher3.statemanager.StateManager
 import com.android.launcher3.statemanager.StateManager.StateHandler
 import com.android.launcher3.uioverrides.QuickstepLauncher
@@ -78,9 +71,6 @@ import com.android.launcher3.util.RunnableList
 import com.android.launcher3.util.SystemUiController.UI_STATE_BASE_WINDOW
 import com.android.launcher3.util.Themes
 import com.android.launcher3.util.TouchController
-import com.android.launcher3.views.ActivityContext
-import com.android.launcher3.views.OptionsPopupView
-import com.android.launcher3.views.OptionsPopupView.OptionItem
 import com.android.launcher3.widget.LauncherWidgetHolder
 import com.android.launcher3.widget.RoundedCornerEnforcement
 import com.android.systemui.plugins.shared.LauncherOverlayManager
@@ -89,6 +79,7 @@ import com.kieronquinn.app.smartspacer.sdk.client.SmartspacerClient
 import com.patrykmichalik.opto.core.onEach
 import cz.foxel.discover.DiscoverOverlay
 import cz.foxel.fold.FoldAwake
+import cz.foxel.popup.UninstallShortcut
 import dev.kdrag0n.monet.theme.ColorScheme
 import java.util.stream.Stream
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -240,23 +231,9 @@ class LawnchairLauncher : QuickstepLauncher() {
 
         colorScheme = themeProvider.colorScheme
 
-        showQuickstepWarningIfNecessary()
-
         reloadIconsIfNeeded()
 
         AppDatabase.INSTANCE.get(this).checkpointSync()
-    }
-
-    override fun onNewIntent(intent: Intent?) {
-        if (intent != null && intent.action == LawnchairShortcutActivity.START_ACTION) {
-            val handlerString = intent.getStringExtra(LawnchairShortcutActivity.EXTRA_HANDLER)
-            val config = handlerString?.let { GestureHandlerConfig.fromString(it) }
-            if (config != null && config.isExternallyInvokable()) {
-                gestureController.handle(config)
-            }
-        }
-
-        super.onNewIntent(intent)
     }
 
     override fun collectStateHandlers(out: MutableList<StateHandler<LauncherState>>) {
@@ -264,19 +241,9 @@ class LawnchairLauncher : QuickstepLauncher() {
         out.add(SearchBarStateHandler(this))
     }
 
-    override fun getAllAppsItemLongClickListener(): View.OnLongClickListener {
-        return View.OnLongClickListener { view ->
-            if (view is FolderIcon && view.mInfo.id != ItemInfo.NO_ID) {
-                LawnchairShortcut.showAppDrawerFolderPopup(this, view)
-            } else {
-                super.getAllAppsItemLongClickListener().onLongClick(view)
-            }
-        }
-    }
-
     override fun getSupportedShortcuts(container: Int): Stream<SystemShortcut.Factory<*>> = Stream.concat(
         super.getSupportedShortcuts(container),
-        Stream.of(LawnchairShortcut.UNINSTALL),
+        Stream.of(UninstallShortcut.FACTORY),
     )
 
     fun updateTheme() {
@@ -339,52 +306,6 @@ class LawnchairLauncher : QuickstepLauncher() {
         if (Utilities.ATLEAST_S) {
             super.onUiChangedWhileSleeping()
         }
-    }
-
-    override fun showDefaultOptions(x: Float, y: Float) {
-        val showWallpaperCarousel = false
-
-        if (showWallpaperCarousel) {
-            show<LawnchairLauncher>(
-                this,
-                getPopupTarget(x, y),
-                OptionsPopupView.getOptions(this),
-            )
-        } else {
-            super.showDefaultOptions(x, y)
-        }
-    }
-
-    private fun <T> show(
-        activityContext: ActivityContext?,
-        targetRect: RectF,
-        items: List<OptionItem>,
-        shouldAddArrow: Boolean = false,
-        width: Int = 0,
-    ): OptionsPopupView<T>? where T : Context?, T : ActivityContext? {
-        if (activityContext == null) return null
-
-        val isEmpty = WallpaperService.INSTANCE.get(this).getTopWallpapers().isEmpty()
-        val layout = if (isEmpty) R.layout.longpress_options_menu else R.layout.wallpaper_options_popup
-
-        val popup = activityContext.layoutInflater.inflate(layout, activityContext.dragLayer, false) as OptionsPopupView<T>
-        popup.setTargetRect(targetRect)
-        popup.setShouldAddArrow(shouldAddArrow)
-
-        for (item in items) {
-            val deepLayout = if (isEmpty) R.layout.system_shortcut else R.layout.wallpaper_options_popup_item
-
-            val view = popup.inflateAndAdd<DeepShortcutView>(deepLayout, popup)
-            if (width > 0) view.layoutParams.width = width
-            view.iconView.setBackgroundDrawable(item.icon)
-            view.bubbleText.text = item.label
-            view.setOnClickListener(popup)
-            view.setOnLongClickListener(popup)
-            popup.mItemMap[view] = item
-        }
-
-        popup.show()
-        return popup
     }
 
     fun createAppWidgetHolder(): LauncherWidgetHolder {

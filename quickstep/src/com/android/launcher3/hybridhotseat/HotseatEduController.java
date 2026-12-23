@@ -42,7 +42,6 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import app.lawnchair.ui.preferences.PreferenceActivity;
-import app.lawnchair.ui.preferences.navigation.Predictions;
 
 /**
  * Controller class for managing user onboaridng flow for hybrid hotseat
@@ -250,7 +249,7 @@ public class HotseatEduController {
 
     // LC-Note: Start Lawnchair prediction settings instead of AOSP
     public static Intent getLawnchairSettingsIntent(Context context) {
-        return PreferenceActivity.createIntent(context, Predictions.INSTANCE)
+        return PreferenceActivity.createIntent(context)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 

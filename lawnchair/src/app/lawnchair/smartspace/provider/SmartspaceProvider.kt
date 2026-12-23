@@ -25,7 +25,6 @@ class SmartspaceProvider @Inject constructor(
         BatteryStatusProvider(context),
         TorchProvider(context),
         NowPlayingProvider(context),
-        OnboardingProvider(context),
     )
 
     private val state = dataSources

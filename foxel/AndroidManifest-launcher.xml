@@ -92,17 +92,5 @@
                 android:name="com.android.launcher3.grid.control"
                 android:value="${applicationId}.grid_control" />
         </activity>
-
-        <!-- Foxel: bez usnadnění, správce zařízení a odesílání hlášení na web -->
-        <service
-            android:name="app.lawnchair.LawnchairAccessibilityService"
-            tools:node="remove" />
-        <service
-            android:name="app.lawnchair.bugreport.UploaderService"
-            tools:node="remove" />
-        <receiver
-            android:name="app.lawnchair.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin"
-            tools:node="remove" />
-
     </application>
 </manifest>

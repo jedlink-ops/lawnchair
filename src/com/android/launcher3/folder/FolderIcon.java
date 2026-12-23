@@ -100,7 +100,6 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import app.lawnchair.gestures.folder.FolderCoverMode;
-import app.lawnchair.gestures.folder.FolderLongPress;
 
 /**
  * An icon that can appear on in the workspace representing an {@link Folder}.
@@ -625,7 +624,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
      * long-press) while dragging past the threshold still starts a normal reorder.
      */
     public DragOptions.PreDragCondition startLongPressAction() {
-        return FolderLongPress.INSTANCE.startLongPressAction(this);
+        return null;
     }
 
     /**
