@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Telefon a jiskra po úklidu -->
+    <path android:fillColor="#2F5D43" android:pathData="M41,31h20a5,5 0 0,1 5,5v3.5a16,16 0 0,0 -5,3.2V39H41v30h20v-3.6a16,16 0 0,0 5,1.9V72a5,5 0 0,1 -5,5H41a5,5 0 0,1 -5,-5V36a5,5 0 0,1 5,-5z" />
+    <path android:fillColor="#4F9A6E" android:pathData="M66,42c1.4,7.2 4.4,10.200 11.6,11.6c-7.200,1.4 -10.200,4.4 -11.6,11.6c-1.4,-7.200 -4.4,-10.200 -11.6,-11.6c7.200,-1.4 10.200,-4.4 11.6,-11.6z" />
+</vector>
