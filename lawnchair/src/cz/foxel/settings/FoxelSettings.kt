@@ -92,6 +92,22 @@ fun FoxelSettings(modifier: Modifier = Modifier) {
                 description = "Přejetím doprava z první stránky",
             )
         }
+        PreferenceGroup(heading = "Seznam aplikací a hledání") {
+            SwitchPreference(
+                adapter = prefs2.autoShowKeyboardInDrawer.getAdapter(),
+                label = "Hned zobrazit klávesnici",
+                description = "Po otevření seznamu aplikací",
+            )
+            SwitchPreference(
+                adapter = prefs2.twoLineAllApps.getAdapter(),
+                label = "Dlouhé názvy na dva řádky",
+            )
+            SwitchPreference(
+                adapter = prefs.searchResultStartPageSuggestion.getAdapter(),
+                label = "Návrhy z webu",
+                description = "Hledaný text se posílá Googlu",
+            )
+        }
         PreferenceGroup {
             NavigationActionPreference(
                 label = "Licence",
